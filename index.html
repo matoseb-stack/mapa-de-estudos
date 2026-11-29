@@ -2632,8 +2632,9 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.42";
+const APP_VERSAO="3.43";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Só o que ajuda a estudar ✂️",d:"Tiramos do app o que mais distraía do que ajudava: desafios com XP, molduras e títulos, a aba de idiomas, a estante de anotações e as opções de amigos e ranking do perfil. Ficaram a sua semana, o banco de questões oficiais, as missões, o pomodoro e as ferramentas de prova (simulados, edital, flashcards e biblioteca)."},
   {t:"Mais simples e direto ao ponto 🎯",d:"O menu agora mostra primeiro o que importa: Início, Minha semana, Banco de questões, Missões e Pomodoro. O resto (simulados, edital, flashcards, biblioteca, idiomas, estatísticas e desafios) fica em Mais ferramentas. Na barra de baixo, Desafios deu lugar a Missões."},
   {t:"Mais leve e mais seguro",d:"O leitor de PDF só é baixado quando você envia um edital, então o app abre mais rápido. As mensagens diretas saíram do app, para proteger os estudantes mais novos. Quando a IA não está disponível, o app não promete IA: o botão vira “Montar minha semana”."},
   {t:"Banco com mais de 10 mil questões 📚",d:"Entraram 1.185 questões oficiais de seis concursos militares, cada uma com a imagem da prova e o gabarito oficial: EFOMM (Marinha Mercante, 178), Colégio Naval (225), AFA (292), EPCAR (312), EEAR (84) e ESA (94). Elas já aparecem no filtro de provas do banco, separadas por matéria e assunto. Questões anuladas ficaram de fora."},
@@ -2843,7 +2844,7 @@ function renderEstatisticas(){
         ${pend.length||prox.length?`<div class="list">${pend.concat(prox).slice(0,20).map(revisaoLinha).join("")}</div>`:`<p class="small muted">Nenhuma revisão agendada. Ao finalizar uma sessão, escreva o assunto estudado para agendar revisões em 1, 7 e 30 dias.</p>`}</div>
     </div></div>`;
   ligarRevisoes(renderEstatisticas);
-  $$(".xp-link").forEach(a=>a.onclick=e=>{e.preventDefault();go("desafios")});animarXP();
+  $$(".xp-link").forEach(a=>{if(TELAS_FORA.has("desafios")){const c=a.closest(".card");(c||a).hidden=true}else a.onclick=e=>{e.preventDefault();go("desafios")}});animarXP();
 }
 
 /* ================= Comunidade (nuvem) ================= */
@@ -4832,13 +4833,15 @@ function renderTutorial(){
 // e ninguém vê o progresso dos outros. As telas antigas continuam no código, mas não aparecem nem abrem.
 /* Comunidade desligada: chat, grupos, ranking e mensagens diretas ficam fora do app (há alunos a partir do 6º ano; LGPD).
    O código continua aqui: para religar as mensagens, troque MENSAGENS_LIGADAS para true. */
+/* Telas que saíram do app para ele ficar enxuto: desafios (XP, molduras, títulos), idiomas, estante de anotações e PRO/mentoria. */
+const TELAS_FORA=new Set(["desafios","idiomas","estante","compartilhadas","pro","mentoria"]);
 const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set(["grupos","buscarGrupos","voz","chat","amigos","ranking"].concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
 const NAV=[
   ["Estudar",[["inicio","Início","home"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["missoes","Missões","flag"],["pomodoro","Pomodoro","timer"]]],
   ["Mais ferramentas",[["simulados","Simulados","target"],["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["cronometro","Cronômetro","watch"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
 ].concat(MENSAGENS_LIGADAS?[["Conversas",[["mensagens","Mensagens","send"]]]]:[]).concat([
   ["Conta",[["perfil","Meu perfil","user"],["aparencia","Aparência","palette"],["config","Configurações","gear"],["admin","Administração","lock"]]],
-  ["Ajuda",[["tutorial","Tutorial","bussola"]]]]);
+  ["Ajuda",[["tutorial","Tutorial","bussola"]]]]).map(([sec,its])=>[sec,its.filter(([k])=>!TELAS_FORA.has(k))]).filter(([,its])=>its.length);
 function renderShell(){
   $("#root").innerHTML=`
   <div class="shell ${lateral().rec?"rec":""}" id="shell">
@@ -4909,6 +4912,7 @@ function progEdital(){if(!S.edital)return 0;const all=S.edital.materias.flatMap(
 function go(v){if(S.view==="simulados"&&v!=="simulados"&&window.LAComp&&LAComp.Simulados&&!LAComp.Simulados.sairPermitido())return;if(v==="pro"&&!PRO_LIGADO||v==="mentoria")v="inicio";if(v==="compartilhadas"){v="estante";if(window.LAComp&&LAComp.Estante&&LAComp.Estante.verComp)LAComp.Estante.verComp()}if(S.view==="missoes"&&v!=="missoes"&&window.LAComp&&LAComp.Missoes)LAComp.Missoes.parar();if(S.view==="biblioteca"&&v!=="biblioteca"&&window.LAComp&&LAComp.Biblioteca&&LAComp.Biblioteca.sair)LAComp.Biblioteca.sair();pararTela();if(S.view==="idiomas"&&v!=="idiomas"&&window.LAComp&&LAComp.IdiomasView)LAComp.IdiomasView.sairDaAba();if((S.view==="estante"||S.view==="compartilhadas")&&v!==S.view&&window.LAComp&&LAComp.Estante)LAComp.Estante.sairDaAba();S.view=v;if(v!=="grupos")S.grupoAberto=null;const sh=$("#shell");if(!sh){renderShell();return}fecharMenu();renderView();scrollTo(0,0)}
 function renderView(){
   $$("[data-go]").forEach(a=>{a.classList.toggle("on",a.dataset.go===S.view);if(a.dataset.go===S.view){const g=a.closest(".nav-grp.fech");if(g){g.classList.remove("fech");g.querySelectorAll("a").forEach(x=>x.removeAttribute("tabindex"));const b=g.previousElementSibling;if(b)b.setAttribute("aria-expanded","true")}}if(a.dataset.go==="topicos"){a.hidden=!S.edital;const b=a.querySelector(".badge");if(S.edital){if(b)b.textContent=progEdital()+"%";else a.insertAdjacentHTML("beforeend",`<span class="badge">${progEdital()}%</span>`)}}});
+  if(TELAS_FORA.has(S.view)){S.view="inicio";try{history.replaceState(history.state,"","#inicio")}catch(e){}renderView();return}
   if(SO_CONVERSA&&TELAS_SOCIAIS.has(S.view)){S.view=S.view==="amigos"&&MENSAGENS_LIGADAS?"mensagens":"inicio";try{history.replaceState(history.state,"","#"+S.view)}catch(e){}renderView();return}
   const f={inicio:renderInicio,semana:renderSemana,pomodoro:renderPomodoro,cronometro:renderCronometro,edital:renderEdital,topicos:renderTopicos,triagemProva:renderTriagemProva,grupos:()=>FBM()?renderGruposFB():renderGrupos(),chat:()=>FBM()?renderChatFB():renderChat(),mensagens:()=>FBM()?renderMensagensFB():(($("#main").innerHTML=bloqueado("Mensagens")),ligarBloqueado()),amigos:()=>FBM()?renderAmigosFB():(($("#main").innerHTML=bloqueado("Amigos")),ligarBloqueado()),voz:renderVoz,buscarGrupos:()=>FBM()?renderBuscarGruposFB():(($("#main").innerHTML=bloqueado("Buscar grupos")),ligarBloqueado()),questoes:renderQuestoes,estante:renderEstante,simulados:renderSimulados,missoes:renderMissoes,biblioteca:renderBiblioteca,compartilhadas:renderCompartilhadas,idiomas:renderIdiomas,pro:renderPro,admin:renderAdmin,flashcards:renderFlashcards,tutorial:renderTutorial,desafios:renderDesafios,aparencia:renderAparencia,estatisticas:renderEstatisticas,ranking:renderRanking,perfil:renderPerfil,config:renderConfig}[S.view]||renderInicio;
   f();
@@ -6123,6 +6127,8 @@ function renderPerfil(){
     const doc={...d,nome:d.nome.trim(),bio:(d.bio||"").trim(),atualizado:Date.now(),desde:d.desde||Date.now(),nivel:nivelDe(G().xp)};
     if(await gravarPub("perfis",doc)){S.pub=doc;S.soc.perfis[S.uid]=doc;S.perfil.nome=doc.nome;gravar("perfil",S.perfil);S.pfRascunho=null;renderSideUser();publicarRanking();toast("Perfil salvo.");renderPerfil()}
   };
+  if(TELAS_FORA.has("desafios")){const a=$("#pf-colecao");if(a)a.closest(".card").hidden=true}
+  if(!MENSAGENS_LIGADAS){const v=$("[data-priv]");if(v)v.closest(".card").hidden=true}
 }
 
 /* ================= Desafios, níveis, distintivos e recompensas ================= */
