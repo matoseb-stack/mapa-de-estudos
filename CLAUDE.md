@@ -41,6 +41,7 @@ Quando o dono mandar um PDF de questões sem outra instrução:
 
 ## Foco e comunidade (v3.42)
 - Menu: "Estudar" (Início, Minha semana, Banco de questões, Missões, Pomodoro) na frente; o resto em "Mais ferramentas" (começa recolhido). Barra de baixo: Início, Semana, Questões, Missões, Mais.
+- Telas fora do app (v3.43, `TELAS_FORA`): desafios (XP, molduras, títulos), idiomas, estante de anotações, PRO e mentoria; no perfil saem acessórios e privacidade social. O código continua; voltar só se o dono pedir.
 - Comunidade desligada: chat, grupos, ranking (`SO_CONVERSA`) e mensagens diretas (`MENSAGENS_LIGADAS=false`) — alunos menores/LGPD. O código continua; religar só com pedido do dono e com moderação/idade mínima.
 - Sem IA, o app não promete IA (botão "Montar minha semana", campo de observações escondido). Mensagens de erro sem termos técnicos (Firebase, Colaborador etc.).
 - pdf.js só carrega quando alguém envia um PDF (`carregarPdfJs`). Visitante (quando existir) salva no aparelho (`la_visitante`).
