@@ -4,6 +4,7 @@ Site de estudos em português (plano semanal, pomodoro/cronômetro, banco de que
 
 ## Estrutura
 - `index.html` — o app inteiro (HTML + CSS + JS num arquivo só). Edite direto aqui.
+- `questoes/catalogo-provas.json` — catálogo de provas da triagem (provas, matérias, tópicos, fontes e o campo `conferido`). Edital novo: editar só esse arquivo (o `index.html` carrega com `catalogoPronto`).
 - `questoes/` — banco de questões: `<prova>-<area>.json` + `indice-<prova>.json` (ENEM, EsPCEx, PISM, PAS) e imagens `questoes/<prova>/...webp`.
   Os índices também ficam embutidos no `index.html` (`QB_INDICE`, `QB_INDICE_ESP`, `QB_INDICE_PISM`, `QB_INDICE_PAS`).
 - `firestore.rules` — regras do Firestore (grupos, chats, arquivos em partes, voz/WebRTC, presença, chamadas, ranking, desafios).
@@ -37,6 +38,12 @@ Quando o dono mandar um PDF de questões sem outra instrução:
 - Aba 💡 Insights das missões: `missoes/<id>/insights.json` (`{titulo, atualizado, itens:[{ic,t,d}], fontes:[[nome,url]]}`), tirado do edital mais recente, das provas e dos preparatórios. Revisar quando sair edital novo (PISM: Resolução 340/2026 com 40 objetivas + 16 discursivas; ENEM: matriz atual até 2027).
 - `js/componentes/Biblioteca.js` (aba Biblioteca): e-books em `biblioteca/<matéria>/<arquivo>.pdf`, listados em `biblioteca/indice.json` (`{"livros":[{id,titulo,autor,materia,arquivo,paginas,descricao}]}`); matérias: mat, por, lit, fis, qui, bio, his, geo, fil, soc, ing, esp, red, out. Cada livro tem `sumario` (capítulos com assunto claro e subtópicos, cada um com a página do PDF) e o leitor (pdf.js) abre direto na página.
 - Só entram livros de uso livre (domínio público, licença aberta ou reprodução autorizada, citando a fonte). Livros de editora/pirateados (ex.: FME do Z-Library) não vão para o site. Os atuais são o Livro Didático Público da SEED-PR (2006), "permitida a reprodução total ou parcial, desde que citada a fonte".
+
+## Foco e comunidade (v3.42)
+- Menu: "Estudar" (Início, Minha semana, Banco de questões, Missões, Pomodoro) na frente; o resto em "Mais ferramentas" (começa recolhido). Barra de baixo: Início, Semana, Questões, Missões, Mais.
+- Comunidade desligada: chat, grupos, ranking (`SO_CONVERSA`) e mensagens diretas (`MENSAGENS_LIGADAS=false`) — alunos menores/LGPD. O código continua; religar só com pedido do dono e com moderação/idade mínima.
+- Sem IA, o app não promete IA (botão "Montar minha semana", campo de observações escondido). Mensagens de erro sem termos técnicos (Firebase, Colaborador etc.).
+- pdf.js só carrega quando alguém envia um PDF (`carregarPdfJs`). Visitante (quando existir) salva no aparelho (`la_visitante`).
 
 ## Acesso pago (regra do dono)
 - Para usar o site é preciso conta + assinatura de R$ 10,00/mês (`ACESSO_PAGO`, `PRECO_ACESSO` no `index.html`): Pix combinado pelo WhatsApp, pedido em `pedidos/{uid}`, liberação no painel de administração (grava `assinaturas/{uid}.ate`, 31 dias). Sem modo visitante.
