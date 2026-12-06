@@ -789,3 +789,11 @@ html,body{overflow-x:clip}
 .tr-roteiro li.ok::before{content:"✓";background:#16a34a;color:#fff}
 .tr-roteiro li span{color:var(--muted);flex:1 1 180px}
 .tr-roteiro li .btn{margin-left:auto}
+/* quadro do tempo: +1 min e modo fantasma (v3.49) */
+.ft2-mais{font:700 .8rem/1 inherit;font-variant-numeric:tabular-nums}
+.ft2-mais[hidden]{display:none}
+.ft2{transition:opacity .3s ease-out,box-shadow .3s ease-out}
+.ft2.fantasma:not(.acordado):not(.arrastando){opacity:.4}
+@media (max-width:600px){.ft2-bs{max-width:126px}}
+.ft2-bs{max-width:140px}
+@media (max-width:600px){.ft2-bs{max-width:126px}}

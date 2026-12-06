@@ -1121,13 +1121,13 @@ h3 .on-dot{margin-right:4px}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=6.3">
+<link rel="stylesheet" href="css/componentes.css?v=6.4">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
 <script src="js/idiomas/conteudoFrances.js?v=2.9"></script>
 <script src="js/componentes/PatchNotesModal.js?v=2.4"></script>
-<script src="js/componentes/FloatingTimer.js?v=3.5"></script>
+<script src="js/componentes/FloatingTimer.js?v=3.6"></script>
 <script src="js/componentes/ExercicioIdioma.js?v=3.0"></script>
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=3.0"></script>
@@ -2129,6 +2129,8 @@ const MODOS={foco:"Foco",curta:"Pausa curta",longa:"Pausa longa"};
 function pomoTotal(){return P.dur[P.modo]*60e3}
 function pomoRestante(){return P.rodando?Math.max(0,P.fimEm-Date.now()):P.restante}
 function iniciarPomo(auto){if(P.rodando)return;if(auto!==true)pararAlarme();P.rodando=true;P.fimEm=Date.now()+P.restante;P.iniciadoEm=Date.now();clearInterval(P.tick);P.tick=setInterval(tickPomo,250);somPreparar();agendarAlarme(P.restante);pedirNotificacao();tickPomo();salvarPomoLocal();publicarRanking();if(auto!==true)flutuanteAoIniciar()}
+// +1 min no pomodoro em andamento (quadro do tempo e janela por cima de outros apps): a conta segue pelos horários reais
+function maisUmMinutoPomo(){if(P.rodando){cancelarAlarmeAgendado();P.fimEm+=60e3;agendarAlarme(P.fimEm-Date.now())}else P.restante+=60e3;tickPomo();salvarPomoLocal();atualizarFlutuante();if(S.view==="pomodoro")renderView()}
 function pausarPomo(){if(!P.rodando)return;cancelarAlarmeAgendado();P.restante=pomoRestante();if(P.modo==="foco")P.acumulado+=Date.now()-P.iniciadoEm;P.rodando=false;clearInterval(P.tick);tickPomo();salvarPomoLocal();publicarRanking()}
 // o pomodoro em andamento fica guardado neste aparelho, para não sumir ao fechar e reabrir o app
 const pomoChave=()=>"la_pomo_"+(S.uid||"local");
@@ -2318,6 +2320,7 @@ function atualizarFlutuante(){
 }
 if(window.LAComp&&LAComp.FloatingTimer)LAComp.FloatingTimer.configurar({
   abrir:tipo=>{if(window.LAComp&&LAComp.Estante&&document.documentElement.classList.contains("est-aberto"))LAComp.Estante.sairDaAba();go(tipo)},toast:t=>toast(t),
+  maisUm:tipo=>{if(tipo==="pomodoro")maisUmMinutoPomo()},
   alternar:tipo=>{if(tipo==="pomodoro"){P.rodando?pausarPomo():iniciarPomo()}else{C.rodando?pausarCrono():iniciarCrono()}if(S.view===tipo)renderView()}});
 addEventListener("scroll",()=>{if(P.rodando||C.rodando||P.restante<pomoTotal()||cronoMs()>0)atualizarFlutuante()},{passive:true});
 function renderCronometro(){
@@ -2654,8 +2657,10 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.48";
+const APP_VERSAO="3.49";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Tempo por cima dos apps, novo visual 💊",d:"No app de Android, o tempo por cima dos outros apps virou uma cápsula: anel de progresso, ponto que pulsa enquanto conta, tema claro ou escuro como o do celular. Toque para abrir os botões: pausar, +1 min, modo fantasma (fica transparente), som e esconder. Ela gruda na borda mais próxima e nunca sai da tela. Quando o pomodoro zera, a cápsula pisca em laranja e dá um bipe curto (dá para silenciar)."},
+  {t:"+1 min e modo fantasma no quadro do tempo",d:"O quadro do tempo dentro do app também ganhou o botão +1 min no pomodoro e o modo fantasma, que deixa o quadro transparente até você tocar nele."},
   {t:"Pomodoro por cima de qualquer app ⏱️",d:"No app de Android (celular e tablet), o tempo do pomodoro e do cronômetro agora fica por cima de qualquer outro app quando você sai do Logic Academy. Dá para arrastar, pausar e continuar, minimizar numa bolinha só com o tempo e esconder. Tocar no tempo volta para o relógio. Na primeira vez, o Android pede a permissão “Sobrepor a outros apps”; o botão de janela no quadro do tempo liga e desliga."},
   {t:"Simulados do ENEM e da Escola Naval 📝",d:"Agora dá para fazer, com cronômetro, as provas oficiais do ENEM 2024 e 2025 (você escolhe inglês ou espanhol) e da Escola Naval de 2017 a 2026, além do PISM 1. Os erros do simulado vão direto para o Caderno de Erros, e no fim aparece um resumo: acertos, tempo por questão, onde você mais perdeu pontos e o próximo passo."},
   {t:"Revisão inteligente nas Missões 🎯",d:"Nova aba que junta o que mais cai na prova (raio-x) com o que você mais erra no banco e mostra, em ordem, os assuntos que mais rendem pontos se você revisar agora."},
