@@ -27,6 +27,10 @@ public class MainActivity extends BridgeActivity {
         try { CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true); } catch (Exception e) { }
         // ponte com o site: window.LogicAndroid (chamada em segundo plano, widget, notificações agendadas, versão)
         wv.addJavascriptInterface(new Ponte(), "LogicAndroid");
+        // cronômetro por cima de outros apps: o "pausar" da janelinha volta para o site
+        Sobreposicao.iniciar(this, a -> runOnUiThread(() -> {
+            try { getBridge().getWebView().evaluateJavascript("window.appCronometroAcao&&appCronometroAcao(" + JSONObject.quote(a) + ")", null); } catch (Exception e) { }
+        }));
         // atualização por dentro do app: apaga sobras e escuta a resposta do instalador do Android
         Atualizador.limpar(this);
         ContextCompat.registerReceiver(this, new BroadcastReceiver() {
@@ -60,7 +64,21 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        Sobreposicao.appVisivel(true);
         abrirPedido(getIntent());
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        Sobreposicao.appVisivel(true);
+    }
+
+    /** O app saiu da frente: se há um tempo em andamento, o cronômetro aparece por cima dos outros apps. */
+    @Override
+    public void onStop() {
+        super.onStop();
+        Sobreposicao.appVisivel(false);
     }
 
     /** Toque no widget (ex.: botão "Estudar"): abre a tela pedida assim que o site estiver pronto e logado. */
@@ -170,6 +188,29 @@ public class MainActivity extends BridgeActivity {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(i);
             } catch (Exception e) { }
+        }
+
+        /** Estado do pomodoro/cronômetro para a janelinha por cima de outros apps. */
+        @JavascriptInterface
+        public void cronometro(String json) { Sobreposicao.estado(json); }
+
+        @JavascriptInterface
+        public boolean sobreposicaoPermitida() { return Sobreposicao.permitida(MainActivity.this); }
+
+        @JavascriptInterface
+        public boolean sobreposicaoLigada() { return Sobreposicao.ligada(); }
+
+        @JavascriptInterface
+        public void ligarSobreposicao(boolean sim) { Sobreposicao.ligar(sim); }
+
+        /** Abre a tela do Android "Sobrepor a outros apps" deste app. */
+        @JavascriptInterface
+        public void pedirSobreposicao() {
+            if (Build.VERSION.SDK_INT < 23) return;
+            runOnUiThread(() -> {
+                try { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); }
+                catch (Exception e) { try { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)); } catch (Exception x) { } }
+            });
         }
 
         @JavascriptInterface

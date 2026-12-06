@@ -74,6 +74,7 @@ Quando o dono mandar um PDF de questões sem outra instrução:
 ## Apps (Android .apk e Windows .exe)
 - `apps/android` (Capacitor + código nativo em `apps/android/nativo`) e `apps/windows` (Electron). Os apps abrem o site oficial; o site fala com eles por `window.LogicAndroid` / `window.logicApp` (chamada em segundo plano, widget, lembretes agendados, versão).
 - `.github/workflows/apps.yml` monta e publica em `releases/download/apps/` quando `apps/**` muda.
+- Cronômetro por cima de outros apps (Android, v3.48): `apps/android/nativo/Sobreposicao.java` (janela `TYPE_APPLICATION_OVERLAY`, permissão `SYSTEM_ALERT_WINDOW`): aparece quando o app sai da frente com pomodoro/cronômetro ativo; arrastar, pausar/continuar, minimizar (bolinha), esconder (até a próxima saída ou sessão nova), tocar no tempo abre o relógio. O site (`FloatingTimer.js`) manda o estado por `LogicAndroid.cronometro(json)` só quando muda; o app conta o tempo sozinho; o pausar volta por `window.appCronometroAcao("alternar")`. No app novo o vídeo-PiP fica desligado; o botão de janela do quadro liga/desliga (`ligarSobreposicao`) ou pede a permissão (`pedirSobreposicao`).
 - `versao.json`: `site` é preenchido sozinho na publicação oficial; ao mudar um app, suba a versão em `apps/*/package.json` **e** em `versao.json` (`android`/`windows`) para os apps antigos avisarem.
 
 ## Segurança
