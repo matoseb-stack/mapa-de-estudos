@@ -91,7 +91,7 @@
   }
 
   function atualizar(estado) {
-    ultimo = estado;
+    ultimo = estado; enviarNativo(estado);
     if (!box) criar();
     const alvo = estado.alvoSel ? document.querySelector(estado.alvoSel) : null;
     vigiarRelogio(estado.naTela && alvo ? alvo : null);
@@ -113,6 +113,7 @@
       prog.style.strokeDasharray = L; prog.style.strokeDashoffset = L * (1 - pct);
       const bp = box.querySelector('[data-ft="alternar"]'); bp.innerHTML = estado.rodando ? ICON.pause : ICON.play; bp.setAttribute("aria-label", estado.rodando ? "Pausar" : "Continuar");
       box.querySelector('[data-ft="pip"]').hidden = !pipPossivel();
+      if (AN()) { let on = false; try { on = AN().sobreposicaoPermitida() && AN().sobreposicaoLigada(); } catch (er) {} box.querySelector('[data-ft="pip"]').classList.toggle("on", on); }
       box.querySelector('[data-ft="notif"]').hidden = !("Notification" in window);
       box.querySelector('[data-ft="notif"]').classList.toggle("on", !PREF.semNotif && permitida());
       pill.querySelector(".ft2-pt").textContent = `${estado.tipo === "pomodoro" ? "🍅" : "⏱"} ${estado.resumo || estado.texto}${estado.rodando ? "" : " · pausado"}`;
@@ -128,7 +129,7 @@
      PC (Chrome/Edge): janela própria com botões. Celular e tablet: um vídeo feito com o desenho do tempo
      (o vídeo precisa ter imagem antes de pedir a janela, senão o aparelho recusa). */
   let pipWin = null, pipVideo = null, pipCanvas = null, CH = null, fechandoPip = false;
-  const pipPossivel = () => "documentPictureInPicture" in window || !!document.pictureInPictureEnabled || !!HTMLVideoElement.prototype.webkitSetPresentationMode;
+  const pipPossivel = () => !!AN() || "documentPictureInPicture" in window || !!document.pictureInPictureEnabled || !!HTMLVideoElement.prototype.webkitSetPresentationMode;
   const dois = n => String(n).padStart(2, "0");
   const relogio = (seg, comHora) => { seg = Math.max(0, Math.floor(seg)); const h = Math.floor(seg / 3600), m = Math.floor(seg / 60) % 60, s2 = seg % 60; return (h || comHora ? h + ":" + dois(m) : dois(Math.floor(seg / 60))) + ":" + dois(s2); };
   const minTxt = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`;
@@ -173,7 +174,34 @@
     if (e.rodando && relVideo.paused) relVideo.play().catch(() => {}); else if (!e.rodando && !relVideo.paused) relVideo.pause();
   }
   const relNaJanela = () => relVideo && (document.pictureInPictureElement === relVideo || relVideo.webkitPresentationMode === "picture-in-picture");
+  /* app de Android (v3.48+): janela nativa por cima de QUALQUER app (pausar, minimizar, esconder), no lugar do vídeo-PiP.
+     O site manda o estado a cada mudança; o app conta o tempo sozinho e devolve o "pausar" por window.appCronometroAcao. */
+  const AN = () => window.LogicAndroid && typeof window.LogicAndroid.cronometro === "function" ? window.LogicAndroid : null;
+  let nativoUlt = "";
+  function enviarNativo(e) {
+    const a = AN(); if (!a) return;
+    const x = e && e.ativo ? { ativo: true, tipo: e.tipo, rodando: !!e.rodando, fim: e.fim || 0, restante: Math.round(e.restante || 0), inicio: e.inicio || 0, ms: Math.round(e.ms || 0), rotulo: e.rotulo || "", sessao: String(e.sessao || ""), texto: e.texto || "" } : { ativo: false };
+    // só manda quando muda de verdade (o relógio é contado no próprio app)
+    const k = JSON.stringify(Object.assign({}, x, { restante: x.rodando ? 0 : Math.round((x.restante || 0) / 1000), ms: x.rodando ? 0 : Math.round((x.ms || 0) / 1000), inicio: Math.round((x.inicio || 0) / 2000), texto: "" }));
+    if (k === nativoUlt) return; nativoUlt = k;
+    try { a.cronometro(JSON.stringify(x)); } catch (er) {}
+  }
+  window.appCronometroAcao = acao => { if (acao === "alternar" && ultimo && ultimo.ativo) acoes.alternar(ultimo.tipo); };
+  function sobreposicaoNativa(auto) {
+    const a = AN(); let ok = false, lig = true;
+    try { ok = a.sobreposicaoPermitida(); lig = a.sobreposicaoLigada(); } catch (er) {}
+    if (auto) {
+      if (!ok && !PREF.pediuSobre && ultimo && ultimo.ativo) { PREF.pediuSobre = 1; salvar();
+        if (confirm("Quer que o tempo do pomodoro fique por cima de qualquer app enquanto você estuda? O Android vai pedir a permissão “Sobrepor a outros apps” para o Logic Academy.")) { try { a.pedirSobreposicao(); } catch (er) {} } }
+      return;
+    }
+    if (!ok) { avisar("Ative “Sobrepor a outros apps” para o Logic Academy e volte para cá."); try { a.pedirSobreposicao(); } catch (er) {} return; }
+    try { a.ligarSobreposicao(!lig); } catch (er) {}
+    avisar(!lig ? "Pronto: ao sair do app, o tempo fica por cima dos outros apps." : "O tempo não vai mais aparecer por cima dos outros apps.");
+    if (ultimo) atualizar(ultimo);
+  }
   async function abrirPip(auto) {
+    if (AN()) { sobreposicaoNativa(auto); return; }
     try {
       if ("documentPictureInPicture" in window) {
         if (pipWin && !pipWin.closed) { if (!auto) { fechandoPip = true; pipWin.close(); pipWin = null; } return; }
@@ -283,20 +311,20 @@
   async function fecharNotif() { try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) (await r.getNotifications({ tag: "la-tempo" })).forEach(n => n.close()); } catch (e) {} }
   function avisar(t) { if (acoes.toast) acoes.toast(t); }
   document.addEventListener("visibilitychange", () => { ultimaNotif = ""; notificar();
-    if (document.visibilityState !== "visible" && ultimo && ultimo.ativo && ultimo.rodando && !pipAberta() && (PREF.semAutoAte || 0) < Date.now()) abrirPip(true); });
+    if (!AN() && document.visibilityState !== "visible" && ultimo && ultimo.ativo && ultimo.rodando && !pipAberta() && (PREF.semAutoAte || 0) < Date.now()) abrirPip(true); });
   /* tablet e celular: o navegador só abre a janelinha depois de um toque. Então, sempre que a pessoa volta ao site com o
      tempo rodando e a janelinha fechada (o sistema fechou, a página recarregou...), o primeiro toque já abre de novo. */
   const pipAberta = () => (pipWin && !pipWin.closed) || relNaJanela() || (pipVideo && document.pictureInPictureElement === pipVideo);
   let ultimaTentativa = 0;
   function reabrirNoToque(ev) {
-    if (!ultimo || !ultimo.ativo || "documentPictureInPicture" in window || !pipPossivel()) return;
+    if (!ultimo || !ultimo.ativo || AN() || "documentPictureInPicture" in window || !pipPossivel()) return;
     if ((PREF.semAutoAte || 0) > Date.now() || pipAberta() || Date.now() - ultimaTentativa < 4000) return;
     if (ev && ev.target && ev.target.closest && ev.target.closest('[data-ft="pip"]')) return;   // o próprio botão já cuida
     ultimaTentativa = Date.now(); abrirPip(true);
   }
   ["touchend", "pointerup", "keydown"].forEach(t => document.addEventListener(t, reabrirNoToque, { capture: true, passive: true }));
   setInterval(() => { if ((ultimo && ultimo.ativo) || CH) { if (pipCanvas) pintarCanvas(estadoPip()); notificar(); } }, 30000);
-  try { navigator.mediaSession.setActionHandler("enterpictureinpicture", () => abrirPip(true)); } catch (e) {}
+  try { if (!AN()) navigator.mediaSession.setActionHandler("enterpictureinpicture", () => abrirPip(true)); } catch (e) {}
   function aoIniciar(e) {
     if (e) ultimo = e;
     if (!ultimo || !ultimo.ativo) return;
@@ -305,7 +333,7 @@
     PREF.semAutoAte = 0; salvar(); ultimaTentativa = Date.now(); abrirPip(true);
   }
   // prepara os vídeos-relógio cedo nos aparelhos sem janela própria (só o começo do arquivo, alguns KB)
-  if (!("documentPictureInPicture" in window) && (document.pictureInPictureEnabled || HTMLVideoElement.prototype.webkitSetPresentationMode))
+  if (!AN() && !("documentPictureInPicture" in window) && (document.pictureInPictureEnabled || HTMLVideoElement.prototype.webkitSetPresentationMode))
     setTimeout(() => { try { relElemento("cronometro"); relElemento("pomodoro"); } catch (e) {} }, 2500);
   // a ligação informa aqui quando começa, muda e termina (para a janela por cima e a notificação)
   function chamada(info) { CH = info || null; if (!CH && !(ultimo && ultimo.ativo)) { fecharNotif(); ultimaNotif = ""; } desenharPip(estadoPip()); notificar(); }

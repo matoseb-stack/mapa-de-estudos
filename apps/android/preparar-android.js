@@ -22,7 +22,8 @@ let m = fs.readFileSync(mf, "utf8");
 const perms = ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE", "android.permission.CAMERA", "android.permission.RECORD_AUDIO",
   "android.permission.MODIFY_AUDIO_SETTINGS", "android.permission.POST_NOTIFICATIONS", "android.permission.WAKE_LOCK",
   "android.permission.RECEIVE_BOOT_COMPLETED", "android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_MICROPHONE",
-  "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK", "android.permission.REQUEST_INSTALL_PACKAGES"];
+  "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK", "android.permission.REQUEST_INSTALL_PACKAGES",
+  "android.permission.SYSTEM_ALERT_WINDOW"];
 for (const p of perms) if (!m.includes(`"${p}"`)) m = m.replace("</manifest>", `    <uses-permission android:name="${p}" />\n</manifest>`);
 if (!m.includes("ChamadaService")) m = m.replace("</application>", `
         <service android:name=".ChamadaService" android:exported="false" android:foregroundServiceType="microphone|mediaPlayback" />

@@ -1127,7 +1127,7 @@ h3 .on-dot{margin-right:4px}
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
 <script src="js/idiomas/conteudoFrances.js?v=2.9"></script>
 <script src="js/componentes/PatchNotesModal.js?v=2.4"></script>
-<script src="js/componentes/FloatingTimer.js?v=3.4"></script>
+<script src="js/componentes/FloatingTimer.js?v=3.5"></script>
 <script src="js/componentes/ExercicioIdioma.js?v=3.0"></script>
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=3.0"></script>
@@ -2654,8 +2654,9 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.47";
+const APP_VERSAO="3.48";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Pomodoro por cima de qualquer app ⏱️",d:"No app de Android (celular e tablet), o tempo do pomodoro e do cronômetro agora fica por cima de qualquer outro app quando você sai do Logic Academy. Dá para arrastar, pausar e continuar, minimizar numa bolinha só com o tempo e esconder. Tocar no tempo volta para o relógio. Na primeira vez, o Android pede a permissão “Sobrepor a outros apps”; o botão de janela no quadro do tempo liga e desliga."},
   {t:"Simulados do ENEM e da Escola Naval 📝",d:"Agora dá para fazer, com cronômetro, as provas oficiais do ENEM 2024 e 2025 (você escolhe inglês ou espanhol) e da Escola Naval de 2017 a 2026, além do PISM 1. Os erros do simulado vão direto para o Caderno de Erros, e no fim aparece um resumo: acertos, tempo por questão, onde você mais perdeu pontos e o próximo passo."},
   {t:"Revisão inteligente nas Missões 🎯",d:"Nova aba que junta o que mais cai na prova (raio-x) com o que você mais erra no banco e mostra, em ordem, os assuntos que mais rendem pontos se você revisar agora."},
   {t:"Números que batem 🔢",d:"Banco, Caderno de Erros e Estatísticas agora contam do mesmo jeito: resolvidas, certas, para corrigir e corrigidas. Botão “Corrigir pendentes agora” no banco e nas estatísticas, já na prova que você está estudando."},
