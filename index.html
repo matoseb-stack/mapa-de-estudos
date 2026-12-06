@@ -1121,7 +1121,7 @@ h3 .on-dot{margin-right:4px}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=5.7">
+<link rel="stylesheet" href="css/componentes.css?v=5.8">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1133,7 +1133,7 @@ h3 .on-dot{margin-right:4px}
 <script src="js/componentes/IdiomasView.js?v=3.0"></script>
 <script src="js/componentes/Simulados.js?v=1.2"></script>
 <script src="js/componentes/Missoes.js?v=1.4"></script>
-<script src="js/componentes/Trilha.js?v=1.3"></script>
+<script src="js/componentes/Trilha.js?v=1.4"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=3.9"></script>
 <script src="js/componentes/Pro.js?v=3.1"></script>
@@ -2410,6 +2410,7 @@ const appSim={esc:x=>esc(x),ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac)=>pageHead(t,
   ler:k=>ler(k),gravar:(k,v)=>gravar(k,v,true),iaJson:null,naTela:()=>S.view==="simulados",ehAdmin:()=>ehAdmin()};
 const appMissao={base:IMG_BASE,esc:x=>esc(x),md:t=>qbMd(t),ler:k=>ler(k),gravar:(k,v)=>gravar(k,v),
   /* trilha ↔ banco de questões: as respostas da trilha entram no banco (caderno de erros, estatísticas) e o histórico do banco ordena o treino */
+  resolucao:x=>({exp:x.exp||"",rv:x.rv||"",url:qbBuscaResolucao(x)}),verVideo:x=>qbVideo(x),
   registrar:(x,k)=>{qbDoc().then(()=>qbRegistrar(x,k)).catch(e=>console.warn("registrar resposta",e))},historico:()=>qbDoc().then(d=>d.r||{}),
   irLivro:(id,p)=>{window.__bibAbrir={id,p};go("biblioteca")},ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac)=>pageHead(t,sub,ac),toast:m=>toast(m),
   irBanco:f=>{const q=qbEstado();Object.assign(q.f,{prova:"",area:"",m:"",t:"",ano:"",sit:"",busca:"",edital:false,nivel:0,mo:""},f);if(f.m)q.f.area={mat:"matematica",fis:"natureza",qui:"natureza",bio:"natureza",his:"humanas",geo:"humanas",fil:"humanas",soc:"humanas",por:"linguagens",lit:"linguagens",art:"linguagens",edf:"linguagens",tic:"linguagens",ing:"linguagens",esp:"linguagens"}[f.m]||"";q.tudo=!f.m&&!f.t&&!f.ano;q.sel=null;q.lim=QB_POR_PAGINA;go("questoes")}};
@@ -2635,8 +2636,10 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.44";
+const APP_VERSAO="3.45";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Resolução comentada em todas as questões 🎓",d:"Depois de responder, aparece a caixa “Resolução comentada”: em centenas de questões já há a resolução em vídeo de um professor para assistir dentro do app; nas demais, um botão abre as resoluções daquela questão no YouTube. E as provas de 2025 e 2026 da Escola Naval ganharam explicação escrita, passo a passo."},
+  {t:"Resolução também na trilha",d:"No treino das Missões, depois de verificar a resposta, dá para ver a explicação ou a resolução em vídeo antes de seguir."},
   {t:"Videoaulas em cada etapa da trilha ▶️",d:"Nas Missões, cada lição agora tem “Videoaulas recomendadas”: aulas reais de canais especialistas (Universo Narrado, Ferretto, Noslen, Boaro, Química do Monstro e outros), escolhidas pelo assunto e pela prova. Dá para assistir dentro do app e marcar como assistida."},
   {t:"Trilha e banco de questões conversam",d:"O que você responde na trilha entra no banco de questões, no caderno de erros e nas estatísticas. E o treino da trilha mostra primeiro as questões que você ainda não fez no banco."},
   {t:"Banco de questões revisado 🔍",d:"Conferimos as mais de 10 mil questões: tiramos cópias repetidas e questões com imagem ou texto faltando, corrigimos textos de apoio trocados e fórmulas (expoentes como 10⁻³ e letras gregas). O filtro de nível agora só aparece nas provas que têm nível."},
@@ -3568,6 +3571,22 @@ const QB_IDX={enem:QB_INDICE,espcex:QB_INDICE_ESP,en:QB_INDICE_EN,efomm:QB_INDIC
 const QB_FONTE_GAB={enem:"Gabarito oficial do INEP.",espcex:"Gabarito oficial da EsPCEx.",en:"Gabarito oficial da Marinha (SSPM); questões anuladas ficaram de fora.",efomm:"Gabarito oficial da Marinha (CIAGA), prova Branca; anuladas ficaram de fora.",afa:"Gabarito oficial do Comando da Aeronáutica (versão A); anuladas ficaram de fora.",epcar:"Gabarito oficial do Comando da Aeronáutica (versão A); anuladas ficaram de fora.",eear:"Gabarito oficial do Comando da Aeronáutica (código 05); anuladas ficaram de fora.",esa:"Gabarito oficial da ESA (tipo A); anuladas ficaram de fora.",cn:"Gabarito oficial da Marinha (SSPM), prova Amarela; anuladas ficaram de fora.",pism:"Gabarito oficial da COPESE/UFJF.",pas:"Gabarito oficial definitivo do Cebraspe.",outras:"Gabarito do material da prova, conferido.",minhas:"Gabarito informado na importação (confira se veio da IA).",comunidade:"Gabarito informado por quem enviou a questão (pode ter sido dado pela IA)."};
 const QB_NOME_PROVA={enem:"do ENEM",espcex:"da EsPCEx",en:"da Escola Naval",efomm:"da EFOMM",afa:"da AFA",epcar:"da EPCAR",eear:"da EEAR",esa:"da ESA",cn:"do Colégio Naval",pism:"do PISM (UFJF)",pas:"do PAS (UnB)"};
 const qbProva=x=>x.p||"enem";
+/* Resolução comentada: explicação escrita (x.exp), vídeo de resolução achado pela curadoria (x.rv, canal em x.rvc)
+   e, para todas as outras, busca no YouTube pela prova + ano + número da questão. */
+const QB_NOME_BUSCA={enem:"ENEM",en:"Escola Naval",pism:"PISM",espcex:"EsPCEx",efomm:"EFOMM",afa:"AFA",epcar:"EPCAR",eear:"EEAR",esa:"ESA",cn:"Colégio Naval",pas:"PAS UnB"};
+function qbBuscaResolucao(x){const p=qbProva(x);if(!QB_NOME_BUSCA[p])return "";
+  return "https://www.youtube.com/results?search_query="+encodeURIComponent(`${QB_NOME_BUSCA[p]} ${x.ano} ${p==="pas"?"item":"questão"} ${x.n} ${p==="pism"&&x.mo?"módulo "+x.mo+" ":""}${QB_MAT[x.m]||""} resolução`)}
+function qbResolucaoHtml(x){const u=qbBuscaResolucao(x);if(!x.rv&&!u)return "";
+  return `<div class="qb-resol"><b>${ico("play",15)} Resolução comentada</b>${x.rv?`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm primary" type="button" id="qb-rv">${ico("play",14)}Ver resolução em vídeo</button><a class="btn sm ghost" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.rv)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div><span class="small muted">Resolução de ${esc(x.rvc||"um canal do YouTube")}.</span>`
+    :`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="${u}" target="_blank" rel="noopener">${ico("search",14)}Buscar a resolução em vídeo ↗</a></div><span class="small muted">Abre no YouTube as resoluções desta questão (${esc(QB_NOME_BUSCA[qbProva(x)])} ${x.ano}, ${qbProva(x)==="pas"?"item":"questão"} ${x.n}).</span>`}</div>`}
+// vídeo de resolução numa janela dentro do app (mesmo visual do player da trilha)
+function qbVideo(x){const v=x.rv;if(!v)return;const ant=$("#tr-player");if(ant)ant.remove();
+  const f=document.createElement("div");f.className="tr-pl-fundo";f.id="tr-player";
+  f.innerHTML=`<div class="tr-pl" role="dialog" aria-modal="true" aria-label="Resolução da questão"><div class="tr-pl-topo"><div><b>Resolução: ${esc(qbRotulo(x))}, ${qbProva(x)==="pas"?"item":"questão"} ${x.n}</b><small>${esc(x.rvc||"")}</small></div><button type="button" class="tr-pl-x" aria-label="Fechar vídeo">✕</button></div>
+    <div class="tr-pl-tela"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Resolução em vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="tr-pl-pe"><a class="btn sm ghost" href="https://www.youtube.com/watch?v=${encodeURIComponent(v)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div></div>`;
+  const fechar=()=>{document.removeEventListener("keydown",esc_);f.remove()},esc_=e=>{if(e.key==="Escape")fechar()};
+  f.addEventListener("click",e=>{if(e.target===f)fechar()});f.querySelector(".tr-pl-x").onclick=fechar;document.addEventListener("keydown",esc_);document.body.appendChild(f)}
 // letra de cada opção: A–E, ou C/E nos itens "certo ou errado" do PAS
 const qbL=(x,k)=>x.ce?"CE"[k]:"ABCDE"[k];
 const qbLNome=(x,k)=>x.ce?["Certo","Errado"][k]:"ABCDE"[k];
@@ -3788,7 +3807,7 @@ function qbDetalhe(x,lista){
       const cls=[sel===k?"on":"",resp&&k===x.r?"certa":"",resp&&sel===k&&k!==x.r?"errada":"",corte[k]?"cortada":""].join(" ");
       return `<div class="qb-alt ${cls}"><button type="button" class="qb-alt-b" role="radio" aria-checked="${sel===k}" data-qalt="${k}" ${resp?"disabled":""}><span class="qb-l">${L}</span><span class="qb-at">${img?`<img src="${esc(img)}" alt="Alternativa ${L}" loading="lazy">`:""}${t?qbMd(t):""}</span></button>
         ${resp?"":`<button type="button" class="btn icon ghost sm qb-cut" data-qcut="${k}" title="Riscar alternativa ${L}" aria-label="Riscar alternativa ${L}" ${x.ce?"hidden":""}>${ico("cut")}</button>`}</div>`}).join("")}</div>
-    ${resp?`<div class="qb-resultado ${sel===x.r?"ok":"no"}">${sel===x.r?"<b>Você acertou!</b>":`<b>Resposta correta: ${qbLNome(x,x.r)}</b>${sel!=null?` · você marcou ${qbLNome(x,sel)}.`:"."}`} <span class="small">${x.gf==="resolvido"?"Gabarito resolvido pelo Logic Academy (a prova não trazia gabarito).":QB_FONTE_GAB[qbProva(x)]}</span>${x.exp?`<div class="qb-exp small"><b>Explicação:</b> ${qbMd(x.exp)}</div>`:""}
+    ${resp?`<div class="qb-resultado ${sel===x.r?"ok":"no"}">${sel===x.r?"<b>Você acertou!</b>":`<b>Resposta correta: ${qbLNome(x,x.r)}</b>${sel!=null?` · você marcou ${qbLNome(x,sel)}.`:"."}`} <span class="small">${x.gf==="resolvido"?"Gabarito resolvido pelo Logic Academy (a prova não trazia gabarito).":QB_FONTE_GAB[qbProva(x)]}</span>${x.exp?`<div class="qb-exp small"><b>Explicação:</b> ${qbMd(x.exp)}</div>`:""}${qbResolucaoHtml(x)}
       ${sel!==x.r?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" type="button" id="qb-corrigir">${ico("repeat")}Tentar de novo</button></div>`:""}</div>`:""}
     <div class="row qb-acoes">
       <button class="btn sm ghost" type="button" id="qb-ant" ${i<=0?"disabled":""}>${ico("back")}Anterior</button>
@@ -3842,6 +3861,7 @@ function qbLigar(lista){
   $$("[data-qcut]").forEach(b=>b.onclick=()=>{const c=q.corte[x.id]=q.corte[x.id]||{};c[b.dataset.qcut]=!c[b.dataset.qcut];const y=scrollY;qbTela();scrollTo(0,y)});
   const rb=$("#qb-resp");if(rb)rb.onclick=()=>{const y=scrollY;qbResponder(x);scrollTo(0,y)};
   const og=$("#qb-orig");if(og)og.onclick=()=>qbZoom((x.oa?[x.oa]:[]).concat(x.o).map(u=>/^https?:/.test(u)?u:IMG_BASE+u),`Questão ${x.n} da ${qbRotulo(x)}`);
+  const rvb=$("#qb-rv");if(rvb)rvb.onclick=()=>qbVideo(x);
   const ia=$("#qb-ia");if(ia)ia.onclick=()=>qbExplicarIA(x,(q.doc.r[x.id]||[])[0]);
   const co=$("#qb-corrigir");if(co)co.onclick=()=>{delete q.doc.r[x.id];delete q.esc[x.id];q.mostrar=null;q.corrigiu=null;qbSalvar();const y=scrollY;qbTela();scrollTo(0,y)};
   const rf=$("#qb-refazer");if(rf)rf.onclick=()=>{delete q.doc.r[x.id];q.esc[x.id]=null;delete q.esc[x.id];q.mostrar=null;qbSalvar();qbTela()};

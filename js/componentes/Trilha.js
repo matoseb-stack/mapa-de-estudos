@@ -318,6 +318,15 @@
     const pe = fundo.querySelector("#tr-pe"); pe.className = "tr-q-pe " + (ok ? "ok" : "erro");
     pe.innerHTML = `<div class="tr-fb"><b>${ok ? (z.combo >= 3 ? `🔥 ${z.combo} seguidas!` : frases[Math.floor(Math.random() * frases.length)]) : "Quase!"}</b><span>${ok ? "+10 XP" : `Resposta certa: ${L[q.r]}`}</span></div>
       <button type="button" class="btn primary tr-cont">Continuar</button>`;
+    // resolução comentada: explicação escrita, vídeo de resolução ou busca no YouTube
+    const rs = APP.resolucao ? APP.resolucao(q) : null;
+    if (rs && (rs.exp || rs.rv || rs.url)) {
+      const box = document.createElement("div"); box.className = "tr-resol";
+      box.innerHTML = `${rs.exp ? `<details><summary>💡 Ver explicação</summary><div class="tr-resol-exp">${APP.md(rs.exp)}</div></details>` : ""}
+        ${rs.rv ? `<button type="button" class="btn sm ghost" data-rv>▶ Resolução em vídeo</button>` : rs.url ? `<a class="btn sm ghost" href="${esc(rs.url)}" target="_blank" rel="noopener">🔎 Resolução no YouTube ↗</a>` : ""}`;
+      pe.insertBefore(box, pe.querySelector(".tr-cont"));
+      const b = box.querySelector("[data-rv]"); if (b) b.onclick = () => APP.verVideo(q);
+    }
     som(ok ? "certo" : "errado");
     fundo.querySelector(".tr-q-combo").outerHTML = `<span class="tr-q-combo ${z.combo >= 2 ? "on" : ""}">🔥 ${z.combo}</span>`;
     const c = pe.querySelector(".tr-cont"); c.focus(); c.onclick = () => { z.i++; z.escolha = null; z.respondida = false; if (z.i < z.qs.length) telaQuiz(); else resultado(); };

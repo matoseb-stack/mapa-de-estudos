@@ -737,3 +737,12 @@ button.sim-alt:hover{border-color:var(--fg)}
 .tr-alt.tr-alt-t p{margin:0}
 .tr-alt.tr-alt-t img{max-width:100%;height:auto;display:block;margin-top:4px}
 .tr-q-enun img{max-width:100%;height:auto}
+/* Resolução comentada (banco e trilha) */
+.qb-resol{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border-radius:var(--r-sm,10px);background:var(--surface,#fff);border:1px solid var(--line,rgba(0,0,0,.08));color:var(--fg)}
+.qb-resol>b{display:flex;align-items:center;gap:6px}
+.tr-resol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.tr-resol details{flex:1 1 100%;font-size:.9rem}.tr-resol summary{cursor:pointer;font-weight:600}
+.tr-resol-exp{margin-top:6px;max-height:30vh;overflow:auto}
+.tr-q-pe:has(.tr-resol){flex-wrap:wrap}.tr-q-pe .tr-resol{order:3}.tr-q-pe .tr-resol .btn{min-width:0;font-weight:600}
+.tr-q-pe .tr-resol details{color:var(--fg)}
+.tr-resol a.btn,.qb-resol a.btn{text-decoration:none}
