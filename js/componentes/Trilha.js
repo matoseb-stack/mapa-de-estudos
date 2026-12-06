@@ -10,7 +10,7 @@
   let APP = null, BOX = null;
   const PISM1 = { id: "pism1", dir: "missoes/pism1", arq: "pism", filtro: q => q.mo === "I", rotulo: "PISM" };
   let CFG = PISM1;
-  const ST = { dados: {}, prog: null, guia: {}, questoes: {}, quiz: null };
+  const ST = { dados: {}, prog: null, guia: {}, questoes: {}, quiz: null, videos: {} };
   const esc = s => APP.esc(s);
   const L = "ABCDE";
   const AREA = { mat: "matematica", fis: "natureza", qui: "natureza", bio: "natureza", his: "humanas", geo: "humanas", fil: "humanas", soc: "humanas", por: "linguagens", lit: "linguagens", art: "linguagens", edf: "linguagens", tic: "linguagens", ing: "linguagens", esp: "linguagens" };
@@ -26,7 +26,7 @@
     const id = CFG.id;
     if (!ST.dados[id]) { const r = await fetch(CFG.dir + "/trilha.json"); if (!r.ok) throw new Error(r.status); ST.dados[id] = await r.json(); }
     if (!ST.prog) { let d = null; try { d = await APP.ler("trilha"); } catch (e) { } ST.prog = (d && typeof d === "object") ? d : {}; }
-    const p = ST.prog[id] = ST.prog[id] || {}; p.lib = p.lib || {}; p.dias = p.dias || []; p.xp = p.xp || 0;
+    const p = ST.prog[id] = ST.prog[id] || {}; p.lib = p.lib || {}; p.dias = p.dias || []; p.xp = p.xp || 0; p.vis = p.vis || {};
     const ids = ST.dados[id].guias.map(g => g.id); ids.forEach(k => { p[k] = p[k] || {}; });   // cada guia (ex.: ano/final ou base/consolida/final) guarda o seu progresso
     if (!ST.guia[id]) { let g = null; try { g = localStorage.getItem(chaveGuia()); } catch (e) { } ST.guia[id] = ids.includes(g) ? g : ids[0]; }
   }
@@ -122,12 +122,118 @@
       <div class="tr-f-bts">
         ${e.livro ? `<button type="button" class="btn" data-livro>📖 Estudar no livro (p. ${e.livro[1]})</button>` : ""}
         ${e.tipo === "trofeu" ? `<button type="button" class="btn primary" data-trofeu>🏆 Receber o troféu</button>` : `<button type="button" class="btn primary" data-ir>${e.tipo === "simulado" ? "📝 Começar simulado" : e.tipo === "desafio" ? "⚔️ Começar desafio" : "🎯 Começar treino"} · ${e.n} questões</button>`}
-        <button type="button" class="btn ghost" data-x>Agora não</button></div>`);
+        <button type="button" class="btn ghost" data-x>Agora não</button></div>
+      ${e.tipo !== "trofeu" ? `<p class="small muted tr-banco" hidden></p>` : ""}
+      ${e.tipo === "licao" || e.tipo === "desafio" ? `<div class="tr-vid" data-vid></div>` : ""}`);
     el.querySelector("[data-x]").onclick = fecharFolha;
+    const vb = el.querySelector("[data-vid]"); if (vb) Videos.montar(vb, g, lista, k);
+    const hb = el.querySelector(".tr-banco"); if (hb) historicoEtapa(e).then(h => {
+      if (!h || !h.feitas || !hb.isConnected) return;
+      hb.hidden = false;
+      hb.textContent = `No banco de questões você já resolveu ${h.feitas} ${h.feitas === 1 ? "questão" : "questões"} destes assuntos (${Math.round(100 * h.certas / h.feitas)}% de acerto)${h.pend ? ` e ${h.pend} ${h.pend === 1 ? "está" : "estão"} no caderno de erros` : ""}. O treino mostra primeiro as que você ainda não fez.`;
+    });
     const lv = el.querySelector("[data-livro]"); if (lv) lv.onclick = () => { fecharFolha(); APP.irLivro(e.livro[0], e.livro[1]); };
     const ir = el.querySelector("[data-ir]"); if (ir) ir.onclick = () => { fecharFolha(); iniciarTreino(g, lista, k); };
     const tr = el.querySelector("[data-trofeu]"); if (tr) tr.onclick = () => { fecharFolha(); concluir(g, lista, k, 1, 1, true); };
   }
+
+  /* ---------- videoaulas recomendadas ----------
+     missoes/<missão>/videos.json (gerado pela curadoria): { nicho, canais:{chave:nome}, matriz:{matéria:[chaves]},
+     etapas:{ idDaLição: [{v: id do vídeo, t: título, c: canal, ch: chave do canal, s: segundos, emb?: false}] } }.
+     Lição sem vídeo cadastrado (ou arquivo ausente) → cartões de busca no YouTube com o assunto + canal recomendado.
+     Desafio → junta o 1º vídeo de cada lição da mesma unidade. "Assistido" fica no progresso da trilha (p.vis). */
+  const Videos = (function () {
+    // matriz reserva (a mesma da curadoria), usada só se o videos.json não carregar
+    const RESERVA = {
+      militar: { mat: ["Universo Narrado", "Equaciona com Paulo Pereira", "Professor Ferretto"], fis: ["Universo Narrado", "Física com Boaro", "Prof. Renato Brito"], qui: ["Química do Monstro", "Prof. Gabriel Cabral"], ing: ["Teacher Murilo", "Inglês com Gringos"], por: ["Português com Noslen", "Prof. Leo (Português)"] },
+      vestibular: { mat: ["Professor Ferretto", "Gis com Giz"], fis: ["Física Total (Ivys Urquiza)", "Física com Boaro"], qui: ["Química Simples", "Química do Monstro"], bio: ["Biologia Total (Jubilut)", "Prof. Guilherme Goulart", "Samuel Cunha"], his: ["Se Liga nessa História", "Parabólica (Pedro Rennó)"], geo: ["Parabólica (Pedro Rennó)", "Se Liga nessa História"], por: ["Português com Noslen", "Redação e Gramática Zica"], lit: ["Português com Noslen", "Redação e Gramática Zica"], ing: ["Teacher Murilo", "Inglês com Gringos"], fil: ["Se Liga nessa História"], soc: ["Parabólica (Pedro Rennó)"] },
+    };
+    const nichoPadrao = () => ["en", "efomm", "afa", "espcex", "ita", "ime"].includes(CFG.id) ? "militar" : "vestibular";
+    const busca = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+    const assistir = v => "https://www.youtube.com/watch?v=" + v;
+    const dur = s => !s ? "" : s >= 3600 ? `${Math.floor(s / 3600)}h${String(Math.round(s % 3600 / 60)).padStart(2, "0")}` : `${Math.round(s / 60)} min`;
+    const sigla = n => n.replace(/^(Prof\.?|Professor|Teacher)\s+/i, "").split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    const corCanal = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 55% 45%)`; };
+
+    async function dados() {
+      const id = CFG.id; if (id in ST.videos) return ST.videos[id];
+      try { const r = await fetch(CFG.dir + "/videos.json"); ST.videos[id] = r.ok ? await r.json() : null; } catch (e) { ST.videos[id] = null; }
+      return ST.videos[id];
+    }
+    function canaisDe(d, m) {
+      if (d && d.matriz && d.matriz[m]) return d.matriz[m].map(k => d.canais[k]).filter(Boolean);
+      return (RESERVA[(d && d.nicho) || nichoPadrao()][m] || []);
+    }
+    function lista(d, g, lst, k) {
+      const { e, u } = lst[k];
+      if (e.tipo === "licao") {
+        const vs = (d && d.etapas && d.etapas[e.id]) || [];
+        const buscas = vs.length >= 2 ? [] : [...new Set(lista_m(e.m))].flatMap(m => canaisDe(d, m).slice(0, 2 - vs.length).map(c => ({ busca: true, t: e.titulo, c, m })));
+        return vs.concat(buscas);
+      }
+      // desafio: revisão das lições da unidade
+      const out = [];
+      u.etapas.filter(x => x.tipo === "licao").forEach(x => { const v = d && d.etapas && (d.etapas[x.id] || [])[0]; if (v) out.push(Object.assign({ licao: x.titulo }, v)); });
+      return out.slice(0, 5);
+    }
+    async function montar(box, g, lst, k) {
+      const d = await dados(); if (!box.isConnected) return;
+      const vs = lista(d, g, lst, k); if (!vs.length) { box.remove(); return; }
+      const vis = P().vis, nAss = () => vs.filter(v => v.v && vis[v.v]).length, comId = vs.filter(v => v.v).length;
+      const cont = () => `${vs.length} ${vs.length === 1 ? "aula sugerida" : "aulas sugeridas"}${comId ? ` · ${nAss()}/${comId} assistida${nAss() === 1 ? "" : "s"}` : ""}`;
+      box.innerHTML = `<button type="button" class="tr-vid-cab" aria-expanded="false" aria-controls="tr-vid-corpo">
+          <span class="tr-vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+          <span class="tr-vid-tit"><b>Videoaulas recomendadas</b><small data-cont>${cont()}</small></span>
+          <span class="tr-vid-seta" aria-hidden="true">⌄</span></button>
+        <div class="tr-vid-corpo" id="tr-vid-corpo"><div class="tr-vid-in">
+          ${vs.map((v, i) => cartao(v, i)).join("")}
+          <p class="small muted tr-vid-nota">Aulas de canais especialistas do YouTube, escolhidas pelo assunto da etapa${d && d.nicho === "militar" ? " e pelo nível das provas militares" : ""}. Os vídeos são dos próprios canais.</p>
+        </div></div>`;
+      const cab = box.querySelector(".tr-vid-cab");
+      cab.onclick = () => { const ab = box.classList.toggle("aberto"); cab.setAttribute("aria-expanded", ab); };
+      const atualizar = () => { const c = box.querySelector("[data-cont]"); if (c) c.textContent = cont(); };
+      box.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => player(vs[+b.dataset.ver], () => { marcar(vs[+b.dataset.ver].v, true, box); atualizar(); }));
+      box.querySelectorAll("[data-ass]").forEach(c => c.onchange = () => { marcar(c.dataset.ass, c.checked, box); atualizar(); });
+    }
+    function cartao(v, i) {
+      if (v.busca) return `<div class="tr-vc busca">
+          <a class="tr-vc-capa" href="${busca(v.t + " " + v.c)}" target="_blank" rel="noopener" aria-label="Buscar no YouTube"><span>🔎</span></a>
+          <div class="tr-vc-info"><b class="tr-vc-t">${esc(v.t)}: aulas no canal ${esc(v.c)}</b>
+            <span class="tr-vc-canal"><i style="--cc:${corCanal(v.c)}">${esc(sigla(v.c))}</i>${esc(v.c)} <em title="Canal recomendado para esta trilha">✓ recomendado</em></span>
+            <div class="tr-vc-bts"><a class="btn sm" href="${busca(v.t + " " + v.c)}" target="_blank" rel="noopener">Buscar no YouTube ↗</a></div></div></div>`;
+      const ass = !!P().vis[v.v];
+      return `<div class="tr-vc ${ass ? "visto" : ""}" data-vc="${esc(v.v)}">
+          <button type="button" class="tr-vc-capa" data-ver="${i}" aria-label="Assistir: ${esc(v.t)}" ${v.emb === false ? "hidden" : ""}>
+            <img src="https://i.ytimg.com/vi/${encodeURIComponent(v.v)}/mqdefault.jpg" alt="" loading="lazy"><span class="tr-vc-pl">▶</span>${v.s ? `<small>${dur(v.s)}</small>` : ""}</button>
+          ${v.emb === false ? `<a class="tr-vc-capa" href="${assistir(v.v)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.v)}/mqdefault.jpg" alt="" loading="lazy"><span class="tr-vc-pl">↗</span></a>` : ""}
+          <div class="tr-vc-info">${v.licao ? `<small class="muted">${esc(v.licao)}</small>` : ""}<b class="tr-vc-t">${esc(v.t)}</b>
+            <span class="tr-vc-canal"><i style="--cc:${corCanal(v.c)}">${esc(sigla(v.c))}</i>${esc(v.c)} <em title="Canal recomendado para esta trilha">✓ recomendado</em></span>
+            <div class="tr-vc-bts">${v.emb === false ? "" : `<button type="button" class="btn sm primary" data-ver="${i}">▶ Assistir aqui</button>`}
+              <a class="btn sm ghost" href="${assistir(v.v)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+              <label class="tr-vc-ass"><input type="checkbox" data-ass="${esc(v.v)}" ${ass ? "checked" : ""}> Assistido</label></div></div></div>`;
+    }
+    function marcar(v, sim, box) {
+      const p = P(); if (sim) p.vis[v] = hoje(); else delete p.vis[v]; salvar();
+      (box || document).querySelectorAll(`[data-vc="${CSS.escape(v)}"]`).forEach(c => { c.classList.toggle("visto", sim); const ck = c.querySelector("[data-ass]"); if (ck) ck.checked = sim; });
+    }
+    function player(v, aoMarcar) {
+      fecharPlayer();
+      const f = document.createElement("div"); f.className = "tr-pl-fundo"; f.id = "tr-player";
+      f.innerHTML = `<div class="tr-pl" role="dialog" aria-modal="true" aria-label="${esc(v.t)}">
+          <div class="tr-pl-topo"><div><b>${esc(v.t)}</b><small>${esc(v.c)}</small></div><button type="button" class="tr-pl-x" aria-label="Fechar vídeo">✕</button></div>
+          <div class="tr-pl-tela"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.v)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="tr-pl-pe"><a class="btn sm ghost" href="${assistir(v.v)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+            <button type="button" class="btn sm primary" data-feito>${P().vis[v.v] ? "✓ Já assistida" : "Marcar como assistida"}</button></div></div>`;
+      const fechar = () => fecharPlayer();
+      f.addEventListener("click", e => { if (e.target === f) fechar(); });
+      f.querySelector(".tr-pl-x").onclick = fechar;
+      f.querySelector("[data-feito]").onclick = () => { aoMarcar(); fechar(); APP.toast("Aula marcada como assistida."); };
+      f._esc = e => { if (e.key === "Escape") fechar(); }; document.addEventListener("keydown", f._esc);
+      document.body.appendChild(f); setTimeout(() => f.querySelector(".tr-pl-x").focus(), 50);
+    }
+    function fecharPlayer() { const f = document.getElementById("tr-player"); if (f) { document.removeEventListener("keydown", f._esc); f.remove(); } }
+    return { montar, fecharPlayer };
+  })();
 
   /* ---------- treino (perguntas) ---------- */
   async function questoes(area) {
@@ -137,13 +243,33 @@
     return (ST.questoes[k] = (await r.json()).filter(q => CFG.filtro(q) && Number.isInteger(q.r)));
   }
   const embaralhar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* ---------- ligação com o Banco de questões ----------
+     O banco guarda cada resposta por id da questão (doc "questoes": r[id] = [alternativa, acertou, quando]).
+     A trilha usa as mesmas questões e os mesmos ids: o que se responde aqui entra no banco (caderno de erros,
+     estatísticas, questões do dia) e o que já foi feito no banco muda a ordem do treino. */
+  async function historico() { try { return (APP.historico && await APP.historico()) || {}; } catch (e) { return {}; } }
+  // ordem do treino: primeiro as que a pessoa nunca fez, depois as que errou, por último as que já acertou
+  function porHistorico(lista, h) {
+    const peso = q => { const r = h[q.id]; return !r ? 0 : r[1] ? 2 : 1; };
+    return lista.map((q, i) => [peso(q), i, q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  }
+  async function historicoEtapa(e) {
+    try {
+      const h = await historico(); if (!Object.keys(h).length) return null;
+      const ms = [...new Set(lista_m(e.m || []))]; let feitas = 0, certas = 0, pend = 0;
+      for (const m of ms) for (const q of (await questoes(AREA[m])).filter(q => q.m === m && (e.tipo !== "licao" || e.t.includes(q.t)))) {
+        const r = h[q.id]; if (!r) continue; feitas++; if (r[1]) certas++; else pend++;
+      }
+      return { feitas, certas, pend };
+    } catch (x) { return null; }
+  }
   async function montar(e) {
-    const ms = lista_m(e.m);
+    const ms = lista_m(e.m), h = await historico();
     const pools = {};
-    for (const m of new Set(ms)) pools[m] = embaralhar((await questoes(AREA[m])).filter(q => q.m === m));
+    for (const m of new Set(ms)) pools[m] = porHistorico(embaralhar((await questoes(AREA[m])).filter(q => q.m === m)), h);
     if (e.tipo === "licao") {
       const todas = ms.flatMap(m => pools[m]);
-      const certos = embaralhar(todas.filter(q => e.t.includes(q.t))), outros = embaralhar(todas.filter(q => !e.t.includes(q.t)));
+      const certos = porHistorico(embaralhar(todas.filter(q => e.t.includes(q.t))), h), outros = porHistorico(embaralhar(todas.filter(q => !e.t.includes(q.t))), h);
       return certos.concat(outros).slice(0, e.n);
     }
     // matéria repetida na lista = peso maior (ex.: Matemática vale metade do 2º dia do ENEM)
@@ -185,6 +311,7 @@
   function verificar() {
     const z = ST.quiz, q = z.qs[z.i], fundo = document.getElementById("tr-quiz"); if (!z || z.respondida || z.escolha == null) return;
     z.respondida = true; const ok = z.escolha === q.r;
+    try { if (APP.registrar) APP.registrar(q, z.escolha); } catch (e) { }   // conta no banco de questões, no caderno de erros e nas estatísticas
     if (ok) { z.acertos++; z.combo++; } else z.combo = 0;
     fundo.querySelectorAll("[data-alt]").forEach(x => { const i = +x.dataset.alt; x.disabled = true; if (i === q.r) x.classList.add("certa"); else if (i === z.escolha) x.classList.add("errada"); });
     const frases = ["Mandou bem!", "Isso aí!", "Perfeito!", "Arrasou!", "Excelente!"];
@@ -275,5 +402,5 @@
   }
 
   window.LAComp = window.LAComp || {};
-  window.LAComp.Trilha = { render, _quiz: () => ST.quiz, sair() { sairQuiz(); fecharFolha(); document.querySelectorAll(".tr-festa").forEach(x => x.remove()); } };
+  window.LAComp.Trilha = { render, _quiz: () => ST.quiz, sair() { sairQuiz(); fecharFolha(); Videos.fecharPlayer(); document.querySelectorAll(".tr-festa").forEach(x => x.remove()); } };
 })();
