@@ -129,7 +129,7 @@
   }
   async function abrir(id) {
     const m = MISSOES.find(x => x.id === id); if (!m) return lista();
-    if (ST.aberta !== id) ST.mat = "";
+    if (ST.aberta !== id) { ST.mat = null; ST.bancoTudo = false; }   // null = abre na 1ª matéria (lista curta no celular)
     ST.aberta = id; tocar();
     CONT.innerHTML = `<div class="page mis-page">
       <div class="mis-hero" style="background-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.8)),url('${m.foto}')">
@@ -154,11 +154,12 @@
     if (ST.aba === "trilha") { if (window.LAComp && LAComp.Trilha) LAComp.Trilha.render(c, APP, MIS().trilha); else c.innerHTML = `<div class="card">Atualize a página para abrir a trilha.</div>`; return; }
     if (ST.aba === "raiox") c.innerHTML = raiox(); else if (ST.aba === "insights") c.innerHTML = insights(); else if (ST.aba === "provas") c.innerHTML = provas(); else c.innerHTML = banco();
     c.querySelectorAll("[data-treinar]").forEach(b => b.onclick = () => { const [m, t, ano] = JSON.parse(b.dataset.treinar); parar(); APP.irBanco(Object.assign({}, MIS().banco, { m: m || "", t: t || "", ano: ano || "" })); });
-    c.querySelectorAll("[data-rx-m]").forEach(b => b.onclick = () => { ST.mat = b.dataset.rxM; corpo(); });
+    c.querySelectorAll("[data-rx-m]").forEach(b => b.onclick = () => { ST.mat = b.dataset.rxM; ST.bancoTudo = false; corpo(); });
+    c.querySelectorAll("[data-bt-mais]").forEach(b => b.onclick = () => { ST.bancoTudo = true; corpo(); });
   }
   function raiox() {
     const R = D().raiox, nm = m => (R.materias.find(x => x.m === m) || {}).nome || m;
-    const sel = ST.mat ? R.materias.filter(x => x.m === ST.mat) : R.materias;
+    const atual = ST.mat == null ? R.materias[0].m : ST.mat, sel = atual ? R.materias.filter(x => x.m === atual) : R.materias;
     return `<div class="stack">
       <div class="card stack"><h2>O que é o raio-x</h2><p class="small muted">${R.desc ? esc(R.desc) : `Contamos as ${R.total} questões objetivas do Módulo I do PISM de ${R.anos[0]} a ${R.anos[R.anos.length - 1]} (${R.anos.length} provas) e separamos por matéria e assunto.`} A porcentagem mostra quanto cada assunto pesa. Use para decidir o que estudar primeiro.</p></div>
       <div class="rx-dupla">
@@ -169,7 +170,7 @@
       <div class="card stack"><h3>Peso de cada matéria na prova</h3>${R.materias.map(x => `<div class="rx-linha"><span class="rx-t"><b>${esc(x.nome)}</b><small>${x.n} questões</small></span><span class="rx-p">${x.p}%</span></div>${barra(x.p * 4, COR[x.m])}`).join("")}
         <p class="small muted">${esc(R.nota || "No Módulo I, cada matéria tem o mesmo número de questões objetivas; a diferença está nos assuntos de dentro de cada matéria.")}</p></div>
       <div class="card stack"><h3>Dentro de cada matéria</h3>
-        <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="qb-chip ${ST.mat ? "" : "on"}" data-rx-m="">Todas</button>${R.materias.map(x => `<button type="button" class="qb-chip ${ST.mat === x.m ? "on" : ""}" data-rx-m="${x.m}">${esc(x.nome)}</button>`).join("")}</div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="qb-chip ${atual ? "" : "on"}" data-rx-m="">Todas</button>${R.materias.map(x => `<button type="button" class="qb-chip ${atual === x.m ? "on" : ""}" data-rx-m="${x.m}">${esc(x.nome)}</button>`).join("")}</div>
         ${sel.map(x => `<div class="rx-mat"><h4 style="color:${COR[x.m]}">${esc(x.nome)}</h4>
           ${x.topicos.map((t, i) => `<div class="rx-linha"><span class="rx-t"><b>${esc(t.t)}</b><small>${t.n} ${t.n === 1 ? "questão" : "questões"}${i === 0 ? " · o que mais cai" : i === x.topicos.length - 1 && x.topicos.length > 2 ? " · o que menos cai" : ""}</small></span><span class="rx-p">${t.p}%</span><button class="btn sm ghost" type="button" data-treinar='${esc(JSON.stringify([x.m, t.t]))}'>Treinar</button></div>${barra(t.p, COR[x.m])}`).join("")}
         </div>`).join("")}
@@ -195,9 +196,13 @@
     const R = D().raiox, todos = [], m = MIS();
     R.materias.forEach(x => x.topicos.forEach(t => todos.push({ m: x.m, nome: x.nome, t: t.t, n: t.n })));
     todos.sort((a, b) => b.n - a.n);
+    // filtro por matéria (o mesmo do raio-x) e lista curta: os 25 que mais caem, com "ver todos"
+    const fm = ST.mat || "", lista = todos.map((x, i) => Object.assign({ pos: i + 1 }, x)).filter(x => !fm || x.m === fm), LIM = 25, mostra = ST.bancoTudo ? lista : lista.slice(0, LIM);
     return `<div class="stack"><div class="card stack"><h2>Banco especializado ${esc(m.curto)}</h2><p class="small muted">${R.total} questões ${m.bancoDesc ? `${esc(m.bancoDesc)} (${R.anos[0]} a ${R.anos[R.anos.length - 1]})` : m.id === "enem" ? `do ENEM (${R.anos[0]} a ${R.anos[R.anos.length - 1]})` : "objetivas do Módulo I"}, com gabarito oficial. Os assuntos estão em ordem do que mais cai para o que menos cai: comece pelo topo.</p>
         <div><button class="btn primary" type="button" data-treinar='${JSON.stringify(["", ""])}'>Treinar todas as questões do ${esc(m.curto)}</button></div></div>
-      <div class="card stack">${todos.map((x, i) => `<div class="rx-linha"><span class="rx-n">${i + 1}</span><span class="rx-t"><b>${esc(x.t)}</b><small style="color:${COR[x.m]}">${esc(x.nome)}</small></span><span class="rx-p">${x.n}</span><button class="btn sm" type="button" data-treinar='${esc(JSON.stringify([x.m, x.t]))}'>Treinar</button></div>`).join("")}</div></div>`;
+      <div class="card stack"><div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="qb-chip ${fm ? "" : "on"}" data-rx-m="">Todas</button>${R.materias.map(x => `<button type="button" class="qb-chip ${fm === x.m ? "on" : ""}" data-rx-m="${x.m}">${esc(x.nome)}</button>`).join("")}</div>
+        ${mostra.map(x => `<div class="rx-linha"><span class="rx-n">${x.pos}</span><span class="rx-t"><b>${esc(x.t)}</b><small style="color:${COR[x.m]}">${esc(x.nome)}</small></span><span class="rx-p">${x.n}</span><button class="btn sm" type="button" data-treinar='${esc(JSON.stringify([x.m, x.t]))}'>Treinar</button></div>`).join("")}
+        ${lista.length > mostra.length ? `<button type="button" class="btn" data-bt-mais>Ver todos os ${lista.length} assuntos</button>` : ""}</div></div>`;
   }
 
   function render(cont, app) {

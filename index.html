@@ -1121,7 +1121,7 @@ h3 .on-dot{margin-right:4px}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=5.8">
+<link rel="stylesheet" href="css/componentes.css?v=5.9">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1132,8 +1132,8 @@ h3 .on-dot{margin-right:4px}
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=3.0"></script>
 <script src="js/componentes/Simulados.js?v=1.2"></script>
-<script src="js/componentes/Missoes.js?v=1.4"></script>
-<script src="js/componentes/Trilha.js?v=1.4"></script>
+<script src="js/componentes/Missoes.js?v=1.5"></script>
+<script src="js/componentes/Trilha.js?v=1.5"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=3.9"></script>
 <script src="js/componentes/Pro.js?v=3.1"></script>
@@ -2636,8 +2636,9 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.45";
+const APP_VERSAO="3.46";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Melhor no celular e no tablet 📱",d:"As videoaulas da trilha agora rolam normalmente dentro da etapa, e a página de trás fica parada (antes ela rolava sem fim). A Biblioteca cabe na tela do celular, o raio-x e o banco especializado das missões ficaram mais curtos (uma matéria por vez) e a barra do leitor de livros não some mais atrás do topo."},
   {t:"Resolução comentada em todas as questões 🎓",d:"Depois de responder, aparece a caixa “Resolução comentada”: em centenas de questões já há a resolução em vídeo de um professor para assistir dentro do app; nas demais, um botão abre as resoluções daquela questão no YouTube. E as provas de 2025 e 2026 da Escola Naval ganharam explicação escrita, passo a passo."},
   {t:"Resolução também na trilha",d:"No treino das Missões, depois de verificar a resposta, dá para ver a explicação ou a resolução em vídeo antes de seguir."},
   {t:"Videoaulas em cada etapa da trilha ▶️",d:"Nas Missões, cada lição agora tem “Videoaulas recomendadas”: aulas reais de canais especialistas (Universo Narrado, Ferretto, Noslen, Boaro, Química do Monstro e outros), escolhidas pelo assunto e pela prova. Dá para assistir dentro do app e marcar como assistida."},
@@ -3585,7 +3586,7 @@ function qbVideo(x){const v=x.rv;if(!v)return;const ant=$("#tr-player");if(ant)a
   f.innerHTML=`<div class="tr-pl" role="dialog" aria-modal="true" aria-label="Resolução da questão"><div class="tr-pl-topo"><div><b>Resolução: ${esc(qbRotulo(x))}, ${qbProva(x)==="pas"?"item":"questão"} ${x.n}</b><small>${esc(x.rvc||"")}</small></div><button type="button" class="tr-pl-x" aria-label="Fechar vídeo">✕</button></div>
     <div class="tr-pl-tela"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Resolução em vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <div class="tr-pl-pe"><a class="btn sm ghost" href="https://www.youtube.com/watch?v=${encodeURIComponent(v)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div></div>`;
-  const fechar=()=>{document.removeEventListener("keydown",esc_);f.remove()},esc_=e=>{if(e.key==="Escape")fechar()};
+  const fechar=()=>{document.removeEventListener("keydown",esc_);f.remove();document.documentElement.classList.remove("tr-sem-rolagem")},esc_=e=>{if(e.key==="Escape")fechar()};document.documentElement.classList.add("tr-sem-rolagem");
   f.addEventListener("click",e=>{if(e.target===f)fechar()});f.querySelector(".tr-pl-x").onclick=fechar;document.addEventListener("keydown",esc_);document.body.appendChild(f)}
 // letra de cada opção: A–E, ou C/E nos itens "certo ou errado" do PAS
 const qbL=(x,k)=>x.ce?"CE"[k]:"ABCDE"[k];
@@ -3985,6 +3986,7 @@ function qbCadernoHtml(){
     ${mats.length?`<div class="qb-cad-mats">${mats.slice(0,8).map(([m,n])=>`<span class="pill">${esc(m)} <b>${n}</b></span>`).join("")}${q.f.area?`<span class="small muted">· contagem das áreas já carregadas</span>`:""}</div>`:""}</div>`}
 function qbMeuCadernoHtml(){
   const l=qbMinhas(),doc=qbEstado().doc||{r:{}},certas=l.filter(x=>doc.r[x.id]&&doc.r[x.id][1]).length;
+  if(!l.length&&!iaEditalDisponivel())return "";   // sem IA a importação por foto não funciona: não promete
   return `<div class="card qb-meucad"><div class="qb-cad-top"><span class="qb-cad-ic">📒</span><div style="min-width:0;flex:1"><h3>Meu caderno de questões</h3>
     <p class="small muted">${l.length?`<b style="color:var(--fg)">${l.length}</b> ${l.length===1?"questão importada":"questões importadas"}, todas resolvidas · ${certas} ${certas===1?"acerto":"acertos"}. Elas aparecem como “Banco de questões · Questão nº”.`:"Tire foto de uma questão de qualquer prova, livro ou lista: a IA digita a questão e ela entra aqui como resolvida."}</p></div>
     <div class="row" style="gap:6px"><button class="btn primary" type="button" id="qb-importar">${ico("plus")}Importar questão</button>${l.length?`<button class="btn" type="button" id="qb-meu-cad">${ico("bookmark")}${qbEstado().f.prova==="minhas"?"Fechar caderno":"Abrir caderno"}</button>`:""}</div></div></div>`}
@@ -4532,6 +4534,10 @@ function vozPainelHtml(canal,titulo,prev){
 /* Aplicativos (Android .apk e Windows .exe): o site avisa quando a chamada começa e termina,
    para o app manter a chamada viva com o app fechado (Android: serviço em primeiro plano; Windows: fica perto do relógio). */
 const EH_APP=/LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||window.LogicAndroid);
+/* altura do cabeçalho do celular/tablet em --topbar-h: as barras que grudam no topo (trilha, leitor de livros) ficam logo abaixo dele */
+(function(){const medir=()=>{const t=document.querySelector(".topbar-m");const h=t&&getComputedStyle(t).display!=="none"?Math.round(t.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--topbar-h",h+"px")};
+  addEventListener("resize",medir);addEventListener("orientationchange",medir);
+  const raiz=document.getElementById("root");if(raiz&&window.MutationObserver)new MutationObserver(medir).observe(raiz,{childList:true});setTimeout(medir,0)})();
 const APP_PLAT=window.LogicAndroid?"android":window.logicApp?"windows":"";
 const appVersao=()=>{try{return window.LogicAndroid?String(window.LogicAndroid.versao()):window.logicApp&&window.logicApp.versao?String(window.logicApp.versao()):""}catch(e){return ""}};
 let appChamadaAtiva=false;
@@ -4759,15 +4765,17 @@ const TUT_CAPS=[["estudos","Estudos","📚"],["prova","Prova","🎯"],["comunida
 const TUT_PASSOS=[
   {v:"inicio",c:"estudos",e:"🏠",t:"Seu painel do dia",x:"Tudo começa aqui: o botão para começar a estudar, a meta de hoje, o próximo bloco e um resumo da sua semana.",d:"Toque em <b>Começar a estudar</b> e escolha pomodoro ou cronômetro.",a:".ini-play"},
   {v:"semana",c:"estudos",e:"🗓️",t:"Minha semana",x:"Seu plano de estudos, dia a dia, montado a partir das suas matérias e horários. Arraste o cartão para os lados para ver os outros dias.",d:"Marque um bloco como feito e veja o progresso subir.",a:".dia-card, .week"},
-  {v:"questoes",c:"estudos",e:"❓",t:"Banco de questões",x:"Milhares de questões reais com gabarito oficial: ENEM, EsPCEx, PISM e PAS. Filtre por matéria, tópico, ano e dificuldade.",d:"Errou? A questão vai para o <b>caderno de erros</b> e você pode refazer até acertar.",a:".qb-filtros"},
+  {v:"questoes",c:"estudos",e:"❓",t:"Banco de questões",x:"Mais de 10 mil questões reais com gabarito oficial: ENEM, PISM, PAS e provas militares (Escola Naval, EsPCEx, AFA, EFOMM e outras). Depois de responder, veja a resolução comentada.",d:"Errou? A questão vai para o <b>caderno de erros</b> e você pode refazer até acertar.",a:".qb-filtros"},
   {v:"estante",c:"estudos",e:"🗂️",t:"Minha estante",x:"Seus arquivos de estudo organizados em categorias que você cria (Matemática, Geografia…). Abra um PDF ou uma foto e escreva por cima com caneta, marca-texto e borracha.",d:"Crie um caderno em branco pautado ou quadriculado para fazer resumos à mão.",a:".est-cats"},
-  {v:"pomodoro",c:"estudos",e:"🍅",t:"Pomodoro",x:"Foco com tempo marcado e pausa no fim. Cada sessão conta para a sua meta e para os desafios.",d:"Escolha a matéria antes de começar: assim suas estatísticas ficam certinhas.",a:".pomo"},
+  {v:"missoes",c:"estudos",e:"🎯",t:"Missões",x:"Uma missão para cada prova (PISM 1, ENEM, Escola Naval): trilha do ano com videoaulas e treinos, raio-x do que mais cai, provas antigas e banco só daquela prova.",d:"Comece pela aba <b>Trilha</b>: cada etapa tem aula em vídeo e questões reais.",a:"#main .card"},
+  {v:"pomodoro",c:"estudos",e:"🍅",t:"Pomodoro",x:"Foco com tempo marcado e pausa no fim. Cada sessão conta para a sua meta do dia.",d:"Escolha a matéria antes de começar: assim suas estatísticas ficam certinhas.",a:".pomo"},
   {v:"cronometro",c:"estudos",e:"⏱️",t:"Cronômetro",x:"Prefere estudar sem relógio apertando? O cronômetro conta o tempo livremente e você para quando terminar.",d:"Ao finalizar, anote o assunto para agendar revisões em 1, 7 e 30 dias.",a:"#main .card"},
   {v:"desafios",c:"estudos",e:"🏆",t:"Desafios",x:"Missões diárias, semanais e mensais que viram XP, níveis, molduras e títulos para o seu perfil. Estudar vira jogo!",d:"Quando um desafio fica pronto, aparece o botão de resgatar.",a:"#main .card"},
   {v:"estatisticas",c:"estudos",e:"📊",t:"Estatísticas",x:"Gráficos do seu tempo de estudo, das matérias e dos acertos. Ótimo para descobrir onde focar.",d:"Compare as últimas semanas para ver sua evolução.",a:"#main .card"},
-  {v:"edital",c:"prova",e:"🔎",t:"Escanear edital",x:"Envie o edital ou a ficha de orientação da prova da escola (FOA). A IA separa todos os tópicos por matéria para você.",d:"Pode mandar uma ficha por matéria e escolher <b>Juntar com a prova atual</b>.",a:"#ed-body"},
+  {v:"edital",c:"prova",e:"🔎",t:"Escanear edital",x:"Envie o edital ou a ficha de orientação da prova da escola (FOA) e organize os tópicos por matéria.",d:"Pode mandar uma ficha por matéria e escolher <b>Juntar com a prova atual</b>.",a:"#ed-body"},
   {v:"topicos",c:"prova",e:"✅",t:"Tópicos da prova",x:"A lista do que cai na prova, matéria por matéria. Marque o que já estudou e acompanhe a contagem regressiva até o dia.",d:"Use <b>Fazer triagem da prova</b> para encaixar a prova na sua semana.",a:"#main .card",se:()=>!!S.edital},
-  {v:"flashcards",c:"prova",e:"🃏",t:"Flashcards",x:"Crie cartões de pergunta e resposta ou peça para a IA montar. A revisão volta no dia certo para você não esquecer.",d:"Revise com o teclado: espaço vira o cartão; 1, 2 e 3 dão a nota.",a:"#main .card, #fc-novo"},
+  {v:"biblioteca",c:"prova",e:"📚",t:"Biblioteca",x:"Livros didáticos de uso livre, separados por matéria, com sumário que abre direto na página do assunto.",d:"Toque num assunto embaixo do livro para ir direto à página.",a:"#main .card"},
+  {v:"flashcards",c:"prova",e:"🃏",t:"Flashcards",x:"Crie cartões de pergunta e resposta. A revisão volta no dia certo para você não esquecer.",d:"Revise com o teclado: espaço vira o cartão; 1, 2 e 3 dão a nota.",a:"#main .card, #fc-novo"},
   {v:"grupos",c:"comunidade",se:()=>!SO_CONVERSA,e:"👥",t:"Meus grupos",x:"Grupos de estudo com chat, arquivos, canal de voz e ranking só da turma. Estudar junto rende mais!",d:"Crie um grupo e chame os colegas de sala.",a:"#main .card, #g-novo"},
   {v:"buscarGrupos",c:"comunidade",se:()=>!SO_CONVERSA,e:"🧭",t:"Buscar grupos",x:"Encontre grupos abertos de quem estuda para a mesma prova que você.",d:"Busque pelo nome da prova, como ENEM ou EsPCEx.",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="buscarGrupos"))},
   {v:"voz",c:"comunidade",se:()=>!SO_CONVERSA,e:"🎙️",t:"Voz global",x:"Uma sala de voz aberta para estudar “junto” com gente do Brasil inteiro, enquanto usa o pomodoro ou o banco de questões.",d:"Use fone de ouvido para não dar eco.",a:"#main .card"},
@@ -4775,15 +4783,16 @@ const TUT_PASSOS=[
   {v:"mensagens",c:"comunidade",e:"✉️",t:"Mensagens",x:"Conversas privadas, só entre você e a outra pessoa, com fotos, arquivos, áudios e chamada de vídeo.",d:"Na chamada dá para compartilhar a tela (no computador).",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="mensagens"))},
   {v:"amigos",c:"comunidade",se:()=>!SO_CONVERSA,e:"🫂",t:"Amigos",x:"Veja quem está online, adicione amigos e chame para uma chamada de vídeo de estudo.",d:"A bolinha verde mostra quem está online agora.",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="amigos"))},
   {v:"ranking",c:"comunidade",se:()=>!SO_CONVERSA,e:"🥇",t:"Ranking",x:"Quem mais estudou hoje, na semana e no mês. Uma competição saudável para manter o ritmo.",d:"Um pomodoro já coloca você no ranking de hoje.",a:"#main .card"},
-  {v:"perfil",c:"conta",e:"🙋",t:"Meu perfil",x:"Sua foto, bio e as conquistas que você ganhou nos desafios: molduras, títulos e emblemas.",d:"Equipe um título raro e mostre para os amigos.",a:"#main .card"},
+  {v:"perfil",c:"conta",e:"🙋",t:"Meu perfil",x:"Seu nome, sua foto e os dados da sua conta.",d:"Uma foto ajuda a deixar o app com a sua cara.",a:"#main .card"},
   {v:"aparencia",c:"conta",e:"🎨",t:"Aparência",x:"Deixe o site com a sua cara: tema claro ou escuro, estilo da interface e cor neon.",d:"Teste a cor neon com borda animada.",a:"#main .card"},
-  {v:"config",c:"conta",e:"⚙️",t:"Configurações",x:"Ajuste suas matérias, horas de estudo, privacidade e notificações.",d:"Mudou a rotina? Edite as horas e escolha incluir ou substituir na semana.",a:"#main .card"},
+  {v:"config",c:"conta",e:"⚙️",t:"Configurações",x:"Ajuste suas matérias, horas de estudo e notificações.",d:"Mudou a rotina? Edite as horas e escolha incluir ou substituir na semana.",a:"#main .card"},
   {v:"tutorial",c:"conta",e:"🧭",t:"Tutorial",x:"Aqui no fim do menu fica este tutorial. Volte quando quiser rever alguma parte.",d:"Dá para repetir só um capítulo, sem fazer o tour inteiro.",a:"#main .card"}];
 const TUT={ativo:false,i:0,lista:[]};
 const tutChave=()=>"la_tut_"+(S.uid||"visitante");
 function tutDados(){try{return JSON.parse(localStorage.getItem(tutChave())||"{}")||{}}catch(e){return {}}}
 function tutSalvar(d){try{localStorage.setItem(tutChave(),JSON.stringify(d))}catch(e){}}
-const tutPassosValidos=()=>TUT_PASSOS.filter(p=>!p.se||p.se());
+const tutPassosValidos=()=>TUT_PASSOS.filter(p=>(!p.se||p.se())&&!TELAS_FORA.has(p.v)&&!(SO_CONVERSA&&TELAS_SOCIAIS.has(p.v)));
+const tutCapsValidas=()=>TUT_CAPS.filter(([k])=>tutPassosValidos().some(p=>p.c===k));
 // primeira vez: pergunta se a pessoa quer o tour
 function tutTalvezPerguntar(){const d=tutDados();if(d.perguntado||S.tutPerguntou||TUT.ativo)return;S.tutPerguntou=true;
   setTimeout(()=>{if(document.querySelector(".modal-bg")||TUT.ativo||S.view!=="inicio")return;tutPergunta()},900)}
@@ -4791,8 +4800,8 @@ function tutPergunta(){const nome=((S.pub&&S.pub.nome)||(S.perfil&&S.perfil.nome
   document.querySelectorAll(".modal-bg").forEach(m=>m.remove());const bg=document.createElement("div");bg.className="modal-bg";
   bg.innerHTML=`<div class="card stack modal tut-boas" role="dialog" aria-modal="true" aria-labelledby="tb-t"><div class="tut-emoji grande" aria-hidden="true">👋</div>
     <h2 id="tb-t">Oi${nome?", "+esc(nome):""}! Quer um tour rápido?</h2>
-    <p class="muted">Em uns 3 minutos você conhece tudo o que o Logic Academy faz: plano de estudos, questões, IA, flashcards, grupos e muito mais.</p>
-    <div class="tut-chips">${TUT_CAPS.map(([,n,e])=>`<span class="pill">${e} ${n}</span>`).join("")}</div>
+    <p class="muted">Em uns 3 minutos você conhece tudo o que o Logic Academy faz: plano de estudos, missões com trilha e videoaulas, banco de questões com resolução, flashcards e muito mais.</p>
+    <div class="tut-chips">${tutCapsValidas().map(([,n,e])=>`<span class="pill">${e} ${n}</span>`).join("")}</div>
     <div class="stack sm"><button class="btn primary" type="button" data-tb="sim">${ico("play")}Bora, começar o tour!</button><button class="btn ghost" type="button" data-tb="nao">Agora não</button></div>
     <p class="hint">Você pode fazer o tour depois em <b>Tutorial</b>, no fim do menu.</p></div>`;
   document.body.appendChild(bg);setTimeout(()=>bg.querySelector('[data-tb="sim"]').focus(),50);
@@ -4844,7 +4853,7 @@ function renderTutorial(){
       <p class="muted">${ps.length} paradas, uma por área do site. Em cada uma você vê para que ela serve e uma dica para experimentar na hora.</p>
       <div class="prog" style="margin:10px 0 4px"><i style="width:${Math.round(feitos/ps.length*100)}%"></i></div><span class="small muted">${feitos} de ${ps.length} áreas já visitadas no tour</span></div>
       <button class="btn primary" type="button" id="tut-tudo">${ico("play")}${d.concluido?"Fazer de novo":feitos?"Continuar o tour":"Começar o tour"}</button></div>
-    <div class="tut-caps">${TUT_CAPS.map(([k,n,e])=>{const l=ps.filter(p=>p.c===k);if(!l.length)return "";const f=l.filter(p=>vis[p.v]).length;return `<div class="card tut-cap">
+    <div class="tut-caps">${tutCapsValidas().map(([k,n,e])=>{const l=ps.filter(p=>p.c===k);if(!l.length)return "";const f=l.filter(p=>vis[p.v]).length;return `<div class="card tut-cap">
       <div class="row" style="gap:10px;flex-wrap:nowrap"><span class="tut-emoji" aria-hidden="true">${e}</span><div style="flex:1;min-width:0"><h3>${n}</h3><span class="small muted">${l.length} ${l.length===1?"parada":"paradas"} · ${f===l.length?"✓ visto":f+" vistas"}</span></div></div>
       <div class="tut-lista">${l.map(p=>`<button type="button" class="tut-item ${vis[p.v]?"visto":""}" data-tut-ir="${p.v}"><span aria-hidden="true">${p.e}</span><span>${esc(p.t)}</span>${vis[p.v]?`<span class="tut-ok" aria-label="visto">✓</span>`:""}</button>`).join("")}</div>
       <button class="btn sm" type="button" data-tut-cap="${k}">${ico("play")}Ver só este capítulo</button></div>`}).join("")}</div>
@@ -5200,11 +5209,10 @@ function renderSemana(){
       <div class="card stack"><div><span class="eyebrow">Por que o plano ficou assim</span><p style="margin-top:6px">${esc(pl.resumo)}</p></div>
         ${pl.dicas&&pl.dicas.length?`<div><span class="eyebrow">Dicas</span><ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">${pl.dicas.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}
         <form class="stack sm" id="ajuste" style="border-top:1px solid var(--line);padding-top:16px">
-          <label for="aj-txt" style="font-weight:600">${ico("spark")} Ajustar com a IA</label>
-          <textarea id="aj-txt" placeholder="Ex.: tenho prova de Química na sexta, aumente Química até lá. Ou: na quarta só consigo estudar 1 hora."></textarea>
-          <div class="row"><button class="btn primary" type="submit" ${S.sample?"":"disabled"}>Ajustar plano</button>
-          <button class="btn" type="button" id="refazer">Gerar de novo</button>
-          ${S.sample?"":`<span class="hint">A IA não está disponível nesta visualização.</span>`}</div>
+          ${S.sample?`<label for="aj-txt" style="font-weight:600">${ico("spark")} Ajustar com a IA</label>
+          <textarea id="aj-txt" placeholder="Ex.: tenho prova de Química na sexta, aumente Química até lá. Ou: na quarta só consigo estudar 1 hora."></textarea>`:`<span style="font-weight:600">Quer outro arranjo da semana?</span><span class="small muted">Gere o plano de novo com as mesmas matérias e horários, ou mude-os em Matérias e horários.</span>`}
+          <div class="row">${S.sample?`<button class="btn primary" type="submit">Ajustar plano</button>`:""}
+          <button class="btn" type="button" id="refazer">Gerar de novo</button></div>
         </form>
       </div>
       <div class="card"><div class="card-h"><h3>Tempo por matéria</h3></div>
