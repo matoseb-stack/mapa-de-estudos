@@ -104,14 +104,20 @@
   }
 
   /* ---------- folha da etapa ---------- */
+  // trava a rolagem da página atrás enquanto houver folha, treino, vídeo ou comemoração aberta
+  // (sem isso, o dedo arrasta a trilha inteira por trás da folha e parece que a tela rola sem fim)
+  function travar() {
+    const aberto = !!(document.getElementById("tr-folha") || document.getElementById("tr-quiz") || document.getElementById("tr-player") || document.querySelector(".tr-festa"));
+    document.documentElement.classList.toggle("tr-sem-rolagem", aberto);
+  }
   function folha(html) {
     fecharFolha();
     const f = document.createElement("div"); f.className = "tr-folha-fundo"; f.id = "tr-folha";
     f.innerHTML = `<div class="tr-folha" role="dialog" aria-modal="true">${html}</div>`;
     f.addEventListener("click", e => { if (e.target === f) fecharFolha(); });
-    document.body.appendChild(f); return f.firstElementChild;
+    document.body.appendChild(f); travar(); return f.firstElementChild;
   }
-  function fecharFolha() { const f = document.getElementById("tr-folha"); if (f) f.remove(); }
+  function fecharFolha() { const f = document.getElementById("tr-folha"); if (f) f.remove(); travar(); }
   function abrirEtapa(g, lista, k) {
     const { e, u } = lista[k], est = estado(g, lista, k), f = feito(g.id, e.id);
     if (est === "bloq") { APP.toast("Conclua a etapa anterior para abrir esta. Ou toque em “Começar daqui” no topo da unidade."); return; }
@@ -229,9 +235,9 @@
       f.querySelector(".tr-pl-x").onclick = fechar;
       f.querySelector("[data-feito]").onclick = () => { aoMarcar(); fechar(); APP.toast("Aula marcada como assistida."); };
       f._esc = e => { if (e.key === "Escape") fechar(); }; document.addEventListener("keydown", f._esc);
-      document.body.appendChild(f); setTimeout(() => f.querySelector(".tr-pl-x").focus(), 50);
+      document.body.appendChild(f); travar(); setTimeout(() => f.querySelector(".tr-pl-x").focus(), 50);
     }
-    function fecharPlayer() { const f = document.getElementById("tr-player"); if (f) { document.removeEventListener("keydown", f._esc); f.remove(); } }
+    function fecharPlayer() { const f = document.getElementById("tr-player"); if (f) { document.removeEventListener("keydown", f._esc); f.remove(); } travar(); }
     return { montar, fecharPlayer };
   })();
 
@@ -331,7 +337,7 @@
     fundo.querySelector(".tr-q-combo").outerHTML = `<span class="tr-q-combo ${z.combo >= 2 ? "on" : ""}">🔥 ${z.combo}</span>`;
     const c = pe.querySelector(".tr-cont"); c.focus(); c.onclick = () => { z.i++; z.escolha = null; z.respondida = false; if (z.i < z.qs.length) telaQuiz(); else resultado(); };
   }
-  function sairQuiz() { const f = document.getElementById("tr-quiz"); if (f) f.remove(); document.documentElement.classList.remove("tr-sem-rolagem"); ST.quiz = null; }
+  function sairQuiz() { const f = document.getElementById("tr-quiz"); if (f) f.remove(); ST.quiz = null; travar(); }
   function resultado() {
     const z = ST.quiz, n = z.qs.length, pct = z.acertos / n;
     sairQuiz();
@@ -374,13 +380,13 @@
         ${o.novoDia ? `<p class="tr-novo-dia">${o.ofensiva > 1 ? `${o.ofensiva} dias seguidos estudando! Continue amanhã.` : "Você começou uma ofensiva! Volte amanhã para mantê-la."}</p>` : ""}
         <button type="button" class="btn primary tr-cont">Continuar</button>
       </div>`;
-    document.body.appendChild(f);
+    document.body.appendChild(f); travar();
     som(o.grande ? "fanfarra" : "vitoria");
     setTimeout(() => [1, 2, 3].forEach(i => { if (i <= o.est) setTimeout(() => som("estrela", i), (0.35 + i * 0.25) * 1000); }), 0);
     const xpEl = f.querySelector("[data-xp]"); let v = 0; const passo = Math.max(1, Math.round(o.xp / 30));
     const t = setInterval(() => { v = Math.min(o.xp, v + passo); xpEl.textContent = "+" + v; if (v >= o.xp) clearInterval(t); }, 40);
     confete(f.querySelector("canvas"), o.grande ? 260 : 140);
-    const fechar = () => { clearInterval(t); f.classList.add("saindo"); setTimeout(() => { f.remove(); depois && depois(); }, 250); };
+    const fechar = () => { clearInterval(t); f.classList.add("saindo"); setTimeout(() => { f.remove(); travar(); depois && depois(); }, 250); };
     const bt = f.querySelector(".tr-cont"); bt.onclick = fechar; setTimeout(() => bt.focus(), 300);
   }
   function confete(cv, qtd) {
@@ -411,5 +417,5 @@
   }
 
   window.LAComp = window.LAComp || {};
-  window.LAComp.Trilha = { render, _quiz: () => ST.quiz, sair() { sairQuiz(); fecharFolha(); Videos.fecharPlayer(); document.querySelectorAll(".tr-festa").forEach(x => x.remove()); } };
+  window.LAComp.Trilha = { render, _quiz: () => ST.quiz, sair() { sairQuiz(); fecharFolha(); Videos.fecharPlayer(); document.querySelectorAll(".tr-festa").forEach(x => x.remove()); travar(); } };
 })();
