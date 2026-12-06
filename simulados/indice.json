@@ -6,5 +6,69 @@
 "modulo": "I",
 "descricao": "Montado com o mesmo formato, número de questões, assuntos e nível das provas do Módulo I de 2023, 2025 e 2026 (COPESE/UFJF), com questões modificadas e no estilo das provas mais recentes.",
 "arquivo": "simulados/pism1-01.json"
+},
+{
+"id": "enem-2025",
+"nome": "ENEM 2025 · prova oficial",
+"prova": "ENEM",
+"rotulo": "INEP · 2025",
+"descricao": "A prova oficial do ENEM 2025 (caderno azul), questão por questão, com o gabarito do INEP. Anuladas ficam de fora. No 1º dia você escolhe inglês ou espanhol; a redação não entra.",
+"arquivo": "simulados/enem-2025.json"
+},
+{
+"id": "enem-2024",
+"nome": "ENEM 2024 · prova oficial",
+"prova": "ENEM",
+"rotulo": "INEP · 2024",
+"descricao": "A prova oficial do ENEM 2024 (caderno azul), questão por questão, com o gabarito do INEP. Anuladas ficam de fora. No 1º dia você escolhe inglês ou espanhol; a redação não entra.",
+"arquivo": "simulados/enem-2024.json"
+},
+{
+"id": "en-2026",
+"nome": "Escola Naval 2026 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2026",
+"descricao": "A prova oficial da Escola Naval 2026 (1º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2026.json"
+},
+{
+"id": "en-2025",
+"nome": "Escola Naval 2025 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2025",
+"descricao": "A prova oficial da Escola Naval 2025 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2025.json"
+},
+{
+"id": "en-2021",
+"nome": "Escola Naval 2021 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2021",
+"descricao": "A prova oficial da Escola Naval 2021 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2021.json"
+},
+{
+"id": "en-2019",
+"nome": "Escola Naval 2019 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2019",
+"descricao": "A prova oficial da Escola Naval 2019 (1º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2019.json"
+},
+{
+"id": "en-2018",
+"nome": "Escola Naval 2018 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2018",
+"descricao": "A prova oficial da Escola Naval 2018 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2018.json"
+},
+{
+"id": "en-2017",
+"nome": "Escola Naval 2017 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2017",
+"descricao": "A prova oficial da Escola Naval 2017 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2017.json"
 }
 ]
