@@ -20,7 +20,8 @@
     abrir: I('<path d="M14 4h6v6M20 4l-8 8M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>'),
     pip: I('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/>'),
     sino: I('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
-    fechar: I('<path d="M18 6L6 18M6 6l12 12"/>')
+    fechar: I('<path d="M18 6L6 18M6 6l12 12"/>'),
+    fantasma: I('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>')
   };
   const fechadoPara = () => PREF.fechado || "";
   const chaveDe = e => e.tipo + ":" + (e.sessao || "");
@@ -32,12 +33,18 @@
       <div class="ft2-txt"><small class="ft2-r"></small><b class="ft2-t">00:00</b><span class="ft2-m"></span></div>
       <div class="ft2-bs">
         <button type="button" class="ft2-b ft2-play" data-ft="alternar" aria-label="Pausar">${ICON.pause}</button>
+        <button type="button" class="ft2-b ft2-mais" data-ft="mais1" aria-label="Mais 1 minuto" title="Mais 1 minuto">+1</button>
+        <button type="button" class="ft2-b" data-ft="fantasma" aria-label="Modo fantasma (transparente)" title="Modo fantasma: fica transparente até você tocar">${ICON.fantasma}</button>
         <button type="button" class="ft2-b" data-ft="pip" aria-label="Janela por cima de outros apps" title="Janela por cima de outros apps">${ICON.pip}</button>
         <button type="button" class="ft2-b" data-ft="notif" aria-label="Notificação com os minutos" title="Notificação com os minutos">${ICON.sino}</button>
         <button type="button" class="ft2-b" data-ft="abrir" aria-label="Abrir o relógio" title="Abrir o relógio">${ICON.abrir}</button>
       </div>
       <button type="button" class="ft2-x" data-ft="fechar" aria-label="Fechar o quadro (fica uma faixa no alto da tela)" title="Fechar">${ICON.fechar}</button>`;
     document.body.appendChild(box);
+    // modo fantasma: tocar acorda o quadro; 2,5 s depois do último toque ele volta a ficar transparente
+    let tAcorda = 0;
+    const acordar = () => { box.classList.add("acordado"); clearTimeout(tAcorda); tAcorda = setTimeout(() => { box.classList.remove("acordado"); if (document.activeElement && box.contains(document.activeElement)) document.activeElement.blur(); }, 2500); };
+    box.addEventListener("pointerdown", acordar); box.addEventListener("pointermove", e => { if (e.pointerType === "mouse") acordar(); });
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-ft]"); if (!b || !ultimo || box.dataset.arrastou === "1") return;
       const a = b.dataset.ft;
@@ -45,6 +52,8 @@
         if (ehIOS && !("Notification" in window) && !PREF.dicaInstalar) { PREF.dicaInstalar = 1; salvar(); avisar("No iPhone, as notificações só aparecem com o app na Tela de Início: toque em Compartilhar › Adicionar à Tela de Início. Para ver o tempo fora do Safari, use o botão da janela por cima."); }
         if (!PREF.semNotif) pedirNotificacao().then(() => { ultimaNotif = ""; notificar(); }); return; }
       if (a === "alternar") { acoes.alternar(ultimo.tipo); return; }
+      if (a === "mais1") { if (acoes.maisUm) acoes.maisUm(ultimo.tipo); return; }
+      if (a === "fantasma") { PREF.fantasma = !PREF.fantasma; salvar(); box.classList.toggle("fantasma", !!PREF.fantasma); b.classList.toggle("on", !!PREF.fantasma); avisar(PREF.fantasma ? "Modo fantasma: o quadro fica transparente até você tocar nele." : "Modo fantasma desligado."); return; }
       if (a === "pip") { if (!pipAberta()) { PREF.semAutoAte = 0; salvar(); } abrirPip(); return; }
       if (a === "notif") { alternarNotif(); return; }
       acoes.abrir(ultimo.tipo);
@@ -106,6 +115,8 @@
     if (estado.ativo) {
       box.classList.toggle("pausado", !estado.rodando); pill.classList.toggle("pausado", !estado.rodando);
       box.classList.toggle("pomo", estado.tipo === "pomodoro");
+      box.classList.toggle("fantasma", !!PREF.fantasma); box.querySelector('[data-ft="fantasma"]').classList.toggle("on", !!PREF.fantasma);
+      box.querySelector('[data-ft="mais1"]').hidden = estado.tipo !== "pomodoro";
       box.querySelector(".ft2-t").textContent = estado.texto;
       box.querySelector(".ft2-r").textContent = estado.rotulo || "";
       box.querySelector(".ft2-m").textContent = estado.resumo || "";
@@ -180,13 +191,14 @@
   let nativoUlt = "";
   function enviarNativo(e) {
     const a = AN(); if (!a) return;
-    const x = e && e.ativo ? { ativo: true, tipo: e.tipo, rodando: !!e.rodando, fim: e.fim || 0, restante: Math.round(e.restante || 0), inicio: e.inicio || 0, ms: Math.round(e.ms || 0), rotulo: e.rotulo || "", sessao: String(e.sessao || ""), texto: e.texto || "" } : { ativo: false };
+    const x = e && e.ativo ? { ativo: true, tipo: e.tipo, rodando: !!e.rodando, fim: e.fim || 0, restante: Math.round(e.restante || 0), inicio: e.inicio || 0, ms: Math.round(e.ms || 0), rotulo: e.rotulo || "", sessao: String(e.sessao || ""), texto: e.texto || "",
+      total: Math.round(e.tipo === "pomodoro" ? (e.total || 0) : (e.pct ? (e.ms || 0) / e.pct : 0)) } : { ativo: false };
     // só manda quando muda de verdade (o relógio é contado no próprio app)
     const k = JSON.stringify(Object.assign({}, x, { restante: x.rodando ? 0 : Math.round((x.restante || 0) / 1000), ms: x.rodando ? 0 : Math.round((x.ms || 0) / 1000), inicio: Math.round((x.inicio || 0) / 2000), texto: "" }));
     if (k === nativoUlt) return; nativoUlt = k;
     try { a.cronometro(JSON.stringify(x)); } catch (er) {}
   }
-  window.appCronometroAcao = acao => { if (acao === "alternar" && ultimo && ultimo.ativo) acoes.alternar(ultimo.tipo); };
+  window.appCronometroAcao = acao => { if (!ultimo || !ultimo.ativo) return; if (acao === "alternar") acoes.alternar(ultimo.tipo); else if (acao === "mais1" && acoes.maisUm) acoes.maisUm(ultimo.tipo); };
   function sobreposicaoNativa(auto) {
     const a = AN(); let ok = false, lig = true;
     try { ok = a.sobreposicaoPermitida(); lig = a.sobreposicaoLigada(); } catch (er) {}
