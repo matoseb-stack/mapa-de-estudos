@@ -32,6 +32,7 @@
     banco: { prova: "en" }, musica: 2,
     provasTit: "Provas antigas da Escola Naval", oficial: "🔗 Ver no site da Marinha", bancoDesc: "objetivas das provas oficiais da Escola Naval (sem as anuladas)"
   }];
+  MISSOES.forEach(m => { m.trilha.banco = m.banco; }); // a trilha abre o banco da missão ("Reforce no banco")
   const COR = { por: "#2f80ed", lit: "#9b51e0", mat: "#eb5757", fis: "#f2994a", qui: "#27ae60", bio: "#219653", his: "#a0522d", geo: "#00a3a3", fil: "#6d4c41", soc: "#d81b60", art: "#8e24aa", edf: "#43a047", tic: "#546e7a", ing: "#1565c0", esp: "#c62828" };
   const MIS = () => MISSOES.find(x => x.id === ST.aberta) || MISSOES[0];
   const D = () => ST.d[MIS().id] || {};
@@ -138,7 +139,7 @@
         <div class="mis-hero-txt"><span class="mis-selo">🎯 Missão</span><h1>${esc(m.nome)}</h1><p>${esc(m.texto)}</p></div>
         <small class="mis-credito">${esc(m.credito)}</small>
       </div>
-      <div class="mis-abas" role="tablist">${[["trilha", "🗺️ Trilha"], ["raiox", "🩻 Raio-x da prova"], ["insights", "💡 Insights"], ["provas", "📄 Provas antigas"], ["banco", "🧠 Banco especializado"]].map(([k, n]) => `<button type="button" role="tab" class="qb-chip ${ST.aba === k ? "on" : ""}" aria-selected="${ST.aba === k}" data-aba="${k}">${n}</button>`).join("")}</div>
+      <div class="mis-abas" role="tablist">${[["trilha", "🗺️ Trilha"], ["revisao", "🎯 Revisão inteligente"], ["raiox", "🩻 Raio-x da prova"], ["insights", "💡 Insights"], ["provas", "📄 Provas antigas"], ["banco", "🧠 Banco especializado"]].map(([k, n]) => `<button type="button" role="tab" class="qb-chip ${ST.aba === k ? "on" : ""}" aria-selected="${ST.aba === k}" data-aba="${k}">${n}</button>`).join("")}</div>
       <div id="mis-corpo"><div class="card">Carregando…</div></div></div>`;
     botaoSom();
     CONT.querySelector("#mis-voltar").onclick = lista;
@@ -152,6 +153,7 @@
     const c = CONT.querySelector("#mis-corpo"); if (!c) return;
     if (ST.aba !== "trilha" && window.LAComp && LAComp.Trilha) LAComp.Trilha.sair();
     if (ST.aba === "trilha") { if (window.LAComp && LAComp.Trilha) LAComp.Trilha.render(c, APP, MIS().trilha); else c.innerHTML = `<div class="card">Atualize a página para abrir a trilha.</div>`; return; }
+    if (ST.aba === "revisao") { revisao(c); return; }
     if (ST.aba === "raiox") c.innerHTML = raiox(); else if (ST.aba === "insights") c.innerHTML = insights(); else if (ST.aba === "provas") c.innerHTML = provas(); else c.innerHTML = banco();
     c.querySelectorAll("[data-treinar]").forEach(b => b.onclick = () => { const [m, t, ano] = JSON.parse(b.dataset.treinar); parar(); APP.irBanco(Object.assign({}, MIS().banco, { m: m || "", t: t || "", ano: ano || "" })); });
     c.querySelectorAll("[data-rx-m]").forEach(b => b.onclick = () => { ST.mat = b.dataset.rxM; ST.bancoTudo = false; corpo(); });
@@ -175,6 +177,29 @@
           ${x.topicos.map((t, i) => `<div class="rx-linha"><span class="rx-t"><b>${esc(t.t)}</b><small>${t.n} ${t.n === 1 ? "questão" : "questões"}${i === 0 ? " · o que mais cai" : i === x.topicos.length - 1 && x.topicos.length > 2 ? " · o que menos cai" : ""}</small></span><span class="rx-p">${t.p}%</span><button class="btn sm ghost" type="button" data-treinar='${esc(JSON.stringify([x.m, t.t]))}'>Treinar</button></div>${barra(t.p, COR[x.m])}`).join("")}
         </div>`).join("")}
       </div></div>`;
+  }
+  /* Revisão inteligente: cruza o peso de cada assunto no raio-x com o seu desempenho no banco (acerto e caderno de erros).
+     prioridade = peso do assunto na prova × chance de errar (erros + 1) / (feitas + 2) — assunto nunca treinado conta como 50%. */
+  async function revisao(c) {
+    const m = MIS(), R = D().raiox;
+    c.innerHTML = `<div class="card row muted"><span class="spinner"></span>Cruzando o raio-x com as suas respostas…</div>`;
+    let des = {};
+    try { des = APP.desempenho ? await APP.desempenho(m.banco.prova, m.trilha.filtro) : {}; } catch (e) { console.warn("revisão", e); }
+    if (ST.aba !== "revisao" || !c.isConnected) return;
+    const itens = [];
+    R.materias.forEach(x => x.topicos.forEach(t => { if (/^outros temas$/i.test(t.t)) return; const d = des[x.m + "|" + t.t] || { f: 0, c: 0, p: 0 }, peso = t.n / R.total, erro = (d.f - d.c + 1) / (d.f + 2);
+      itens.push({ m: x.m, nome: x.nome, t: t.t, peso, d, erro, pri: peso * erro * (1 + Math.min(d.p, 5) * 0.15) }); }));
+    itens.sort((a, b) => b.pri - a.pri);
+    const feitas = Object.values(des).reduce((a, d) => a + d.f, 0), pend = Object.values(des).reduce((a, d) => a + d.p, 0), top = itens.slice(0, 12);
+    const motivo = x => x.d.f ? `você acertou ${x.d.c} de ${x.d.f}` : "você ainda não treinou";
+    c.innerHTML = `<div class="stack">
+      <div class="card stack"><h2>🎯 Revisão inteligente</h2><p class="small muted">Junta o que mais cai na prova (raio-x) com o que você mais erra no banco${feitas ? ` (${feitas} questões ${esc(m.curto)} respondidas até agora)` : ""}. Os assuntos do topo são os que mais rendem pontos se você revisar agora.</p>
+        ${feitas < 20 ? `<p class="small">Você respondeu poucas questões ${esc(m.curto)} até agora, então a lista ainda segue mais o peso do raio-x. Quanto mais você treina, mais ela fica do seu jeito.</p>` : ""}
+        ${pend ? `<div><button class="btn primary sm" type="button" data-rv-erros>Corrigir os ${pend} erros pendentes do ${esc(m.curto)}</button></div>` : ""}</div>
+      <div class="card stack">${top.map((x, i) => `<div class="rx-linha rv-linha"><span class="rx-n">${i + 1}</span><span class="rx-t"><b>${esc(x.t)}</b><small><span style="color:${COR[x.m]}">${esc(x.nome)}</span> · pesa ${(x.peso * 100).toFixed(1).replace(".", ",")}% da prova · ${motivo(x)}${x.d.p ? ` · ${x.d.p} no caderno de erros` : ""}</small></span>
+        <span class="row rv-bts" style="gap:6px">${x.d.p ? `<button class="btn sm" type="button" data-treinar='${esc(JSON.stringify([x.m, x.t, "", "erradas"]))}'>Corrigir erros</button>` : ""}<button class="btn sm ${i < 3 ? "primary" : ""}" type="button" data-treinar='${esc(JSON.stringify([x.m, x.t]))}'>Revisar</button></span></div>`).join("")}</div></div>`;
+    c.querySelectorAll("[data-treinar]").forEach(b => b.onclick = () => { const [mm, t, ano, sit] = JSON.parse(b.dataset.treinar); parar(); APP.irBanco(Object.assign({}, MIS().banco, { m: mm || "", t: t || "", ano: ano || "", sit: sit || "" })); });
+    const be = c.querySelector("[data-rv-erros]"); if (be) be.onclick = () => { parar(); APP.irCaderno ? APP.irCaderno(m.banco.prova) : APP.irBanco(Object.assign({}, m.banco, { sit: "erradas" })); };
   }
   function provas() {
     const m = MIS(), oficial = m.oficial || (m.id === "enem" ? "🔗 Ver no site do INEP" : "🔗 Ver no site da UFJF");

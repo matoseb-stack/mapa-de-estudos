@@ -90,7 +90,7 @@
         <div class="tr-stats"><span title="Dias seguidos estudando na trilha">🔥 <b>${ofensiva()}</b></span><span title="Pontos de experiência">⚡ <b>${p.xp}</b> XP</span><span title="Estrelas">⭐ <b>${estrelas}</b></span><span title="Progresso deste guia">🎯 <b>${pct}%</b></span></div>
       </div>
       <p class="small muted tr-sub">${esc(g.sub)}</p>
-      <div class="tr-barra"><span style="width:${pct}%"></span></div>
+      <div class="tr-fixa" role="progressbar" aria-label="Progresso de ${esc(g.nome)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span class="tr-fixa-g">${g.icone} ${esc(g.nome)}</span><div class="tr-barra"><span style="width:${pct}%"></span></div><b>${pct}%</b><small>${nFeitas}/${lista.length}</small></div>
       ${uns}
     </div>`;
     BOX.querySelectorAll("[data-guia]").forEach(b => b.onclick = () => { ST.guia[CFG.id] = b.dataset.guia; try { localStorage.setItem(chaveGuia(), b.dataset.guia); } catch (e) { } caminho(); });
@@ -124,6 +124,10 @@
     const mats = [...new Set(lista_m(e.m || []))].map(m => NOME[m] || m).join(e.tipo === "licao" ? " ou " : ", ");
     const el = folha(`<div class="tr-f-cab" style="--cor:${u.cor}"><span class="tr-f-ic">${icoDe(e)}</span><div><small>${esc(u.titulo)}</small><h3>${esc(e.titulo)}</h3><span class="small">${esc(mats || "")}</span></div></div>
       <p>${esc(e.dica || "")}</p>
+      ${e.tipo === "licao" || e.tipo === "desafio" ? `<ol class="tr-roteiro" aria-label="Como fazer esta etapa">
+        <li><b>Assista</b><span>${e.tipo === "licao" ? "uma videoaula do assunto (lista abaixo)" : "o resumo das lições da unidade (abaixo)"}${e.livro ? " ou estude no livro" : ""}</span></li>
+        <li class="${f ? "ok" : ""}"><b>Treine</b><span>${e.n} questões oficiais; acerte 60% para concluir${f ? ` · ✓ ${f.a}/${f.n}` : ""}</span></li>
+        <li data-rot-banco><b>Reforce no banco</b><span>mais questões desses assuntos; os erros vão para o Caderno de Erros</span>${CFG.banco && (e.t || []).length ? `<button type="button" class="btn sm ghost" data-banco>Abrir no banco</button>` : ""}</li></ol>` : ""}
       ${f ? `<p class="small">Você já concluiu: ${"★".repeat(f.e || 1)} · ${f.a}/${f.n} acertos. Pode refazer para ganhar mais estrelas.</p>` : ""}
       <div class="tr-f-bts">
         ${e.livro ? `<button type="button" class="btn" data-livro>📖 Estudar no livro (p. ${e.livro[1]})</button>` : ""}
@@ -135,9 +139,10 @@
     const vb = el.querySelector("[data-vid]"); if (vb) Videos.montar(vb, g, lista, k);
     const hb = el.querySelector(".tr-banco"); if (hb) historicoEtapa(e).then(h => {
       if (!h || !h.feitas || !hb.isConnected) return;
-      hb.hidden = false;
+      hb.hidden = false; const rb = el.querySelector("[data-rot-banco]"); if (rb) rb.classList.add("ok");
       hb.textContent = `No banco de questões você já resolveu ${h.feitas} ${h.feitas === 1 ? "questão" : "questões"} destes assuntos (${Math.round(100 * h.certas / h.feitas)}% de acerto)${h.pend ? ` e ${h.pend} ${h.pend === 1 ? "está" : "estão"} no caderno de erros` : ""}. O treino mostra primeiro as que você ainda não fez.`;
     });
+    const bb = el.querySelector("[data-banco]"); if (bb) bb.onclick = () => { fecharFolha(); APP.irBanco(Object.assign({}, CFG.banco, { m: lista_m(e.m || [])[0] || "", t: e.tipo === "licao" ? (e.t || [])[0] || "" : "" })); };
     const lv = el.querySelector("[data-livro]"); if (lv) lv.onclick = () => { fecharFolha(); APP.irLivro(e.livro[0], e.livro[1]); };
     const ir = el.querySelector("[data-ir]"); if (ir) ir.onclick = () => { fecharFolha(); iniciarTreino(g, lista, k); };
     const tr = el.querySelector("[data-trofeu]"); if (tr) tr.onclick = () => { fecharFolha(); concluir(g, lista, k, 1, 1, true); };

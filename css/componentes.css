@@ -259,7 +259,7 @@
 .est-cor{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);cursor:pointer;padding:0}
 .est-cor.sm{width:24px;height:24px}.est-cor.on{box-shadow:0 0 0 2px var(--fg)}
 /* leitor (visual de caderno digital para tablet: fundo cinza-claro, folhas com sombra, ferramentas numa pílula) */
-html.est-aberto,html.est-aberto body{overflow:hidden}
+html.est-aberto{overflow:hidden}
 .est-leitor{--est-bg:#eef0f3;--est-bar:#fff;--est-fg:#1f2328;--est-mut:#6b7280;--est-on:#e6effd;--est-acc:#2563eb;--est-ln:rgba(0,0,0,.08);position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;background:var(--est-bg);color:var(--est-fg)}
 :root[data-theme="dark"] .est-leitor{--est-bg:#141518;--est-bar:#23252a;--est-fg:#eceef1;--est-mut:#9aa0a8;--est-on:#2c3a55;--est-acc:#7aa7ff;--est-ln:rgba(255,255,255,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .est-leitor{--est-bg:#141518;--est-bar:#23252a;--est-fg:#eceef1;--est-mut:#9aa0a8;--est-on:#2c3a55;--est-acc:#7aa7ff;--est-ln:rgba(255,255,255,.08)}}
@@ -759,3 +759,33 @@ html,body{overflow-x:clip}
 @media (max-width:600px){.bib-item{align-items:stretch;width:100%;min-width:0}.bib-assuntos{width:100%;max-width:100%}.bib-livro{align-self:flex-start}}
 /* barra do leitor de livros gruda logo abaixo do cabeçalho do celular/tablet (antes ficava escondida atrás dele) */
 .bib-barra{top:calc(env(safe-area-inset-top,0px) + var(--topbar-h,0px))}
+/* barra de progresso da trilha: faixa fina e estável, grudada logo abaixo do cabeçalho (altura fixa, sem reflow ao rolar) */
+.tr-fixa{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--topbar-h,0px));z-index:14;display:flex;align-items:center;gap:10px;height:40px;margin:0 0 14px;padding:0 4px;background:var(--bg,#fff);contain:layout paint;transform:translateZ(0);backface-visibility:hidden;font-variant-numeric:tabular-nums}
+.tr-fixa .tr-barra{flex:1;min-width:60px;margin:0;height:10px}
+.tr-fixa .tr-barra>span{transition:none}
+.tr-fixa b{font-size:.9rem;min-width:3ch;text-align:right}.tr-fixa small{color:var(--muted);font-size:.78rem;min-width:5ch}
+.tr-fixa-g{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
+/* simulados de várias provas (v3.47) */
+.sim-filtro{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.sim-chip{flex:none;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.sim-chip small{color:var(--muted);margin-left:2px}
+.sim-chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.sim-chip.on small{color:inherit;opacity:.75}
+.sim-alts.so-letra{flex-direction:row;flex-wrap:wrap}
+.sim-alts.so-letra .sim-alt{flex:1 1 48px;justify-content:center;min-height:48px;align-items:center;padding:8px}
+.sim-alts.so-letra .sim-alt>span:last-child:empty{display:none}
+.sim-corrs[data-so="no"] .sim-corr:not(.no),.sim-corrs[data-so="branco"] .sim-corr:not(.branco){display:none}
+.sim-resumo .stats{margin:0}
+.sim-passo{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2,var(--surface))}
+.sim-barra{top:calc(var(--topbar-h,0px) + 8px)}
+@media (max-width:860px){.sim-nav.muitas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;scroll-behavior:auto}.sim-nav.muitas .sim-nb{flex:none}}
+@media (max-width:600px){.sim-barra{top:var(--topbar-h,0px)}.sim-resumo .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sim-resumo .stat{padding:10px}.sim-resumo .stat .v{font-size:1.25rem}.sim-resumo .stat .eyebrow{font-size:.62rem;letter-spacing:.04em}.sim-resumo .stat .s{font-size:.72rem}}
+/* o cronômetro fica sempre à vista (o estilo .card do tema punha position:relative por cima) */
+.sim-prova .sim-barra.card{position:sticky}
+@media (max-width:600px){.rv-linha{flex-wrap:wrap}.rv-linha .rx-t{flex:1 1 calc(100% - 44px)}.rv-linha .rv-bts{width:100%;justify-content:flex-end;padding-left:36px}}
+/* trilha: roteiro da etapa (assistir → treinar → reforçar no banco) */
+.tr-roteiro{list-style:none;counter-reset:rot;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.tr-roteiro li{counter-increment:rot;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 10px 8px 40px;border:1px solid var(--line);border-radius:10px;position:relative;font-size:.86rem}
+.tr-roteiro li::before{content:counter(rot);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2,#eee);font-weight:700;font-size:.78rem}
+.tr-roteiro li.ok::before{content:"✓";background:#16a34a;color:#fff}
+.tr-roteiro li span{color:var(--muted);flex:1 1 180px}
+.tr-roteiro li .btn{margin-left:auto}
