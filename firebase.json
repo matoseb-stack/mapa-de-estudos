@@ -110,6 +110,12 @@
             }
           ]
         }
+      ],
+      "rewrites": [
+        {
+          "source": "/amostra",
+          "destination": "/amostra.html"
+        }
       ]
     },
     {

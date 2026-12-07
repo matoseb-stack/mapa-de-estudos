@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amostra grátis: 10 questões do ENEM com correção | Logic Academy</title>
+<meta name="description" content="Resolva 10 questões oficiais do ENEM de graça, sem cadastro, com correção na hora. Matérias e níveis variados, tirados do banco de questões do Logic Academy.">
+<link rel="canonical" href="https://logicacademy.web.app/amostra">
+<meta property="og:title" content="10 questões do ENEM grátis, com correção na hora"><meta property="og:description" content="Sem cadastro: resolva 10 questões oficiais do ENEM e veja seu resultado por área."><meta property="og:type" content="website"><meta property="og:site_name" content="Logic Academy">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3">
+<link rel="stylesheet" href="site.css">
+<style>
+.am-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.am-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.am-barra{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}.am-barra i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.am-tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--muted);margin-right:6px}
+.am-txt{white-space:pre-line;margin:14px 0}.am-cmd{font-weight:600}
+.am-alts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.am-alt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.am-alt b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.am-alt.on{border-color:var(--acc)}.am-alt.on b{background:var(--acc);color:#04131a;border-color:var(--acc)}
+.am-alt.certa{border-color:#16a34a;background:color-mix(in srgb,#16a34a 10%,var(--bg))}.am-alt.certa b{background:#16a34a;color:#fff;border-color:#16a34a}
+.am-alt.errada{border-color:#ef4444;background:color-mix(in srgb,#ef4444 10%,var(--bg))}.am-alt.errada b{background:#ef4444;color:#fff;border-color:#ef4444}
+.am-alt:disabled{cursor:default}
+.am-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.am-btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--acc);color:#04131a}
+.am-btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}.am-btn:disabled{opacity:.5;cursor:default}
+.am-res{border-radius:12px;padding:10px 12px;margin-top:12px}.am-res.ok{background:color-mix(in srgb,#16a34a 12%,transparent)}.am-res.no{background:color-mix(in srgb,#ef4444 12%,transparent)}
+.am-nota{font-size:2.6rem;font-weight:800;line-height:1}
+.am-area{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0}
+.am-cta{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8981341829843809" crossorigin="anonymous"></script>
+</head><body>
+<header class="topo"><div class="w"><a class="marca" href="./"><img src="icones/favicon-32.png?v=3" alt="" width="28" height="28">Logic Academy</a><nav><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="amostra" aria-current=page>Amostra grátis</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav><a class="cta" href="./">Abrir o app</a></div></header>
+<main class="w conteudo">
+<h1>10 questões do ENEM, grátis e sem cadastro</h1>
+<p class="lead">Questões oficiais do ENEM, sorteadas do nosso banco com matérias e níveis variados. Responda, veja na hora se acertou e, no fim, o seu resultado por área.</p>
+<div id="am"><div class="am-card">Carregando as questões…</div></div>
+<noscript><p>Ative o JavaScript para resolver as questões.</p></noscript>
+<p class="peq">Questões do ENEM (INEP), com o gabarito oficial. A dificuldade vem do parâmetro da Teoria de Resposta ao Item divulgado nos microdados do INEP.</p>
+</main>
+<footer class="rodape"><div class="w"><p><b>Logic Academy</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, simulados e revisões.</p>
+<p><a href="sobre.html">Sobre</a> · <a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p>
+<p class="peq">© 2026 Logic Academy. As questões do ENEM pertencem ao INEP e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
+<script>
+(function(){
+  "use strict";
+  // Sorteia 10 questões de questoes/amostra.json (gerado do banco por ferramentas/amostra.py):
+  // 3 de Matemática, 3 de Natureza, 2 de Humanas e 2 de Linguagens, misturando fácil, média e difícil.
+  const PLANO=[["matematica",1],["matematica",2],["matematica",3],["natureza",1],["natureza",2],["natureza",3],["humanas",2],["humanas",3],["linguagens",1],["linguagens",2]];
+  const NIVEL={1:"Fácil",2:"Média",3:"Difícil"},L="ABCDE",el=document.getElementById("am");
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // a fonte traz quebras de linha no meio das frases: junta as linhas e mantém só as de parágrafo (linha em branco ou depois de ponto final)
+  const juntar=s=>String(s||"").replace(/\r/g,"").replace(/([^.!?:;\n])\n(?!\n)\s*/g,"$1 ");
+  const txt=s=>esc(juntar(s)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|\s)_(.+?)_(?=\s|[.,;:!?]|$)/g,"$1<i>$2</i>");
+  let Q=[],i=0,resp=[],marcada=null,corrigida=false;
+  function sortear(pool){const usados=new Set();return PLANO.map(([a,d])=>{let g=pool.filter(q=>q.area===a&&q.d===d&&!usados.has(q.id));if(!g.length)g=pool.filter(q=>q.area===a&&!usados.has(q.id));
+    const q=g[Math.floor(Math.random()*g.length)];usados.add(q.id);return q}).sort(()=>Math.random()-.5)}
+  function tela(){
+    const q=Q[i];
+    el.innerHTML=`<div class="am-card"><div class="am-topo"><span>Questão ${i+1} de ${Q.length}</span><span>ENEM ${q.ano} · questão ${q.n}</span></div>
+      <div class="am-barra"><i style="width:${i/Q.length*100}%"></i></div>
+      <p style="margin:10px 0 0"><span class="am-tag">${esc(q.areaNome)}</span><span class="am-tag">${NIVEL[q.d]}</span></p>
+      <div class="am-txt">${txt(q.c)}</div>${q.i?`<div class="am-txt am-cmd">${txt(q.i)}</div>`:""}
+      <div class="am-alts" role="radiogroup" aria-label="Alternativas">${q.a.map((t,k)=>`<button type="button" class="am-alt ${marcada===k?"on":""} ${corrigida&&k===q.r?"certa":""} ${corrigida&&k===marcada&&k!==q.r?"errada":""}" role="radio" aria-checked="${marcada===k}" data-k="${k}" ${corrigida?"disabled":""}><b>${L[k]}</b><span>${txt(t)}</span></button>`).join("")}</div>
+      ${corrigida?`<div class="am-res ${marcada===q.r?"ok":"no"}"><b>${marcada===q.r?"✓ Você acertou!":"✗ Não foi dessa vez."}</b> Gabarito oficial: <b>${L[q.r]}</b>.${q.exp?`<div style="margin-top:6px">${txt(q.exp)}</div>`:""}${q.rv?`<div style="margin-top:6px"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(q.rv)}" target="_blank" rel="noopener">Ver a resolução em vídeo ↗</a></div>`:""}</div>`:""}
+      <div class="am-acoes" style="margin-top:14px">${corrigida?`<button class="am-btn" type="button" id="am-prox">${i<Q.length-1?"Próxima questão":"Ver meu resultado"}</button>`:`<button class="am-btn" type="button" id="am-corr" ${marcada==null?"disabled":""}>Corrigir</button>`}</div></div>`;
+    el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{marcada=+b.dataset.k;tela()});
+    const c=document.getElementById("am-corr");if(c)c.onclick=()=>{corrigida=true;resp[i]=marcada;tela()};
+    const p=document.getElementById("am-prox");if(p)p.onclick=()=>{i++;marcada=null;corrigida=false;if(i>=Q.length)fim();else{tela();el.scrollIntoView({block:"start"})}};
+  }
+  function fim(){
+    const ac=Q.filter((q,k)=>resp[k]===q.r).length,areas={};
+    Q.forEach((q,k)=>{const a=areas[q.areaNome]=areas[q.areaNome]||[0,0];a[1]++;if(resp[k]===q.r)a[0]++});
+    const frase=ac>=8?"Excelente! Você está pronto para treinar no ritmo da prova.":ac>=5?"Bom começo. Com treino diário e o caderno de erros, esse número sobe rápido.":"Todo mundo começa de algum lugar. Errar aqui é o melhor jeito de saber o que estudar.";
+    el.innerHTML=`<div class="am-card"><div class="am-topo"><span>Seu resultado</span></div><p class="am-nota">${ac}<span style="font-size:1.2rem;color:var(--muted)"> / ${Q.length}</span></p><p>${frase}</p>
+      ${Object.entries(areas).map(([n,[a,t]])=>`<div class="am-area"><span>${esc(n)}</span><b>${a} de ${t}</b></div>`).join("")}
+      <div class="am-acoes" style="margin-top:12px"><button class="am-btn sec" type="button" id="am-de-novo">Fazer outras 10</button></div></div>
+      <div class="am-card am-cta"><h2 style="margin-top:0">Continue de onde parou</h2>
+      <p>No Logic Academy você tem o banco completo com <b data-rs="mkt">10 mil</b> questões oficiais, o caderno de erros com as que você errou, simulados com cronômetro, plano semanal automático e pomodoro.</p>
+      <div class="am-acoes"><a class="am-btn" href="./?criar=1" style="text-decoration:none">Criar minha conta</a><a href="banco-de-questoes.html">Conhecer o banco</a></div></div>`;
+    document.getElementById("am-de-novo").onclick=iniciar;el.scrollIntoView({block:"start"});
+    fetch("questoes/resumo.json").then(r=>r.ok?r.json():null).then(d=>{if(d)document.querySelectorAll("[data-rs=mkt]").forEach(e=>e.textContent=d.marketing)}).catch(()=>{});
+  }
+  let POOL=null;
+  async function iniciar(){
+    try{if(!POOL){const r=await fetch("questoes/amostra.json");if(!r.ok)throw 0;POOL=await r.json()}
+      Q=sortear(POOL);i=0;resp=[];marcada=null;corrigida=false;tela()}
+    catch(e){el.innerHTML=`<div class="am-card">Não foi possível carregar as questões agora. Confira a internet e <a href="amostra">tente de novo</a>.</div>`}
+  }
+  iniciar();
+})();
+</script>
+</body></html>
