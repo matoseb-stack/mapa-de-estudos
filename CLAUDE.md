@@ -18,6 +18,12 @@ Site de estudos em português (plano semanal, pomodoro/cronômetro, banco de que
    `.github/workflows/firebase.yml` publica hosting + regras em **https://logicacademy.web.app** (precisa do segredo `FIREBASE_SERVICE_ACCOUNT`).
 - `.github/workflows/regras.yml` (manual) publica só as regras do Firestore.
 
+## Números do banco e amostra grátis
+- Fonte única dos números: `python3 ferramentas/resumo.py` conta os arquivos do banco e gera `questoes/resumo.json`; reescreve os trechos `<!--resumo:total|marketing|provas|tabela-->` das páginas, as meta tags de `index.html`/`banco-de-questoes.html` e a constante `BANCO_MKT` do app. Marketing sempre arredonda para baixo ("10 mil" com 10.000). Rodar sempre que entrar prova nova.
+- Amostra grátis sem login: `amostra.html` (`/amostra` por rewrite no `firebase.json`) sorteia 10 questões do ENEM de `questoes/amostra.json` (gerado por `python3 ferramentas/amostra.py`: só questões em texto, 2015–2023, com nível TRI). "Criar minha conta" → `./?criar=1` abre a aba de cadastro.
+- Tela de entrada: prints reais em `img/print-*.webp` (`PRINTS_APP`); depoimentos (`DEPOIMENTOS`) e garantia (`GARANTIA_TXT`) só aparecem quando preenchidos — nunca inventar depoimento.
+- Planos aguardando aprovação: `planos/pagamento-pix-automatico.md` (o Mercado Pago já está em `functions/index.js`) e `planos/funcionalidades-novas.md` (pasta fora da publicação).
+
 ## PDF de questões enviado solto (regra do dono)
 Quando o dono mandar um PDF de questões sem outra instrução:
 1. Ler tudo e identificar banca, ano, assunto, gabarito (oficial ou do material) e figuras.
