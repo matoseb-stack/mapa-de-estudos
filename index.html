@@ -265,7 +265,19 @@ details>summary{cursor:pointer;font-weight:500}
   .topbar-m{display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
   .auth{grid-template-columns:1fr}
   .auth-l{margin:0;max-width:none}
+  /* uma coluna: título → benefícios → formulário (o botão "Criar conta" do topo leva até ele) */
+  .auth{display:flex;flex-direction:column}
+  .auth-l{display:contents}
+  .auth-l>.brand{order:1;padding:28px clamp(16px,5vw,64px) 0}
+  .auth-hero{order:2;padding:14px clamp(16px,5vw,64px) 28px}
+  .auth-r{order:3;padding:32px clamp(16px,5vw,56px)}
+  .auth-r>.brand,.auth-guias{display:none}
+  .auth-form{order:4;margin:28px clamp(16px,5vw,64px) 12px;width:auto;scroll-margin-top:16px}
+  .auth-tema{order:5;margin:0 clamp(16px,5vw,64px) 28px}
+  .auth-ir-criar{align-self:flex-start;padding:11px 22px}
 }
+.auth-ir-criar{display:none}
+@media (max-width:860px){.auth-ir-criar{display:inline-flex}}
 @media (max-width:640px){
   .grid2,.grid3{grid-template-columns:1fr}
   .opts{grid-template-columns:1fr 1fr}
@@ -1532,12 +1544,13 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
   <div class="auth">
     <section class="auth-l">
       <div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div>
-      <div class="stack sm">
+      <div class="stack sm auth-hero">
         <h1>Sua aprovação começa aqui.</h1>
         <p class="muted" style="font-size:1.02rem;max-width:50ch">Missões ENEM, PISM 1 e Escola Naval com trilha do ano inteiro, ${BANCO_MKT} questões oficiais com gabarito, simulados, plano semanal automático e pomodoro.</p>
         <div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>
+        ${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}
       </div>
-      <div class="card stack" style="max-width:420px">
+      <div class="card stack auth-form" id="auth-form" style="max-width:420px">
         ${STANDALONE?`
         <div class="seg" role="tablist" style="align-self:flex-start"><button type="button" data-auth="entrar" class="${S.authTab!=="criar"?"on":""}">Entrar</button><button type="button" data-auth="criar" class="${S.authTab==="criar"?"on":""}">Criar conta</button></div>
         <form class="stack sm" id="f-email" novalidate>
@@ -1554,12 +1567,12 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
         <p class="hint">${!S.caps?'<span class="row"><span class="spinner"></span>Verificando a conexão com sua conta…</span>':ok?"Seu perfil, plano e progresso ficam salvos na nuvem e abrem em qualquer dispositivo. Grupos, chat e ranking exigem login.":"Login indisponível nesta visualização. Abra a página no claude.ai com sua conta conectada."}</p>`}
         ${erro?`<p class="err">${esc(erro)}</p>`:""}
       </div>
-      <button class="btn ghost sm" type="button" data-theme-lbl style="align-self:flex-start">${temaBtnHtml()}</button>
+      <button class="btn ghost sm auth-tema" type="button" data-theme-lbl style="align-self:flex-start">${temaBtnHtml()}</button>
     </section>
     <aside class="auth-r">
       <div class="brand"><span class="logo">${LOGO}</span></div>
-      ${[["target","Missões ENEM e PISM 1","Trilha do ano inteiro e da reta final, raio-x do que mais cai e banco só com questões da prova."],
-         ["qbank","Mais de 8 mil questões oficiais","ENEM, EsPCEx, Escola Naval, PISM e PAS, com gabarito oficial e filtros por assunto."],
+      ${[["target","Missões ENEM, PISM 1 e Escola Naval","Trilha do ano inteiro e da reta final, raio-x do que mais cai e banco só com questões da prova."],
+         ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares (Escola Naval, AFA, EPCAR, EEAR, ESA, Colégio Naval e EFOMM), com gabarito oficial e resolução comentada."],
          ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade, a prioridade e o tempo livre de cada dia."],
          ["timer","Pomodoro, revisões e estatísticas","Cada sessão concluída entra no seu histórico e nas suas estatísticas."],
          ["book","Inglês, Francês e Biblioteca","Cursos do A1 ao C2, e-books por matéria com sumário inteligente e estante virtual."]]
@@ -1571,6 +1584,9 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
   </div>`;
   if(STANDALONE)ligarLoginEmail();
   else $("#btnNuvem").onclick=()=>entrar("nuvem");
+  // celular: "Criar conta" no topo abre a aba de cadastro e rola até o formulário (os benefícios vêm antes dele)
+  const irc=$("#au-ir-criar");if(irc)irc.onclick=()=>{if(S.authTab!=="criar"){const t=$('[data-auth="criar"]');if(t)t.click()}
+    setTimeout(()=>{const f=$("#auth-form");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});const n=$("#au-nome");if(n)n.focus({preventScroll:true})},60)};
   $("[data-theme-lbl]").onclick=trocarTema;
 }
 const G_ICON=`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
@@ -2511,12 +2527,12 @@ function renderAssinar(){
   $("#ac-assinar").onclick=()=>{const url=linkPedidoWhatsApp("mensal");if(!url){toast("A assinatura pelo WhatsApp ainda não foi configurada. Tente de novo em instantes.");return}
     let w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w)location.href=url;else{try{w.opener=null}catch(e){}}
     registrarPedido("mensal").then(()=>{S.pedidoAcesso={status:"pendente"};if(S.bloqueado)renderAssinar()}).catch(()=>{})}}
-const BENEFICIOS_ACESSO=[["target","Missões ENEM e PISM 1","Trilha do ano inteiro, raio-x do que mais cai e banco só com questões da prova."],
-  ["qbank","Mais de 8 mil questões oficiais","ENEM, EsPCEx, Escola Naval, PISM e PAS, todas com gabarito oficial e filtros por assunto."],
+const BENEFICIOS_ACESSO=[["target","Missões ENEM, PISM 1 e Escola Naval","Trilha do ano inteiro, raio-x do que mais cai e banco só com questões da prova."],
+  ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares, todas com gabarito oficial e resolução comentada."],
   ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade e o tempo livre de cada dia."],
   ["timer","Pomodoro, revisões e estatísticas","Cada sessão entra no seu histórico; o app lembra o que revisar."],
   ["book","Inglês, Francês e Biblioteca","Cursos completos do A1 ao C2 e e-books por matéria com sumário inteligente."],
-  ["users","Grupos de estudo e desafios","Estude com amigos, suba no ranking e ganhe conquistas."]];
+  ["list","Simulados com cronômetro","Provas oficiais completas do ENEM, da Escola Naval e do PISM, com resumo no fim e os erros direto no caderno."]];
 const podeTestar=()=>FBM()&&!!S.uid&&S.testeOk===true&&!S.teste&&!(S.pro&&S.pro.ate);
 const TERMOS_TESTE="v1";
 const LIMITE_IA_GRATIS=3;

@@ -12,3 +12,13 @@ a{color:var(--acc)}.w{max-width:860px;margin:0 auto;padding:0 18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--fg)}.card span{color:var(--muted);font-size:.9rem}
 .caixa{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .rodape{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.92rem}
+/* celular: o menu vira uma linha só, com rolagem de lado; "Abrir o app" fica sempre à vista */
+@media (max-width:640px){
+.topo .w{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"marca . cta" "nav nav nav";gap:8px 10px;padding:10px 16px 0}
+.marca{grid-area:marca}.cta{grid-area:cta;padding:7px 14px;font-size:.9rem;white-space:nowrap}
+.topo nav{grid-area:nav;flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.topo nav::-webkit-scrollbar{display:none}
+.topo nav a{flex:none;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;scroll-snap-align:start}
+.topo nav a[aria-current]{border-color:var(--acc);color:var(--fg)}
+.tab{display:block;overflow-x:auto}
+}
