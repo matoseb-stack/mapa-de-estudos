@@ -15,9 +15,9 @@
   const L = "ABCDE";
   const AREA = { mat: "matematica", fis: "natureza", qui: "natureza", bio: "natureza", his: "humanas", geo: "humanas", fil: "humanas", soc: "humanas", por: "linguagens", lit: "linguagens", art: "linguagens", edf: "linguagens", tic: "linguagens", ing: "linguagens", esp: "linguagens" };
   const NOME = { mat: "Matemática", por: "Português", lit: "Literatura", fis: "Física", qui: "Química", bio: "Biologia", his: "História", geo: "Geografia", fil: "Filosofia", soc: "Sociologia", art: "Artes", edf: "Educação Física", tic: "Tecnologias da informação", ing: "Inglês", esp: "Espanhol" };
-  const ICO = { mat: "➗", por: "📖", lit: "✒️", fis: "🚀", qui: "⚗️", bio: "🧬", his: "🏛️", geo: "🌍", fil: "🦉", soc: "🤝", art: "🎨", edf: "⚽", tic: "💻", ing: "🇬🇧", esp: "🇪🇸", desafio: "⚔️", simulado: "📝", trofeu: "🏆" };
+  const ICO = { mat: "➗", por: "📖", lit: "✒️", fis: "🚀", qui: "⚗️", bio: "🧬", his: "🏛️", geo: "🌍", fil: "🦉", soc: "🤝", art: "🎨", edf: "⚽", tic: "💻", ing: "🇬🇧", esp: "🇪🇸", desafio: "⚔️", simulado: "📝", trofeu: "🏆", tarefa: "✅" };
   const lista_m = m => Array.isArray(m) ? m : [m];
-  const icoDe = e => ICO[e.tipo === "licao" ? lista_m(e.m)[0] : e.tipo] || "⭐";
+  const icoDe = e => e.ic || ICO[e.tipo === "licao" ? lista_m(e.m)[0] : e.tipo] || "⭐";
   const ONDA = [0, 55, 85, 55, 0, -55, -85, -55];
   const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
@@ -131,9 +131,10 @@
       ${f ? `<p class="small">Você já concluiu: ${"★".repeat(f.e || 1)} · ${f.a}/${f.n} acertos. Pode refazer para ganhar mais estrelas.</p>` : ""}
       <div class="tr-f-bts">
         ${e.livro ? `<button type="button" class="btn" data-livro>📖 Estudar no livro (p. ${e.livro[1]})</button>` : ""}
-        ${e.tipo === "trofeu" ? `<button type="button" class="btn primary" data-trofeu>🏆 Receber o troféu</button>` : `<button type="button" class="btn primary" data-ir>${e.tipo === "simulado" ? "📝 Começar simulado" : e.tipo === "desafio" ? "⚔️ Começar desafio" : "🎯 Começar treino"} · ${e.n} questões</button>`}
+        ${e.tipo === "tarefa" ? `${(e.itens || []).length ? `<ul class="tr-tarefa">${e.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${e.acao === "simulados" ? `<button type="button" class="btn" data-acao>📝 Abrir os simulados</button>` : ""}<button type="button" class="btn primary" data-tarefa>✅ Concluí esta tarefa</button>`
+        : e.tipo === "trofeu" ? `<button type="button" class="btn primary" data-trofeu>🏆 Receber o troféu</button>` : `<button type="button" class="btn primary" data-ir>${e.tipo === "simulado" ? "📝 Começar simulado" : e.tipo === "desafio" ? "⚔️ Começar desafio" : "🎯 Começar treino"} · ${e.n} questões</button>`}
         <button type="button" class="btn ghost" data-x>Agora não</button></div>
-      ${e.tipo !== "trofeu" ? `<p class="small muted tr-banco" hidden></p>` : ""}
+      ${e.tipo !== "trofeu" && e.tipo !== "tarefa" ? `<p class="small muted tr-banco" hidden></p>` : ""}
       ${e.tipo === "licao" || e.tipo === "desafio" ? `<div class="tr-vid" data-vid></div>` : ""}`);
     el.querySelector("[data-x]").onclick = fecharFolha;
     const vb = el.querySelector("[data-vid]"); if (vb) Videos.montar(vb, g, lista, k);
@@ -146,6 +147,8 @@
     const lv = el.querySelector("[data-livro]"); if (lv) lv.onclick = () => { fecharFolha(); APP.irLivro(e.livro[0], e.livro[1]); };
     const ir = el.querySelector("[data-ir]"); if (ir) ir.onclick = () => { fecharFolha(); iniciarTreino(g, lista, k); };
     const tr = el.querySelector("[data-trofeu]"); if (tr) tr.onclick = () => { fecharFolha(); concluir(g, lista, k, 1, 1, true); };
+    const ta = el.querySelector("[data-tarefa]"); if (ta) ta.onclick = () => { fecharFolha(); concluir(g, lista, k, 1, 1, "tarefa"); };
+    const ac = el.querySelector("[data-acao]"); if (ac) ac.onclick = () => { fecharFolha(); if (APP.irSimulados) APP.irSimulados(); };
   }
 
   /* ---------- videoaulas recomendadas ----------
@@ -360,14 +363,15 @@
   /* ---------- conclusão com comemoração ---------- */
   function concluir(g, lista, k, acertos, n, trofeu) {
     const { e, u } = lista[k], p = P(), antes = p[g.id][e.id], pct = acertos / n;
-    const est = trofeu ? 3 : pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1;
-    const xp = trofeu ? 100 : acertos * 10 + 20 + (est - 1) * 10;
+    const tarefa = trofeu === "tarefa"; if (tarefa) trofeu = false;
+    const est = trofeu || tarefa ? 3 : pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1;
+    const xp = trofeu ? 100 : tarefa ? 40 : acertos * 10 + 20 + (est - 1) * 10;
     const novoDia = !p.dias.includes(hoje());
     p[g.id][e.id] = { e: Math.max(est, (antes && antes.e) || 0), a: acertos, n, d: hoje() };
     p.xp += xp; if (novoDia) p.dias = p.dias.concat(hoje()).slice(-400);
     salvar();
     const fimUnidade = u.etapas.every(x => p[g.id][x.id]) && !(antes);
-    comemorar({ titulo: trofeu ? "Trilha concluída!" : fimUnidade ? "Unidade concluída!" : "Etapa concluída!", sub: e.titulo, est, xp, acertos: trofeu ? null : acertos, n, ofensiva: ofensiva(), novoDia, grande: trofeu || fimUnidade, cor: u.cor },
+    comemorar({ titulo: trofeu ? "Trilha concluída!" : fimUnidade ? "Unidade concluída!" : tarefa ? "Tarefa concluída!" : "Etapa concluída!", sub: e.titulo, est, xp, acertos: trofeu || tarefa ? null : acertos, n, ofensiva: ofensiva(), novoDia, grande: trofeu || fimUnidade, cor: u.cor },
       () => { const prox = lista[k + 1]; caminho(prox ? prox.e.id : e.id); });
   }
   function comemorar(o, depois) {
