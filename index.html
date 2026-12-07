@@ -92,7 +92,19 @@ textarea{min-height:88px;resize:vertical}
 .auth{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .auth-l{padding:48px clamp(16px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:28px;max-width:620px;margin-left:auto;width:100%}
 .auth-r{background:var(--inv-bg);color:var(--inv-fg);padding:48px clamp(16px,5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.auth-guias{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:.85rem}.auth-guias b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}.auth-guias a{color:inherit;opacity:.8}.auth-guias a:hover{opacity:1;text-decoration:underline}
+.auth-guias{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:.85rem}
+.auth,.auth-r{min-width:0}
+.auth{width:100%;max-width:100vw}
+.auth-prints-l{max-width:100%}
+.auth-prints{display:flex;flex-direction:column;gap:10px;margin-top:10px;min-width:0;max-width:100%}
+.auth-prints>b,.auth-depo>b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.auth-prints-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.auth-prints figure{flex:none;width:150px;margin:0;scroll-snap-align:start}
+.auth-prints img{width:100%;height:auto;border-radius:14px;border:1px solid color-mix(in srgb,var(--inv-fg) 22%,transparent);display:block;background:#fff}
+.auth-prints figcaption{font-size:.8rem;opacity:.75;margin-top:6px;text-align:center}
+.auth-depo{display:flex;flex-direction:column;gap:10px}.auth-depo blockquote{margin:0;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--inv-fg) 18%,transparent)}
+.auth-depo cite{font-size:.82rem;opacity:.7;font-style:normal}
+.auth-garantia{display:flex;gap:8px;align-items:center;font-size:.9rem}.auth-guias b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}.auth-guias a{color:inherit;opacity:.8}.auth-guias a:hover{opacity:1;text-decoration:underline}
 .auth-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.85rem}.auth-links a{color:inherit;opacity:.75}.auth-links a:hover{opacity:1}
 .auth-r .feat{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
 .auth-r .feat span{width:36px;height:36px;border-radius:9px;border:1px solid color-mix(in srgb,var(--inv-fg) 25%,transparent);display:grid;place-items:center}
@@ -967,6 +979,7 @@ button.hoje-prox{cursor:pointer}
 .qb-caderno{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;border-color:color-mix(in srgb,var(--c-errada) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--c-errada) 8%,var(--surface)),var(--surface) 60%)}
 .qb-caderno.zerado{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 8%,var(--surface)),var(--surface) 60%)}
 .qb-cad-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qb-cad-top>div{flex:1 1 200px!important} /* no celular o botão desce para a linha de baixo em vez de espremer o texto */
 .qb-cad-top h3{margin:0 0 2px}
 .qb-cad-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c-errada);color:#fff}
 .qb-caderno.zerado .qb-cad-ic{background:var(--ok)}
@@ -1539,6 +1552,8 @@ iniciarCaps();
 /* ================= Login ================= */
 var PRECO_ACESSO_TXT="R$ 10,00";
 function renderLogin(erro){document.body.classList.remove("menu-aberto");
+  // vindo da amostra grátis (?criar=1): abre direto na aba de cadastro
+  if(S.authTab==null&&/[?&]criar=1\b/.test(location.search))S.authTab="criar";
   const ok=S.caps&&S.userCap&&S.db;
   $("#root").innerHTML=`
   <div class="auth">
@@ -1548,7 +1563,7 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
         <h1>Sua aprovação começa aqui.</h1>
         <p class="muted" style="font-size:1.02rem;max-width:50ch">Missões ENEM, PISM 1 e Escola Naval com trilha do ano inteiro, ${BANCO_MKT} questões oficiais com gabarito, simulados, plano semanal automático e pomodoro.</p>
         <div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>
-        ${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}
+        <div class="row" style="gap:8px;flex-wrap:wrap">${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}${APP_LOCAL?"":`<a class="btn" href="amostra">Testar 10 questões grátis</a>`}</div>
       </div>
       <div class="card stack auth-form" id="auth-form" style="max-width:420px">
         ${STANDALONE?`
@@ -1577,7 +1592,10 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
          ["timer","Pomodoro, revisões e estatísticas","Cada sessão concluída entra no seu histórico e nas suas estatísticas."],
          ["book","Inglês, Francês e Biblioteca","Cursos do A1 ao C2, e-books por matéria com sumário inteligente e estante virtual."]]
         .map(([i,t,d])=>`<div class="feat"><span>${ico(i)}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
-      <nav class="auth-links" aria-label="Páginas do site"><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav>
+      <div class="auth-prints"><b>Veja o app por dentro</b><div class="auth-prints-l">${PRINTS_APP.map(([a,t])=>`<figure><img src="img/print-${a}.webp" alt="Tela do app: ${t}" loading="lazy" width="540" height="1169"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
+      ${DEPOIMENTOS.length?`<div class="auth-depo"><b>Quem estuda com o Logic Academy</b>${DEPOIMENTOS.map(d=>`<blockquote><p>“${esc(d.texto)}”</p><cite>${esc(d.nome)}${d.info?` · ${esc(d.info)}`:""}</cite></blockquote>`).join("")}</div>`:""}
+      ${GARANTIA_TXT?`<p class="auth-garantia">${ico("check")} ${esc(GARANTIA_TXT)}</p>`:""}
+      <nav class="auth-links" aria-label="Páginas do site"><a href="amostra">10 questões grátis</a><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav>
       <div class="auth-guias"><b>Guias de estudo</b>${[["como-estudar-para-o-enem","Como estudar para o ENEM"],["competencias-da-redacao-do-enem","As 5 competências da redação"],["cronograma-de-estudos","Como montar um cronograma"],["como-se-preparar-para-o-delf-e-dalf","DELF e DALF: como se preparar"],["como-se-preparar-para-o-cambridge-b2-first","Cambridge B2 First"],["estudo-ativo-e-tecnica-feynman","Estudo ativo e técnica Feynman"]]
         .map(([f,t])=>`<a href="guias/${f}.html">${t}</a>`).join("")}</div>
     </aside>
@@ -2481,6 +2499,12 @@ const ehPro=()=>!PRO_LIGADO||ehAdmin()||assinaturaAtiva()||testeAte()>Date.now()
    Não pagam: o dono (ADMIN_EMAIL) e as contas de ISENTOS. Quem ainda tem Pro ou teste em vigor continua até a data. */
 // número do banco para os textos (gerado por ferramentas/resumo.py a partir de questoes/resumo.json; nunca arredonda para cima)
 const BANCO_MKT="10 mil";
+// tela de entrada: prints reais do app (img/print-*.webp, tirados do próprio app com um aluno de teste)
+const PRINTS_APP=[["plano","Plano semanal"],["pomodoro","Pomodoro"],["banco","Banco de questões"],["estatisticas","Estatísticas"]];
+/* Depoimentos e garantia: ficam ESCONDIDOS enquanto estiverem vazios. Só colocar depoimentos reais, com autorização:
+   ex.: {texto:"...", nome:"Ana, 17 anos", info:"ENEM 2026"}. Garantia: ex.: "7 dias para pedir o dinheiro de volta". */
+const DEPOIMENTOS=[];
+const GARANTIA_TXT="";
 const ACESSO_PAGO=true,PRECO_ACESSO="R$ 10,00";
 const ISENTOS=["S36YiPfilEMKpGzjO4FtIH3oh813"]; // a conta que ganhou o emblema especial (moldura de joias e título "Rumo à Medicina")
 const chaveAcesso=()=>"la_acesso_"+S.uid;

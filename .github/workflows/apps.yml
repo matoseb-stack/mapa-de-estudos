@@ -65,7 +65,7 @@ jobs:
           W=apps/android/www
           rm -rf "$W" && mkdir -p "$W/questoes" "$W/vendor/firebasejs/10.12.2"
           cp index.html firebase-config.js manifest.webmanifest versao.json "$W/"
-          cp -r js css icones idiomas sons midia simulados "$W/"
+          cp -r js css icones idiomas sons midia simulados img "$W/"
           cp icones-oficial/*.png "$W/icones/"
           cp questoes/*.json "$W/questoes/"
           mkdir -p "$W/biblioteca"
