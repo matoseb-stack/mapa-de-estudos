@@ -64,6 +64,8 @@
   }
   function caminho(focoId) {
     const g = guiaAtual(), lista = etapasDe(g), p = P();
+    if (!ST.prog._ativa || ST.prog._ativa.m !== CFG.id || ST.prog._ativa.g !== g.id) { ST.prog._ativa = { m: CFG.id, g: g.id, em: Date.now() }; salvar(); }
+    if (APP.missaoAtiva) APP.missaoAtiva(ST.prog);
     const nFeitas = lista.filter(x => feito(g.id, x.e.id)).length, estrelas = DADOS().guias.reduce((s, gg) => s + Object.values(p[gg.id] || {}).reduce((t, x) => t + (x.e || 0), 0), 0);
     const pct = Math.round(100 * nFeitas / lista.length);
     let i = 0, atualId = null;
@@ -99,6 +101,9 @@
       if (!confirm("Começar a trilha por esta unidade? As anteriores continuam abertas para você fazer quando quiser.")) return;
       P().lib[g.id + ":" + b.dataset.lib] = true; salvar(); caminho();
     });
+    const ped = window.__trilhaAbrir; if (ped && ped.m === CFG.id) { window.__trilhaAbrir = null;
+      if (ped.g && ped.g !== g.id && DADOS().guias.some(x => x.id === ped.g)) { ST.guia[CFG.id] = ped.g; try { localStorage.setItem(chaveGuia(), ped.g); } catch (e) { } window.__trilhaAbrir = { m: ped.m, e: ped.e }; caminho(); return; }
+      const k = lista.findIndex(x => x.e.id === ped.e); if (k >= 0) setTimeout(() => abrirEtapa(g, lista, k, true), 120); }
     const alvo = BOX.querySelector(focoId ? `.tr-no[data-no="${lista.findIndex(x => x.e.id === focoId)}"]` : ".tr-no.atual");
     if (alvo) setTimeout(() => { try { alvo.scrollIntoView({ block: "center", behavior: focoId ? "smooth" : "auto" }); } catch (e) { } if (focoId) alvo.classList.add("tr-pulo"); }, 60);
   }
@@ -118,9 +123,9 @@
     document.body.appendChild(f); travar(); return f.firstElementChild;
   }
   function fecharFolha() { const f = document.getElementById("tr-folha"); if (f) f.remove(); travar(); }
-  function abrirEtapa(g, lista, k) {
+  function abrirEtapa(g, lista, k, daSemana) {
     const { e, u } = lista[k], est = estado(g, lista, k), f = feito(g.id, e.id);
-    if (est === "bloq") { APP.toast("Conclua a etapa anterior para abrir esta. Ou toque em “Começar daqui” no topo da unidade."); return; }
+    if (est === "bloq" && !daSemana) { APP.toast("Conclua a etapa anterior para abrir esta. Ou toque em “Começar daqui” no topo da unidade."); return; }
     const mats = [...new Set(lista_m(e.m || []))].map(m => NOME[m] || m).join(e.tipo === "licao" ? " ou " : ", ");
     const el = folha(`<div class="tr-f-cab" style="--cor:${u.cor}"><span class="tr-f-ic">${icoDe(e)}</span><div><small>${esc(u.titulo)}</small><h3>${esc(e.titulo)}</h3><span class="small">${esc(mats || "")}</span></div></div>
       <p>${esc(e.dica || "")}</p>
@@ -370,6 +375,7 @@
     p[g.id][e.id] = { e: Math.max(est, (antes && antes.e) || 0), a: acertos, n, d: hoje() };
     p.xp += xp; if (novoDia) p.dias = p.dias.concat(hoje()).slice(-400);
     salvar();
+    if (APP.etapaConcluida && !trofeu && !tarefa) { try { APP.etapaConcluida({ m: CFG.id, g: g.id, e: { id: e.id, titulo: e.titulo, tipo: e.tipo, m: e.m, t: e.t || [] }, primeira: !antes, prog: ST.prog }); } catch (er) { console.warn("semana", er); } }
     const fimUnidade = u.etapas.every(x => p[g.id][x.id]) && !(antes);
     comemorar({ titulo: trofeu ? "Trilha concluída!" : fimUnidade ? "Unidade concluída!" : tarefa ? "Tarefa concluída!" : "Etapa concluída!", sub: e.titulo, est, xp, acertos: trofeu || tarefa ? null : acertos, n, ofensiva: ofensiva(), novoDia, grande: trofeu || fimUnidade, cor: u.cor },
       () => { const prox = lista[k + 1]; caminho(prox ? prox.e.id : e.id); });
