@@ -235,5 +235,7 @@
     if (ST.aberta) abrir(ST.aberta); else lista();
   }
   window.LAComp = window.LAComp || {};
-  window.LAComp.Missoes = { render, parar() { parar(); if (window.LAComp.Trilha) window.LAComp.Trilha.sair(); }, sair() { parar(); } };
+  // semana → trilha: abre a missão, a aba da trilha e a etapa pedida
+  function irEtapa(m, g, e) { if (!MISSOES.some(x => x.id === m)) return; ST.aberta = m; ST.aba = "trilha"; window.__trilhaAbrir = { m, g, e }; }
+  window.LAComp.Missoes = { render, irEtapa, MISSOES, parar() { parar(); if (window.LAComp.Trilha) window.LAComp.Trilha.sair(); }, sair() { parar(); } };
 })();

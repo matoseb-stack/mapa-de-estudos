@@ -801,3 +801,11 @@ html,body{overflow-x:clip}
 .tr-tarefa{margin:0 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;flex-shrink:0}
 .tr-tarefa li::marker{color:var(--accent)}
 .tr-no.t-tarefa{border-style:dashed}
+/* semana ligada à missão (v3.52) */
+.blk-mis{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));font-size:.85rem}
+.blk-mis>span{display:flex;flex-direction:column;min-width:0;flex:1 1 150px}.blk-mis small{color:var(--muted);font-size:.75rem}
+.blk-mis.feito{border-style:solid;opacity:.8}
+.bitem .blk-mis{margin-top:6px}
+.sem-mis{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.sem-mis>span{font-size:1.4rem}.sem-mis>div{display:flex;flex-direction:column;flex:1 1 220px}
+.blk-rev{border-style:dashed}
