@@ -15,9 +15,11 @@
         "redirecionar/**",
         "icones-oficial/**",
         "functions/**",
+        "ferramentas/**",
         "idiomas/*.py",
         "idiomas/*.md",
-        "apps/**"
+        "apps/**",
+        "planos/**"
       ],
       "headers": [
         {
@@ -108,6 +110,12 @@
               "value": "Accept-Ranges, Content-Range, Content-Length"
             }
           ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/amostra",
+          "destination": "/amostra.html"
         }
       ]
     },
