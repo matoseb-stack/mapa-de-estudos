@@ -28,7 +28,7 @@
 "nome": "Escola Naval 2026 · prova oficial",
 "prova": "Escola Naval",
 "rotulo": "CPAEN · 2026",
-"descricao": "A prova oficial da Escola Naval 2026 (1º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"descricao": "A prova oficial da Escola Naval 2026 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
 "arquivo": "simulados/en-2026.json"
 },
 {
@@ -36,7 +36,7 @@
 "nome": "Escola Naval 2025 · prova oficial",
 "prova": "Escola Naval",
 "rotulo": "CPAEN · 2025",
-"descricao": "A prova oficial da Escola Naval 2025 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"descricao": "A prova oficial da Escola Naval 2025 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
 "arquivo": "simulados/en-2025.json"
 },
 {
@@ -44,15 +44,23 @@
 "nome": "Escola Naval 2021 · prova oficial",
 "prova": "Escola Naval",
 "rotulo": "CPAEN · 2021",
-"descricao": "A prova oficial da Escola Naval 2021 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"descricao": "A prova oficial da Escola Naval 2021 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
 "arquivo": "simulados/en-2021.json"
+},
+{
+"id": "en-2020",
+"nome": "Escola Naval 2020 · prova oficial",
+"prova": "Escola Naval",
+"rotulo": "CPAEN · 2020",
+"descricao": "A prova oficial da Escola Naval 2020 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"arquivo": "simulados/en-2020.json"
 },
 {
 "id": "en-2019",
 "nome": "Escola Naval 2019 · prova oficial",
 "prova": "Escola Naval",
 "rotulo": "CPAEN · 2019",
-"descricao": "A prova oficial da Escola Naval 2019 (1º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"descricao": "A prova oficial da Escola Naval 2019 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
 "arquivo": "simulados/en-2019.json"
 },
 {
@@ -60,7 +68,7 @@
 "nome": "Escola Naval 2018 · prova oficial",
 "prova": "Escola Naval",
 "rotulo": "CPAEN · 2018",
-"descricao": "A prova oficial da Escola Naval 2018 (2º dia), com o gabarito oficial. Anuladas ficam de fora.",
+"descricao": "A prova oficial da Escola Naval 2018 (1º dia e 2º dia), com o gabarito oficial. Anuladas ficam de fora.",
 "arquivo": "simulados/en-2018.json"
 },
 {
