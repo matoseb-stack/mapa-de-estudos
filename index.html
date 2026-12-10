@@ -1146,7 +1146,7 @@ h3 .on-dot{margin-right:4px}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=6.6">
+<link rel="stylesheet" href="css/componentes.css?v=6.7">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -2699,8 +2699,9 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.52";
+const APP_VERSAO="3.53";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"A semana anda no ritmo da trilha 🔁",d:"Agora a sua semana só passa para o próximo assunto quando você conclui a lição na trilha (60% de acerto no treino). Até lá, os outros blocos da matéria viram revisão e reforço da mesma lição, com os botões “Revisar na trilha” e “Treinar no banco”. Se você ficar alguns dias sem avançar, a semana avisa e leva você direto à lição. Sem missão, o aviso lembra a prova que você escolheu e mostra o bloco de hoje para recomeçar."},
   {t:"Sua semana ligada à missão 🎯",d:"A missão que você está fazendo agora aparece dentro da sua semana: embaixo de cada bloco de Matemática, Física, Inglês ou Português vem a próxima lição da trilha, com o botão “Fazer na trilha”. Quando você conclui a lição, o bloco do dia é marcado sozinho e o app agenda 3 revisões (amanhã, em 7 e em 30 dias), que aparecem nos dias certos da semana com o botão “Revisar”."},
   {t:"Teste grátis: 10 questões do ENEM 🎁",d:"Na página inicial, o botão “Testar 10 questões grátis” abre uma amostra sem cadastro: 10 questões oficiais do ENEM de várias matérias e níveis, com correção na hora. Mande para quem ainda não conhece o Logic Academy."},
   {t:"Melhor no celular 📱",d:"A tela de entrada mostra primeiro o que o app faz e prints reais das telas, com o botão “Criar conta” no topo. Nas páginas do site, o menu cabe numa linha só. No banco, o cartão do caderno de erros não aperta mais o texto."},
@@ -5139,7 +5140,7 @@ function cartaoHoje(blocos,hojeK){
       <div class="bitem ${b.feito?"done":""}">
         <input class="chk" type="checkbox" ${b.feito?"checked":""} data-chk="${hojeK}|${b.id}" aria-label="Concluir ${esc(b.materia)}">
         <span class="mono small muted tmc">${b.inicio}–${b.fim}</span>
-        <div style="min-width:0"><div class="bt" style="font-weight:600">${esc(b.materia)} <span class="tipo">· ${esc(b.tipo)}</span></div><div class="small muted bt">${esc(b.tarefa)}</div>${missaoNoBlocoHtml({k:hojeK},b,true)}</div>
+        <div style="min-width:0"><div class="bt" style="font-weight:600">${esc(b.materia)} <span class="tipo">· ${esc(b.tipo)}</span></div><div class="small muted bt">${esc(tarefaDoBloco(hojeK,b))}</div>${missaoNoBlocoHtml({k:hojeK},b,true)}</div>
         <button class="btn sm" type="button" data-play="${hojeK}|${b.id}" aria-label="Iniciar estudo de ${esc(b.materia)}" ${b.feito?"disabled":""}>${ico("play")}</button>
       </div>`).join("")}</div></details>`:""}
   </div>`}
@@ -5215,15 +5216,39 @@ const mDaEtapa=e=>Array.isArray(e.m)?e.m:[e.m];
 // lições pendentes da trilha ativa, em ordem, só daquela matéria
 function proximasLicoes(cod){const A=missaoAtivaInfo();if(!A||!cod)return [];const out=[];
   A.g.unidades.forEach(u=>u.etapas.forEach(e=>{if(e.tipo==="licao"&&mDaEtapa(e)[0]===cod&&!A.feitas[e.id])out.push(e)}));return out}
-// distribui as próximas lições pelos blocos de hoje em diante (cada bloco pega a seguinte da sua matéria)
-function licoesDaSemana(){const A=missaoAtivaInfo(),mapa={};if(!A||!S.plano)return mapa;const hi=hojeIdx(),usadas={};
+// a semana segue a trilha: todos os blocos de hoje em diante de uma matéria ficam na MESMA lição (a 1ª pendente da guia)
+// até ela ser concluída na trilha (treino com 60% ou mais). O 1º bloco é "fazer a lição"; os seguintes são reforço
+// (rever a aula e refazer o treino), sem pular para o próximo assunto.
+function licoesDaSemana(){const A=missaoAtivaInfo(),mapa={};if(!A||!S.plano)return mapa;const hi=hojeIdx(),vez={};
   for(let i=hi;i<7;i++){const x=DIAS[i];(S.plano.semana[x.k]||[]).forEach(b=>{if(b.feito||b.tipo==="simulado")return;const c=codMateria(b.materia);if(!c)return;
-    const lst=proximasLicoes(c),j=usadas[c]||0;if(lst[j]){mapa[x.k+"|"+b.id]=lst[j];usadas[c]=j+1}})}
+    const e=proximasLicoes(c)[0];if(!e)return;const rep=vez[c]||0;mapa[x.k+"|"+b.id]={e,rep};vez[c]=rep+1})}
   return mapa}
+// texto da tarefa do bloco: quando a matéria está na trilha, a tarefa é a lição atual (e não o próximo tópico da lista)
+function tarefaDoBloco(k,b){const L=licoesDaSemana()[k+"|"+b.id];if(!L)return b.tarefa||"";const t=`“${L.e.titulo}”`;
+  if(!L.rep)return `Trilha: assistir à aula e fazer o treino de ${t}`;
+  return b.tipo==="exercícios"?`Ainda em ${t}: resolver mais questões desse assunto no banco e refazer o treino da trilha`:`Ainda em ${t}: rever a aula, revisar e refazer o treino até passar (60% de acerto)`}
 function missaoNoBlocoHtml(x,b,editavel){const A=missaoAtivaInfo();if(!A)return "";
   if(b.feito&&b.missao)return `<span class="blk-mis feito">🎯 ${esc(b.missao.t)} · lição concluída na trilha</span>`;
-  if(!editavel)return "";const e=licoesDaSemana()[x.k+"|"+b.id];if(!e)return "";
-  return `<span class="blk-mis">🎯 <span><b>${esc(e.titulo)}</b><small>${esc(A.nome)} · ${esc(A.g.nome)}</small></span><button class="btn sm" type="button" data-mis-etapa="${A.m}|${A.g.id}|${e.id}">Fazer na trilha</button></span>`}
+  if(!editavel)return "";const L=licoesDaSemana()[x.k+"|"+b.id];if(!L)return "";const e=L.e,ref=`${A.m}|${A.g.id}|${e.id}`;
+  if(!L.rep)return `<span class="blk-mis">🎯 <span><b>${esc(e.titulo)}</b><small>${esc(A.nome)} · ${esc(A.g.nome)}</small></span><button class="btn sm" type="button" data-mis-etapa="${ref}">Fazer na trilha</button></span>`;
+  return `<span class="blk-mis reforco">🔁 <span><b>${esc(e.titulo)}</b><small>Você ainda não passou nesta lição: a semana só segue para o próximo assunto quando você passar no treino.</small></span><span class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" data-mis-etapa="${ref}">Revisar na trilha</button>${(e.t||[]).length?`<button class="btn sm ghost" type="button" data-mis-banco="${ref}">Treinar no banco</button>`:""}</span></span>`}
+/* Aviso de "parado": com missão, quando a pessoa fica DIAS_PARADO dias sem concluir lição na trilha; sem missão,
+   quando fica esse tempo sem estudar — aí o aviso fala da prova que ela escolheu na triagem. */
+const DIAS_PARADO=4;
+const diasDesde=iso=>{if(!iso)return null;const a=new Date(String(iso).slice(0,10)+"T12:00"),b=new Date(dataISO()+"T12:00");return Math.round((b-a)/864e5)};
+function primeiraLicaoPendente(A){for(const u of A.g.unidades)for(const e of u.etapas)if(e.tipo==="licao"&&!A.feitas[e.id])return e;return null}
+function avisoParadoHtml(){if(!S.plano)return "";const A=missaoAtivaInfo();
+  if(A){const e=primeiraLicaoPendente(A);if(!e)return "";
+    const ok=Object.values(A.feitas).map(r=>r&&r.d).filter(Boolean).sort().pop(),em=MSY.prog&&MSY.prog._ativa&&MSY.prog._ativa.em;
+    const dias=diasDesde(ok||(em?dataISO(new Date(em)):null));if(dias==null||dias<DIAS_PARADO)return "";
+    return `<div class="card sem-mis sem-parado"><span>⏳</span><div style="min-width:0"><b>Faz ${dias} dias que você não avança na trilha</b><span class="small muted">Você ainda está em <b>${esc(e.titulo)}</b> (${esc(QB_MAT[mDaEtapa(e)[0]]||"")}). Dê uma passada na trilha da ${esc(A.nome)}: reveja a aula e refaça o treino. A semana só segue para o próximo assunto quando você passar.</span></div><button class="btn sm primary" type="button" data-mis-etapa="${A.m}|${A.g.id}|${e.id}">Ir para a trilha</button></div>`}
+  if(!MSY.prog)return "";
+  let ult=null;for(let i=0;i<60;i++){if(minutosDia(diasAtras(i))>0){ult=diasAtras(i);break}}
+  DIAS.forEach(x=>(S.plano.semana[x.k]||[]).forEach(b=>{if(b.feito&&b.feitoEm){const d=dataISO(new Date(b.feitoEm));if(!ult||d>ult)ult=d}}));
+  const dias=diasDesde(ult||S.plano.criadoEm);if(dias==null||dias<DIAS_PARADO)return "";
+  const p=S.perfil||{},al=alvoPorId(p.alvo),prova=p.nomeProva||(al&&al.nome)||p.detalhe||"",mis=al&&MIS_INFO[al.id]?al.id:"";
+  const hoje=(S.plano.semana[DIAS[hojeIdx()].k]||[]).find(b=>!b.feito&&b.tipo!=="simulado");
+  return `<div class="card sem-mis sem-parado"><span>⏳</span><div style="min-width:0"><b>Faz ${dias} dias que você não estuda${prova?` para ${esc(prova)}`:""}</b><span class="small muted">${hoje?`Bora voltar hoje: <b>${esc(hoje.materia)}</b> — ${esc(hoje.tarefa||"")}.`:"Bora voltar: escolha um bloco da semana e comece com 25 minutos."}${mis?` A ${esc(MIS_INFO[mis].nome)} tem uma trilha com aulas e treinos só dessa prova: vale começar por ela.`:""}</span></div><span class="row" style="gap:6px;flex-wrap:wrap">${hoje?`<button class="btn sm primary" type="button" data-play="${DIAS[hojeIdx()].k}|${hoje.id}">${ico("play")}Começar agora</button>`:""}${mis?`<button class="btn sm" type="button" data-mis-abrir="${mis}">Abrir a ${esc(MIS_INFO[mis].nome)}</button>`:""}</span></div>`}
 function irEtapaMissao(m,g,e){if(window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(m,g,e);go("missoes")}
 // a trilha avisa aqui quando a pessoa conclui uma lição
 function etapaConcluidaNaTrilha(info){MSY.prog=info.prog;const e=info.e;if(e.tipo!=="licao")return;
@@ -5254,11 +5279,14 @@ function ligarBlocos(){
   $$("[data-chk]").forEach(c=>c.addEventListener("change",()=>{if(c.checked){faisca(c);const it=c.closest(".bitem");if(it)it.classList.add("feito-agora");setTimeout(()=>marcarBloco(c.dataset.chk,true),380)}else marcarBloco(c.dataset.chk,false)}));
   $$("[data-play]").forEach(b=>b.addEventListener("click",()=>iniciarEstudo(b.dataset.play)));
   $$("[data-mis-etapa]").forEach(b=>b.addEventListener("click",()=>{const [m,g,e]=b.dataset.misEtapa.split("|");irEtapaMissao(m,g,e)}));
+  $$("[data-mis-banco]").forEach(b=>b.addEventListener("click",()=>{const [m,g,id]=b.dataset.misBanco.split("|"),A=missaoAtivaInfo();if(!A||!MIS_INFO[m])return;let e=null;A.g.unidades.forEach(u=>u.etapas.forEach(x=>{if(x.id===id)e=x}));if(!e)return;
+    appMissao.irBanco(Object.assign({},MIS_INFO[m].banco,{m:mDaEtapa(e)[0]||"",t:(e.t||[])[0]||""}))}));
+  $$("[data-mis-abrir]").forEach(b=>b.addEventListener("click",()=>{const m=b.dataset.misAbrir;if(window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(m,"","");go("missoes")}));
   $$("[data-rev]").forEach(c=>c.addEventListener("change",()=>{faisca(c);setTimeout(()=>{marcarRevisao(c.dataset.rev,c.checked);if(["inicio","semana"].includes(S.view))renderView()},300)}));
   $$("[data-rev-ir]").forEach(b=>b.addEventListener("click",()=>{const r=((S.revisoes&&S.revisoes.itens)||[]).find(x=>x.id===b.dataset.revIr);if(!r||!MIS_INFO[r.mis])return;
     appMissao.irBanco(Object.assign({},MIS_INFO[r.mis].banco,{m:r.m||"",t:(r.ts&&r.ts[0])||""}))}));
   const sm=$("#sem-mis");if(sm)sm.onclick=()=>{const A=missaoAtivaInfo();if(A&&window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(A.m,A.g.id,"");go("missoes")};
-  if(!MSY.prog&&!MSY.carregando)missaoSyncCarregar().then(()=>{if(missaoAtivaInfo()&&["inicio","semana"].includes(S.view))renderView()});
+  if(!MSY.prog&&!MSY.carregando)missaoSyncCarregar().then(()=>{if(["inicio","semana"].includes(S.view))renderView()});
 }
 
 /* ================= Minha semana ================= */
@@ -5270,7 +5298,7 @@ function blocoDiaHtml(x,b,editavel){return `
             <input class="chk" type="checkbox" data-chk="${x.k}|${b.id}" ${b.feito?"checked":""} ${editavel?"":"disabled"} aria-label="Concluir ${esc(b.materia)} às ${b.inicio}">
             <span class="tm">${b.inicio}–${b.fim} · ${esc(b.tipo)}</span>
             <span class="mt">${esc(b.materia)}</span>
-            ${b.tarefa?`<span class="tk">${esc(b.tarefa)}</span>`:""}
+            ${b.tarefa||licoesDaSemana()[x.k+"|"+b.id]?`<span class="tk">${esc(tarefaDoBloco(x.k,b))}</span>`:""}
             ${missaoNoBlocoHtml(x,b,editavel)}
             ${b.feito||!editavel?"":`<button class="btn sm ghost play" type="button" data-play="${x.k}|${b.id}">${ico("play")}Iniciar</button>`}
           </div>`}
@@ -5338,7 +5366,8 @@ function renderSemana(){
   $("#main").innerHTML=`<div class="page">
     ${pageHead("Minha semana",`${fmtH(tot)} planejadas · ${todos.filter(b=>b.feito).length} de ${todos.length} blocos feitos`,
       `<div class="seg" role="group" aria-label="Visualização"><button type="button" data-smodo="dia" class="${modo==="dia"?"on":""}">Dia</button><button type="button" data-smodo="semana" class="${modo==="semana"?"on":""}">Semana</button></div><button class="btn sm" type="button" id="sem-editar">${ico("gear")}Matérias e horários</button><button class="btn sm" type="button" id="sem-triagem">${ico("spark")}Refazer triagem</button>`)}
-    ${(()=>{const A=missaoAtivaInfo();return A?`<div class="card sem-mis"><span>🎯</span><div style="min-width:0"><b>Semana ligada à ${esc(A.nome)} · ${esc(A.g.nome)}</b><span class="small muted">Cada bloco mostra a próxima lição da matéria. Ao concluir a lição na trilha, o bloco é marcado e as revisões entram nos dias certos.</span></div><button class="btn sm" type="button" id="sem-mis">Abrir a trilha</button></div>`:""})()}
+    ${(()=>{const A=missaoAtivaInfo();return A?`<div class="card sem-mis"><span>🎯</span><div style="min-width:0"><b>Semana ligada à ${esc(A.nome)} · ${esc(A.g.nome)}</b><span class="small muted">Cada bloco mostra a lição em que você está na trilha. O próximo assunto só entra quando você passa no treino da lição (60% de acerto); até lá, os blocos são de revisão e reforço.</span></div><button class="btn sm" type="button" id="sem-mis">Abrir a trilha</button></div>`:""})()}
+    ${avisoParadoHtml()}
     ${modo==="dia"?`
     <div class="dias-tira" role="tablist" aria-label="Dias">${DIAS.map((x,i)=>{const o=i-hi,d=new Date(seg);d.setDate(seg.getDate()+i);const bl=pl.semana[x.k]||[];const feito=bl.length&&bl.every(b=>b.feito);const sel=((hi+off)%7+7)%7===i&&off>=-hi-7&&true;
       return `<button type="button" role="tab" class="dia-chip ${o===0?"hoje":""} ${((hi+off)%7+7)%7===i?"on":""}" data-dsel="${o}" aria-selected="${((hi+off)%7+7)%7===i}"><span>${x.n.slice(0,3)}</span><b>${d.getDate()}</b><i class="${feito?"ok":bl.length?"tem":""}"></i></button>`}).join("")}</div>
@@ -5356,7 +5385,7 @@ function renderSemana(){
             <input class="chk" type="checkbox" data-chk="${x.k}|${b.id}" ${b.feito?"checked":""} aria-label="Concluir ${esc(b.materia)} às ${b.inicio}">
             <span class="tm">${b.inicio}–${b.fim} · ${esc(b.tipo)}</span>
             <span class="mt">${esc(b.materia)}</span>
-            ${b.tarefa?`<span class="tk">${esc(b.tarefa)}</span>`:""}
+            ${b.tarefa||licoesDaSemana()[x.k+"|"+b.id]?`<span class="tk">${esc(tarefaDoBloco(x.k,b))}</span>`:""}
             ${b.feito?"":`<button class="btn sm ghost play" type="button" data-play="${x.k}|${b.id}">${ico("play")}Iniciar</button>`}
           </div>`).join(""):`<p class="empty">Sem estudo planejado.</p>`}</div>
       </section>`}).join("")}</div></div>

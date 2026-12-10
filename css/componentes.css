@@ -809,3 +809,7 @@ html,body{overflow-x:clip}
 .sem-mis{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .sem-mis>span{font-size:1.4rem}.sem-mis>div{display:flex;flex-direction:column;flex:1 1 220px}
 .blk-rev{border-style:dashed}
+/* semana presa na lição da trilha: reforço e aviso de parado */
+.blk-mis>span.row{flex-direction:row;flex:0 0 auto}
+.blk-mis.reforco{background:color-mix(in srgb,#f59e0b 12%,var(--surface));border-color:color-mix(in srgb,#f59e0b 55%,var(--line))}
+.sem-parado{border-color:color-mix(in srgb,#f59e0b 60%,var(--line));background:color-mix(in srgb,#f59e0b 8%,var(--surface))}
