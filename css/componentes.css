@@ -813,3 +813,13 @@ html,body{overflow-x:clip}
 .blk-mis>span.row{flex-direction:row;flex:0 0 auto}
 .blk-mis.reforco{background:color-mix(in srgb,#f59e0b 12%,var(--surface));border-color:color-mix(in srgb,#f59e0b 55%,var(--line))}
 .sem-parado{border-color:color-mix(in srgb,#f59e0b 60%,var(--line));background:color-mix(in srgb,#f59e0b 8%,var(--surface))}
+/* Nivelamento Logic (trilha das missões) */
+.tr-niv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,#0ea5e9 55%,var(--line));background:color-mix(in srgb,#0ea5e9 9%,var(--surface))}
+.tr-niv>div{display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0}
+.tr-niv-ic{font-size:1.6rem}
+.tr-niv.feito{border-style:dashed}
+.tr-niv-res{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+.tr-niv-l{display:grid;grid-template-columns:1fr;gap:4px}
+.tr-niv-b{height:10px;border-radius:999px;background:var(--sunken);overflow:hidden}.tr-niv-b i{display:block;height:100%;border-radius:999px;background:#f59e0b}
+.tr-niv-l.n-inter .tr-niv-b i{background:#0ea5e9}.tr-niv-l.n-avan .tr-niv-b i{background:#22c55e}
+.tr-niv-t{font-size:.85rem;font-weight:600}

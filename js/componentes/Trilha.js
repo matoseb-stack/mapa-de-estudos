@@ -1,6 +1,7 @@
 /* Trilha das missões (PISM 1 e ENEM) — caminho de etapas, no estilo de jogo de idiomas:
    - Dois guias: "Guia do ano" (fevereiro a novembro) e "Reta final" (6 semanas). Dados em missoes/<missão>/trilha.json.
    - Cada etapa: o que estudar (com atalho para a página do livro na Biblioteca) + treino com questões reais da prova.
+   - Guias de base (g.base "total" ou "misto"): treino em níveis crescentes com acervos mais fáceis (base.json).
    - Acertou 60% ou mais → etapa concluída: estrelas, XP, ofensiva (dias seguidos) e animação de comemoração.
    - O progresso fica na conta (documento "trilha").
    Integração: LAComp.Trilha.render(container, app, cfg) — app: { esc, md, ler, gravar, toast, irLivro(id, pag) };
@@ -10,7 +11,7 @@
   let APP = null, BOX = null;
   const PISM1 = { id: "pism1", dir: "missoes/pism1", arq: "pism", filtro: q => q.mo === "I", rotulo: "PISM" };
   let CFG = PISM1;
-  const ST = { dados: {}, prog: null, guia: {}, questoes: {}, quiz: null, videos: {} };
+  const ST = { dados: {}, prog: null, guia: {}, questoes: {}, quiz: null, videos: {}, base: {}, raiox: {} };
   const esc = s => APP.esc(s);
   const L = "ABCDE";
   const AREA = { mat: "matematica", fis: "natureza", qui: "natureza", bio: "natureza", his: "humanas", geo: "humanas", fil: "humanas", soc: "humanas", por: "linguagens", lit: "linguagens", art: "linguagens", edf: "linguagens", tic: "linguagens", ing: "linguagens", esp: "linguagens" };
@@ -92,11 +93,13 @@
         <div class="tr-stats"><span title="Dias seguidos estudando na trilha">🔥 <b>${ofensiva()}</b></span><span title="Pontos de experiência">⚡ <b>${p.xp}</b> XP</span><span title="Estrelas">⭐ <b>${estrelas}</b></span><span title="Progresso deste guia">🎯 <b>${pct}%</b></span></div>
       </div>
       <p class="small muted tr-sub">${esc(g.sub)}</p>
+      ${g.base ? nivCartao(g) : ""}
       <div class="tr-fixa" role="progressbar" aria-label="Progresso de ${esc(g.nome)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span class="tr-fixa-g">${g.icone} ${esc(g.nome)}</span><div class="tr-barra"><span style="width:${pct}%"></span></div><b>${pct}%</b><small>${nFeitas}/${lista.length}</small></div>
       ${uns}
     </div>`;
     BOX.querySelectorAll("[data-guia]").forEach(b => b.onclick = () => { ST.guia[CFG.id] = b.dataset.guia; try { localStorage.setItem(chaveGuia(), b.dataset.guia); } catch (e) { } caminho(); });
     BOX.querySelectorAll("[data-no]").forEach(b => b.onclick = () => abrirEtapa(g, lista, +b.dataset.no));
+    BOX.querySelectorAll("[data-niv]").forEach(b => b.onclick = () => nivInicio(g));
     BOX.querySelectorAll("[data-lib]").forEach(b => b.onclick = () => {
       if (!confirm("Começar a trilha por esta unidade? As anteriores continuam abertas para você fazer quando quiser.")) return;
       P().lib[g.id + ":" + b.dataset.lib] = true; salvar(); caminho();
@@ -131,7 +134,7 @@
       <p>${esc(e.dica || "")}</p>
       ${e.tipo === "licao" || e.tipo === "desafio" ? `<ol class="tr-roteiro" aria-label="Como fazer esta etapa">
         <li><b>Assista</b><span>${e.tipo === "licao" ? "uma videoaula do assunto (lista abaixo)" : "o resumo das lições da unidade (abaixo)"}${e.livro ? " ou estude no livro" : ""}</span></li>
-        <li class="${f ? "ok" : ""}"><b>Treine</b><span>${e.n} questões oficiais; acerte 60% para concluir${f ? ` · ✓ ${f.a}/${f.n}` : ""}</span></li>
+        <li class="${f ? "ok" : ""}"><b>Treine</b><span>${g.base ? `${e.n} questões oficiais em níveis crescentes: fundamento (ENCCEJA), base e ponte${g.base === "misto" ? ` e, no fim, uma da prova ${esc(CFG.rotulo)}` : `; as provas da ${esc(CFG.rotulo)} ficam para a Consolidação`}` : `${e.n} questões oficiais`}; acerte 60% para concluir${f ? (f.niv ? " · ✓ pulada pelo Nivelamento Logic" : ` · ✓ ${f.a}/${f.n}`) : ""}</span></li>
         <li data-rot-banco><b>Reforce no banco</b><span>mais questões desses assuntos; os erros vão para o Caderno de Erros</span>${CFG.banco && (e.t || []).length ? `<button type="button" class="btn sm ghost" data-banco>Abrir no banco</button>` : ""}</li></ol>` : ""}
       ${f ? `<p class="small">Você já concluiu: ${"★".repeat(f.e || 1)} · ${f.a}/${f.n} acertos. Pode refazer para ganhar mais estrelas.</p>` : ""}
       <div class="tr-f-bts">
@@ -282,7 +285,39 @@
       return { feitas, certas, pend };
     } catch (x) { return null; }
   }
-  async function montar(e) {
+  /* ---------- base sólida: nas guias de base o treino usa acervos públicos mais fáceis do mesmo assunto
+     (missoes/<id>/base.json, gerado por ferramentas/base_trilha.py), em níveis crescentes; a prova-alvo fica para depois ---------- */
+  const ROT = { encceja: "ENCCEJA", enem: "ENEM", epcar: "EPCAR", cn: "Colégio Naval", esa: "ESA", eear: "EEAR", espcex: "EsPCEx", pas: "PAS", pism: "PISM", afa: "AFA", efomm: "EFOMM", en: "Escola Naval" };
+  const NIVEL_ROT = { 1: "fundamento", 2: "base", 3: "ponte" };
+  async function baseDados() {
+    const id = CFG.id; if (id in ST.base) return ST.base[id];
+    try { const r = await fetch(CFG.dir + "/base.json"); ST.base[id] = r.ok ? (await r.json()).licoes : null; } catch (x) { ST.base[id] = null; }
+    return ST.base[id];
+  }
+  const rotuloQ = q => q.lv ? `${ROT[q.p] || q.p} ${q.ano} · ${NIVEL_ROT[q.lv]}` : `${CFG.rotulo} ${q.ano}`;
+  async function montarBase(e, g) {
+    const B = await baseDados(); if (!B) return null;
+    let pools = null;
+    if (e.tipo === "licao") pools = B[e.id];
+    else { const u = g.unidades.find(u => u.etapas.includes(e)); pools = { 1: [], 2: [], 3: [] }; (u ? u.etapas : []).forEach(x => { const p = B[x.id]; if (p) for (const k of [1, 2, 3]) pools[k].push(...(p[k] || [])); }); }
+    if (!pools) return null;
+    const h = await historico(), n = e.n || 5, real = g.base === "misto" && e.tipo === "licao" ? 1 : 0;
+    const cota = e.tipo === "licao" ? { 1: 2, 2: 2, 3: Math.max(0, n - 4 - real) } : { 1: 1, 2: Math.floor(n / 2), 3: n - 1 - Math.floor(n / 2) };
+    const fila = {}, usadas = new Set(), out = [];
+    for (const k of [1, 2, 3]) fila[k] = porHistorico(embaralhar((pools[k] || []).slice()), h);
+    const tira = k => { while (fila[k].length) { const q = fila[k].shift(); if (!usadas.has(q.id)) { usadas.add(q.id); return q; } } return null; };
+    let falta = 0;
+    for (const k of [1, 2, 3]) for (let i = 0; i < cota[k]; i++) { const q = tira(k); if (q) out.push(q); else falta++; }
+    for (const k of [2, 3, 1]) while (falta > 0) { const q = tira(k); if (!q) break; out.push(q); falta--; }
+    out.sort((a, b) => a.lv - b.lv);
+    if (real + falta > 0) { const r = (await montarReal(e)).filter(q => !usadas.has(q.id)).slice(0, real + falta); out.push(...r); }
+    return out.slice(0, n);
+  }
+  async function montar(e, g) {
+    if (g && g.base && (e.tipo === "licao" || (e.tipo === "desafio" && g.base === "total"))) { const b = await montarBase(e, g); if (b && b.length) return b; }
+    return montarReal(e);
+  }
+  async function montarReal(e) {
     const ms = lista_m(e.m), h = await historico();
     const pools = {};
     for (const m of new Set(ms)) pools[m] = porHistorico(embaralhar((await questoes(AREA[m])).filter(q => q.m === m)), h);
@@ -299,7 +334,7 @@
   async function iniciarTreino(g, lista, k) {
     const { e } = lista[k];
     let qs;
-    try { qs = await montar(e); } catch (x) { APP.toast("Não foi possível carregar as questões. Confira a internet."); return; }
+    try { qs = await montar(e, g); } catch (x) { APP.toast("Não foi possível carregar as questões. Confira a internet."); return; }
     if (!qs.length) { APP.toast("Ainda não há questões para esta etapa."); return; }
     ST.quiz = { g, lista, k, qs, i: 0, acertos: 0, combo: 0, escolha: null, respondida: false };
     telaQuiz();
@@ -313,10 +348,10 @@
     fundo.innerHTML = `<div class="tr-q-topo"><button type="button" class="tr-q-x" aria-label="Sair do treino">✕</button>
         <div class="tr-q-prog"><span style="width:${Math.round(100 * z.i / z.qs.length)}%"></span></div>
         <span class="tr-q-combo ${z.combo >= 2 ? "on" : ""}">🔥 ${z.combo}</span></div>
-      <div class="tr-q-corpo"><small class="muted">${esc(e.titulo)} · questão ${z.i + 1} de ${z.qs.length} · ${esc(CFG.rotulo)} ${q.ano}</small>
+      <div class="tr-q-corpo"><small class="muted">${esc(e.titulo)} · questão ${z.i + 1} de ${z.qs.length} · ${esc(rotuloQ(q))}</small>
         <div class="tr-q-enun">${APP.md(q.c)}${q.i ? APP.md(q.i) : ""}</div></div>
       ${temTexto ? `<div class="tr-q-alts tr-q-alts-t" role="group" aria-label="Alternativas">${(q.a || []).map((a, i) => `<button type="button" class="tr-alt tr-alt-t" data-alt="${i}"><b>${L[i]}</b><span>${a[0] ? APP.md(a[0]) : ""}${a[1] ? `<img src="${esc(a[1])}" alt="Alternativa ${L[i]}" loading="lazy">` : ""}</span></button>`).join("")}</div>`
-        : `<div class="tr-q-alts" role="group" aria-label="Alternativas">${L.split("").map((l, i) => `<button type="button" class="tr-alt" data-alt="${i}">${l}</button>`).join("")}</div>`}
+        : `<div class="tr-q-alts" role="group" aria-label="Alternativas">${L.slice(0, (q.a || []).length || 5).split("").map((l, i) => `<button type="button" class="tr-alt" data-alt="${i}">${l}</button>`).join("")}</div>`}
       <div class="tr-q-pe" id="tr-pe"><button type="button" class="btn primary tr-verif" disabled>Verificar</button></div>`;
     fundo.querySelector(".tr-q-x").onclick = () => { if (z.i === 0 || confirm("Sair do treino? O progresso desta etapa não será salvo.")) sairQuiz(); };
     fundo.querySelectorAll("[data-alt]").forEach(b => b.onclick = () => {
@@ -329,7 +364,7 @@
   }
   function verificar() {
     const z = ST.quiz, q = z.qs[z.i], fundo = document.getElementById("tr-quiz"); if (!z || z.respondida || z.escolha == null) return;
-    z.respondida = true; const ok = z.escolha === q.r;
+    z.respondida = true; const ok = z.escolha === q.r; (z.res = z.res || []).push(ok);
     try { if (APP.registrar) APP.registrar(q, z.escolha); } catch (e) { }   // conta no banco de questões, no caderno de erros e nas estatísticas
     if (ok) { z.acertos++; z.combo++; } else z.combo = 0;
     fundo.querySelectorAll("[data-alt]").forEach(x => { const i = +x.dataset.alt; x.disabled = true; if (i === q.r) x.classList.add("certa"); else if (i === z.escolha) x.classList.add("errada"); });
@@ -353,6 +388,7 @@
   function sairQuiz() { const f = document.getElementById("tr-quiz"); if (f) f.remove(); ST.quiz = null; travar(); }
   function resultado() {
     const z = ST.quiz, n = z.qs.length, pct = z.acertos / n;
+    if (z.niv) { sairQuiz(); nivResultado(z); return; }
     sairQuiz();
     if (pct >= 0.6) concluir(z.g, z.lista, z.k, z.acertos, n, false);
     else {
@@ -363,6 +399,67 @@
       el.querySelector("[data-de-novo]").onclick = () => { fecharFolha(); iniciarTreino(z.g, z.lista, z.k); };
       const lv = el.querySelector("[data-livro]"); if (lv) lv.onclick = () => { fecharFolha(); const e = z.lista[z.k].e; APP.irLivro(e.livro[0], e.livro[1]); };
     }
+  }
+
+  /* ---------- Nivelamento Logic (opcional) ----------
+     Antes da trilha: as matérias com mais lições na guia de base, 4 questões cada, em níveis crescentes
+     (fundamento → base → ponte → prova). Pontos 1/2/3/4: 7+ = avançado (pula todas as lições de base da matéria),
+     3–6 = intermediário (pula a 1ª metade), até 2 = começa do zero. Fica em P().niv[guia]. */
+  const NIV_PTS = [1, 2, 3, 4], NIV_NOME = { ini: "Começando", inter: "Intermediário", avan: "Avançado" };
+  // as 4 matérias mais importantes: peso no raio-x da prova (o que mais cai) + metade do nº de lições na guia de base
+  async function nivMaterias(g) {
+    const c = {}; g.unidades.forEach(u => u.etapas.forEach(e => { if (e.tipo === "licao") { const m = lista_m(e.m)[0]; c[m] = (c[m] || 0) + 1; } }));
+    if (!(CFG.id in ST.raiox)) { try { const r = await fetch(CFG.dir + "/raiox.json"); ST.raiox[CFG.id] = r.ok ? await r.json() : null; } catch (x) { ST.raiox[CFG.id] = null; } }
+    const peso = {}; ((ST.raiox[CFG.id] || {}).materias || []).forEach(x => peso[x.m] = Math.round(x.p || 0));
+    const nota = m => (peso[m] || 0) + c[m] / 2;
+    return Object.keys(c).sort((a, b) => nota(b) - nota(a)).slice(0, 4);
+  }
+  function licoesDa(g, m) { const out = []; g.unidades.forEach(u => u.etapas.forEach(e => { if (e.tipo === "licao" && lista_m(e.m)[0] === m) out.push(e); })); return out; }
+  function nivCartao(g) {
+    const r = (P().niv || {})[g.id];
+    if (r) return `<div class="tr-niv feito"><span class="tr-niv-ic">🧭</span><div><b>Nivelamento Logic</b><span class="small">${Object.entries(r.mats).map(([m, x]) => `${ICO[m] || ""} ${esc(NOME[m] || m)}: <b>${NIV_NOME[x.nivel]}</b>`).join(" · ")}${r.pulou ? ` · ${r.pulou} lições puladas` : ""}</span></div><button type="button" class="btn sm" data-niv>Refazer</button></div>`;
+    return `<div class="tr-niv"><span class="tr-niv-ic">🧭</span><div><b>Nivelamento Logic <span class="small muted">· opcional</span></b><span class="small">Um teste rápido nas matérias que mais pesam nesta missão, do fácil ao nível da prova. Se você já domina uma matéria, as lições de base dela são puladas.</span></div><button type="button" class="btn sm primary" data-niv>Fazer o nivelamento</button></div>`;
+  }
+  async function nivInicio(g) {
+    let qs = [], mats = [];
+    try {
+      const B = await baseDados(), h = await historico(); mats = await nivMaterias(g);
+      for (const m of mats) {
+        const ls = licoesDa(g, m), pool = { 1: [], 2: [], 3: [] };
+        ls.forEach(e => { const p = B && B[e.id]; if (p) for (const k of [1, 2, 3]) pool[k].push(...(p[k] || [])); });
+        const escolhidas = [];
+        for (const k of [1, 2, 3]) { const q = porHistorico(embaralhar(pool[k].slice()), h)[0]; if (q) escolhidas.push(Object.assign({}, q, { nivK: k - 1, nivM: m })); }
+        const reais = porHistorico(embaralhar((await questoes(AREA[m])).filter(q => q.m === m && ls.some(e => (e.t || []).includes(q.t)))), h);
+        if (reais[0]) escolhidas.push(Object.assign({}, reais[0], { nivK: 3, nivM: m }));
+        qs.push(...escolhidas);
+      }
+    } catch (x) { APP.toast("Não foi possível carregar o nivelamento. Confira a internet."); return; }
+    if (qs.length < 4) { APP.toast("O nivelamento ainda não está disponível para esta missão."); return; }
+    const el = folha(`<div class="tr-f-cab" style="--cor:#0ea5e9"><span class="tr-f-ic">🧭</span><div><small>Opcional · ${qs.length} questões</small><h3>Nivelamento Logic</h3><span class="small">${mats.map(m => esc(NOME[m] || m)).join(", ")}</span></div></div>
+      <p>Para cada matéria vêm 4 questões, da mais fácil até uma da prova ${esc(CFG.rotulo)}. No fim você vê o seu nível em cada uma e decide se quer pular as lições de base que já domina.</p>
+      <p class="small muted">Responda sem consultar: o objetivo é achar o seu ponto de partida, não tirar nota.</p>
+      <div class="tr-f-bts"><button type="button" class="btn primary" data-ok>Começar</button><button type="button" class="btn ghost" data-x>Agora não</button></div>`);
+    el.querySelector("[data-x]").onclick = fecharFolha;
+    el.querySelector("[data-ok]").onclick = () => { fecharFolha(); ST.quiz = { niv: true, g, lista: [{ e: { titulo: "Nivelamento Logic" } }], k: 0, qs, i: 0, acertos: 0, combo: 0, escolha: null, respondida: false, res: [] }; telaQuiz(); };
+  }
+  function nivResultado(z) {
+    const g = z.g, mats = {};
+    z.qs.forEach((q, i) => { const x = mats[q.nivM] = mats[q.nivM] || { s: 0, max: 0, a: 0, n: 0 }; x.max += NIV_PTS[q.nivK]; x.n++; if (z.res[i]) { x.s += NIV_PTS[q.nivK]; x.a++; } });
+    const pular = [];
+    Object.entries(mats).forEach(([m, x]) => {
+      x.nivel = x.s >= 7 ? "avan" : x.s >= 3 ? "inter" : "ini";
+      const ls = licoesDa(g, m).filter(e => !feito(g.id, e.id)); x.pula = x.nivel === "avan" ? ls : x.nivel === "inter" ? ls.slice(0, Math.floor(ls.length / 2)) : [];
+      pular.push(...x.pula);
+    });
+    som(pular.length ? "certo" : "toque");
+    const el = folha(`<div class="tr-f-cab" style="--cor:#0ea5e9"><span class="tr-f-ic">🧭</span><div><small>Resultado</small><h3>Seu ponto de partida</h3><span class="small">${z.acertos} de ${z.qs.length} acertos</span></div></div>
+      <div class="tr-niv-res">${Object.entries(mats).map(([m, x]) => `<div class="tr-niv-l n-${x.nivel}"><span>${ICO[m] || ""} <b>${esc(NOME[m] || m)}</b> <small>${x.a}/${x.n}</small></span><span class="tr-niv-b"><i style="width:${Math.round(100 * x.s / (x.max || 1))}%"></i></span><span class="tr-niv-t">${NIV_NOME[x.nivel]}${x.pula.length ? ` · pula ${x.pula.length} ${x.pula.length === 1 ? "lição" : "lições"}` : ""}</span></div>`).join("")}</div>
+      <p class="small muted">Avançado: as lições de base da matéria são puladas. Intermediário: pula a primeira metade. Começando: você faz todas, do fundamento em diante. Você pode voltar a qualquer lição pulada quando quiser.</p>
+      <div class="tr-f-bts">${pular.length ? `<button type="button" class="btn primary" data-aplica>Pular ${pular.length} ${pular.length === 1 ? "lição" : "lições"} e seguir</button>` : ""}<button type="button" class="btn ${pular.length ? "ghost" : "primary"}" data-so>${pular.length ? "Não pular nada" : "Começar a trilha"}</button></div>`);
+    const guarda = n => { const p = P(); p.niv = p.niv || {}; p.niv[g.id] = { em: Date.now(), mats: Object.fromEntries(Object.entries(mats).map(([m, x]) => [m, { s: x.s, nivel: x.nivel }])), pulou: n }; };
+    el.querySelector("[data-so]").onclick = () => { guarda(0); salvar(); fecharFolha(); caminho(); };
+    const ap = el.querySelector("[data-aplica]");
+    if (ap) ap.onclick = () => { const p = P(); pular.forEach(e => { if (!p[g.id][e.id]) p[g.id][e.id] = { e: 1, a: 0, n: 0, d: hoje(), niv: 1 }; }); guarda(pular.length); salvar(); if (APP.missaoAtiva) APP.missaoAtiva(ST.prog); fecharFolha(); caminho(); APP.toast(`${pular.length} lições puladas pelo nivelamento.`); };
   }
 
   /* ---------- conclusão com comemoração ---------- */
