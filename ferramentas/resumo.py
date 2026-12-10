@@ -9,6 +9,7 @@ import glob, json, os, re, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INFO = {  # nome, instituição, grupo
     "enem": ("ENEM", "INEP", "Vestibulares"), "pas": ("PAS", "Cebraspe / UnB", "Vestibulares"), "pism": ("PISM", "COPESE / UFJF", "Vestibulares"),
+    "encceja": ("ENCCEJA", "INEP", "Vestibulares"),
     "espcex": ("EsPCEx", "Exército Brasileiro", "Concursos militares"), "esa": ("ESA", "Exército Brasileiro", "Concursos militares"),
     "afa": ("AFA", "Força Aérea Brasileira", "Concursos militares"), "epcar": ("EPCAR", "Força Aérea Brasileira", "Concursos militares"),
     "eear": ("EEAR", "Força Aérea Brasileira", "Concursos militares"), "en": ("Escola Naval", "Marinha do Brasil", "Concursos militares"),
