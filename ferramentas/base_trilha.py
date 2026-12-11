@@ -12,7 +12,7 @@ import json, os, glob, random
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREA = {"mat": "matematica", "fis": "natureza", "qui": "natureza", "bio": "natureza", "his": "humanas", "geo": "humanas", "fil": "humanas",
         "soc": "humanas", "por": "linguagens", "lit": "linguagens", "art": "linguagens", "edf": "linguagens", "tic": "linguagens", "ing": "linguagens", "esp": "linguagens"}
-ALVO = {"en": {"en"}, "enem": {"enem"}, "pism1": {"pism"}}
+ALVO = {"en": {"en"}, "enem": {"enem"}, "pism1": {"pism"}, "efomm": {"efomm"}}
 POR_NIVEL = 14          # questões guardadas por nível em cada lição
 CAMPOS = ("id", "p", "ano", "n", "m", "t", "c", "i", "a", "r", "d", "nv", "mo", "et", "banca", "dia")
 
@@ -41,7 +41,7 @@ for f in glob.glob(os.path.join(R, "questoes", "*-*.json")):
 def enxuto(q, nv):
     o = {k: q[k] for k in CAMPOS if k in q}; o["lv"] = nv; return o
 
-for mis in ("en", "enem", "pism1"):
+for mis in ("en", "enem", "pism1", "efomm"):
     tr = json.load(open(os.path.join(R, "missoes", mis, "trilha.json")))
     out, falta = {}, []
     for g in tr["guias"]:

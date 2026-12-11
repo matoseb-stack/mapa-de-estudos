@@ -1,4 +1,4 @@
-/* Missões — trilhas guiadas para uma prova específica: Missão PISM 1 (UFJF, Módulo I) e Missão ENEM. Cada uma tem
+/* Missões — trilhas guiadas para uma prova específica: Missão PISM 1 (UFJF, Módulo I), ENEM, Escola Naval e EFOMM. Cada uma tem
    - foto e música tema (composta aqui mesmo, no navegador, sem arquivo e sem direitos de terceiros);
    - Trilha gamificada (js/componentes/Trilha.js) com guia do ano e reta final;
    - Raio-x da prova: o que mais e o que menos cai, em porcentagem, geral e por matéria (calculado das questões do banco);
@@ -31,6 +31,13 @@
     trilha: { id: "en", dir: "missoes/en", arq: "en", filtro: () => true, rotulo: "Escola Naval" },
     banco: { prova: "en" }, musica: 2,
     provasTit: "Provas antigas da Escola Naval", oficial: "🔗 Ver no site da Marinha", bancoDesc: "objetivas das provas oficiais da Escola Naval (sem as anuladas)"
+  }, {
+    id: "efomm", nome: "Missão EFOMM", sub: "Marinha Mercante · DPC/CIAGA e CIABA (oficial da Marinha Mercante)", curto: "EFOMM",
+    foto: "missoes/efomm/efomm.webp", credito: "Foto: alunos da EFOMM no CIAGA, Marinha do Brasil (CC BY-SA 2.0, via Wikimedia Commons)",
+    texto: "Base sólida, consolidação e reta final para a EFOMM: as quatro matérias com o mesmo peso (10 acertos em cada para não ser eliminado), raio-x das provas oficiais, insights do edital e dos preparatórios, videoaulas e o banco com as provas de 2010 a 2026.",
+    trilha: { id: "efomm", dir: "missoes/efomm", arq: "efomm", filtro: () => true, rotulo: "EFOMM" },
+    banco: { prova: "efomm" }, musica: 3,
+    provasTit: "Provas antigas da EFOMM", oficial: "🔗 Ver no site do CIAGA", bancoDesc: "objetivas das provas oficiais da EFOMM (sem as anuladas)"
   }];
   MISSOES.forEach(m => { m.trilha.banco = m.banco; }); // a trilha abre o banco da missão ("Reforce no banco")
   const COR = { por: "#2f80ed", lit: "#9b51e0", mat: "#eb5757", fis: "#f2994a", qui: "#27ae60", bio: "#219653", his: "#a0522d", geo: "#00a3a3", fil: "#6d4c41", soc: "#d81b60", art: "#8e24aa", edf: "#43a047", tic: "#546e7a", ing: "#1565c0", esp: "#c62828" };
@@ -49,7 +56,10 @@
     { bpm: 118, ac: [[50, 54, 57], [57, 61, 64], [59, 62, 66], [55, 59, 62]],
       mel: [74, 76, 78, null, 81, null, 78, 76, 73, null, 76, 78, 76, null, 73, 71, 71, 74, 78, null, 76, 74, 73, null, 71, 74, 79, null, 78, 76, 74, null] },
     { bpm: 112, ac: [[55, 59, 62], [52, 55, 59], [48, 52, 55], [50, 54, 57]],
-      mel: [67, null, 67, 71, 74, null, 71, 67, 76, null, 74, 71, 67, null, null, null, 72, null, 72, 76, 79, null, 76, 72, 74, null, 78, 81, 79, null, null, null] }];
+      mel: [67, null, 67, 71, 74, null, 71, 67, 76, null, 74, 71, 67, null, null, null, 72, null, 72, 76, 79, null, 76, 72, 74, null, 78, 81, 79, null, null, null] },
+    // Tema 3 (EFOMM) — Ré menor, canção de marinheiro: Dm – B♭ – F – C
+    { bpm: 108, ac: [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]],
+      mel: [74, null, 77, 76, 74, null, 69, null, 70, null, 74, 72, 70, null, 69, null, 72, null, 69, 72, 77, null, 76, 74, 72, null, 74, 76, 72, null, null, null] }];
   let ACORDES = TEMAS[0].ac, MELODIA = TEMAS[0].mel, COLCHEIA = 60 / 100 / 2;
   function tom(tipo, freq, ini, dur, vol, filtro) {
     const o = M.ctx.createOscillator(), g = M.ctx.createGain();

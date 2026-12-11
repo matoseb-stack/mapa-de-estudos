@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="16x16" href="icones/favicon-16.png?v=3"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=3"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-title" content="Logic Academy"><meta name="application-name" content="Logic Academy"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="Logic Academy — organizador de estudos e banco de questões oficiais"><meta property="og:description" content="Logic Academy: organizador de estudos com mais de 10 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, Escola Naval, EPCAR, AFA, Colégio Naval, EFOMM, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><meta property="og:type" content="website"><meta name="description" content="Logic Academy: organizador de estudos com mais de 10 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, Escola Naval, EPCAR, AFA, Colégio Naval, EFOMM, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#fafafa}img{max-width:100%}[hidden]{display:none!important}/* ===== acesso pago: tela de entrada e de assinatura ===== */
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="16x16" href="icones/favicon-16.png?v=3"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=3"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-title" content="Logic Academy"><meta name="application-name" content="Logic Academy"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="Logic Academy — organizador de estudos e banco de questões oficiais"><meta property="og:description" content="Logic Academy: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><meta property="og:type" content="website"><meta name="description" content="Logic Academy: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#fafafa}img{max-width:100%}[hidden]{display:none!important}/* ===== acesso pago: tela de entrada e de assinatura ===== */
 .acesso-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:14px;background:var(--sunken);border:1px solid var(--line);max-width:50ch}
 .acesso-tag b{font-size:1.35rem;color:var(--accent)}.acesso-tag span{font-size:.86rem;color:var(--muted)}
-.acesso-preco{display:flex;align-items:baseline;gap:6px}.acesso-preco b{font-size:2.6rem;line-height:1;letter-spacing:-1px}.acesso-preco span{color:var(--muted);font-weight:600}
+.acesso-preco{display:flex;align-items:baseline;gap:6px}.acesso-cupom{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin:0}.acesso-cupom input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;text-transform:lowercase}.acesso-cupom p:empty{display:none}.acesso-preco b{font-size:2.6rem;line-height:1;letter-spacing:-1px}.acesso-preco span{color:var(--muted);font-weight:600}
 </style><title>Logic Academy — organizador de estudos e banco de questões oficiais</title>
 <link rel="canonical" href="https://logicacademy.web.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -689,7 +689,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .chat.com-fundo .msgs{background:linear-gradient(color-mix(in srgb,var(--surface) 78%,transparent),color-mix(in srgb,var(--surface) 78%,transparent)),var(--g-fundo);background-attachment:local}
 .chat.com-fundo .msg>div:last-child{background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:12px;padding:6px 10px}
 .msg{position:relative}
-.msg-del{position:absolute;top:0;right:0;border:0;background:none;color:var(--muted);cursor:pointer;font-size:.75rem;opacity:0;padding:2px 6px;border-radius:6px}
+.msg-den{position:absolute;top:0;right:22px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:.75rem;opacity:0;padding:2px 6px;border-radius:6px}.msg:hover .msg-den{opacity:.8}@media (hover:none){.msg-den{opacity:.45}}.msg:not(:has(.msg-del)) .msg-den{right:0}.msg-del{position:absolute;top:0;right:0;border:0;background:none;color:var(--muted);cursor:pointer;font-size:.75rem;opacity:0;padding:2px 6px;border-radius:6px}
 .msg:hover .msg-del,.msg-del:focus,.msg-del.conf{opacity:1}.msg-del.conf{color:var(--danger,#dc2626);font-weight:600}
 @media (hover:none){.msg-del{opacity:.55}}
 @media (max-width:640px){.g-hero-c{padding:0 14px 14px}.g-acoes{margin-left:0;width:100%}.g-acoes .btn{flex:1;justify-content:center}}
@@ -1157,13 +1157,13 @@ h3 .on-dot{margin-right:4px}
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=3.0"></script>
 <script src="js/componentes/Simulados.js?v=1.4"></script>
-<script src="js/componentes/Missoes.js?v=1.8"></script>
+<script src="js/componentes/Missoes.js?v=1.9"></script>
 <script src="js/componentes/Trilha.js?v=2.0"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=3.9"></script>
 <script src="js/componentes/Pro.js?v=3.1"></script>
 </head><body>
-<noscript><div style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h1>Logic Academy</h1><p>Organizador de estudos: plano semanal automático, pomodoro, banco com <!--resumo:marketing-->mais de 10 mil<!--/resumo:marketing--> questões oficiais com gabarito (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, Escola Naval, EPCAR, AFA, Colégio Naval, EFOMM, ESA e EEAR<!--/resumo:provas-->), simulados, revisões programadas e flashcards. Ative o JavaScript para usar o app.</p><p><a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p></div></noscript><div id="root"></div>
+<noscript><div style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h1>Logic Academy</h1><p>Organizador de estudos: plano semanal automático, pomodoro, banco com <!--resumo:marketing-->mais de 11 mil<!--/resumo:marketing--> questões oficiais com gabarito (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR<!--/resumo:provas-->), simulados, revisões programadas e flashcards. Ative o JavaScript para usar o app.</p><p><a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p></div></noscript><div id="root"></div>
 
 <script>
 (function(){
@@ -1519,6 +1519,7 @@ function ligarLoginEmail(){
   f.addEventListener("submit",async e=>{e.preventDefault();const email=$("#au-email").value.trim(),senha=$("#au-senha").value;const nm=$("#au-nome")?$("#au-nome").value.trim():"";
     if(!email){msg("Digite seu e-mail.");return}if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}if(S.authTab==="criar"&&!nm){msg("Digite seu nome.");return}
     $("#au-ok").disabled=true;msg("");
+    const cup=$("#au-cupom")?normCupom($("#au-cupom").value):"";guardarCupomPendente(cup);
     try{if(S.authTab==="criar"){S.nomeCadastro=nm;const r=await FB.auth.createUserWithEmailAndPassword(email,senha);try{await r.user.updateProfile({displayName:nm})}catch(_){}}
       else await FB.auth.signInWithEmailAndPassword(email,senha)}
     catch(err){msg(msgErroEmail(err));$("#au-ok").disabled=false}});
@@ -1561,7 +1562,7 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
       <div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div>
       <div class="stack sm auth-hero">
         <h1>Sua aprovação começa aqui.</h1>
-        <p class="muted" style="font-size:1.02rem;max-width:50ch">Missões ENEM, PISM 1 e Escola Naval com trilha do ano inteiro, ${BANCO_MKT} questões oficiais com gabarito, simulados, plano semanal automático e pomodoro.</p>
+        <p class="muted" style="font-size:1.02rem;max-width:50ch">Missões ENEM, PISM 1, Escola Naval e EFOMM com trilha do ano inteiro, ${BANCO_MKT} questões oficiais com gabarito, simulados, plano semanal automático e pomodoro.</p>
         <div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>
         <div class="row" style="gap:8px;flex-wrap:wrap">${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}${APP_LOCAL?"":`<a class="btn" href="amostra">Testar 10 questões grátis</a>`}</div>
       </div>
@@ -1572,6 +1573,7 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
           ${S.authTab==="criar"?`<div class="field"><label for="au-nome">Seu nome</label><input type="text" id="au-nome" autocomplete="name" maxlength="40" ${FB?"":"disabled"}></div>`:""}
           <div class="field"><label for="au-email">E-mail</label><input type="email" id="au-email" autocomplete="email" inputmode="email" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%"></div>
           <div class="field"><label for="au-senha">Senha</label><input type="password" id="au-senha" autocomplete="${S.authTab==="criar"?"new-password":"current-password"}" minlength="6" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%">${S.authTab==="criar"?'<span class="hint">Pelo menos 6 caracteres.</span>':""}</div>
+          ${S.authTab==="criar"?`<div class="field"><label for="au-cupom">Cupom de entrada <span class="muted">(opcional)</span></label><input type="text" id="au-cupom" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Se você ganhou um cupom, digite aqui" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%"></div>`:""}
           <button class="btn primary" type="submit" id="au-ok" ${FB?"":"disabled"} style="padding:11px">${S.authTab==="criar"?"Criar minha conta":"Entrar"}</button>
           ${S.authTab!=="criar"?`<button class="btn ghost sm" type="button" id="au-esqueci" ${FB?"":"disabled"} style="align-self:flex-start">Esqueci minha senha</button>`:""}
           <p class="small" id="au-msg" role="status"></p>
@@ -1586,7 +1588,7 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
     </section>
     <aside class="auth-r">
       <div class="brand"><span class="logo">${LOGO}</span></div>
-      ${[["target","Missões ENEM, PISM 1 e Escola Naval","Trilha do ano inteiro e da reta final, raio-x do que mais cai e banco só com questões da prova."],
+      ${[["target","Missões ENEM, PISM 1, Escola Naval e EFOMM","Trilha do ano inteiro e da reta final, raio-x do que mais cai e banco só com questões da prova."],
          ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares (Escola Naval, AFA, EPCAR, EEAR, ESA, Colégio Naval e EFOMM), com gabarito oficial e resolução comentada."],
          ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade, a prioridade e o tempo livre de cada dia."],
          ["timer","Pomodoro, revisões e estatísticas","Cada sessão concluída entra no seu histórico e nas suas estatísticas."],
@@ -2498,7 +2500,7 @@ const ehPro=()=>!PRO_LIGADO||ehAdmin()||assinaturaAtiva()||testeAte()>Date.now()
 /* ===== Acesso pago: para usar o Logic Academy é preciso a assinatura mensal (R$ 10,00, Pix pelo WhatsApp, liberada no painel de administração).
    Não pagam: o dono (ADMIN_EMAIL) e as contas de ISENTOS. Quem ainda tem Pro ou teste em vigor continua até a data. */
 // número do banco para os textos (gerado por ferramentas/resumo.py a partir de questoes/resumo.json; nunca arredonda para cima)
-const BANCO_MKT="mais de 10 mil";
+const BANCO_MKT="mais de 11 mil";
 // tela de entrada: prints reais do app (img/print-*.webp, tirados do próprio app com um aluno de teste)
 const PRINTS_APP=[["plano","Plano semanal"],["pomodoro","Pomodoro"],["banco","Banco de questões"],["estatisticas","Estatísticas"]];
 /* Depoimentos e garantia: ficam ESCONDIDOS enquanto estiverem vazios. Só colocar depoimentos reais, com autorização:
@@ -2539,6 +2541,11 @@ function renderAssinar(){
         <p class="small muted" style="margin:0">Pagamento por Pix, combinado pelo WhatsApp. Vale 31 dias, sem renovação automática.</p>
         <button class="btn primary" type="button" id="ac-assinar" style="padding:12px">${ico("send")}${pend?"Falar de novo no WhatsApp":venceu?"Renovar pelo WhatsApp":"Assinar pelo WhatsApp"}</button>
         ${pend?`<p class="small" style="margin:0"><b>Pedido enviado.</b> Assim que o Pix for confirmado, esta tela abre sozinha.</p>`:`<p class="small muted" style="margin:0">Depois de enviar a mensagem e pagar, a liberação acontece em poucos minutos e esta tela abre sozinha.</p>`}
+        <form class="acesso-cupom" id="ac-cupom-f" novalidate>
+          <label for="ac-cupom" class="small"><b>Tem um cupom de entrada?</b></label>
+          <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="ac-cupom" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Digite o cupom" value="${esc(cupomPendente())}"><button class="btn" type="submit" id="ac-cupom-ok">Usar cupom</button></div>
+          <p class="small" id="ac-cupom-msg" role="status"></p>
+        </form>
         <p class="hint">Código da sua conta: <span class="mono">${esc(S.uid||"")}</span></p>
         <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" id="ac-sair">Sair da conta</button><a class="btn ghost sm" href="termos.html#teste-gratis" target="_blank" rel="noopener">Termos</a></div>
       </div>
@@ -2548,15 +2555,43 @@ function renderAssinar(){
       ${BENEFICIOS_ACESSO.map(([i,t,d])=>`<div class="feat"><span>${ico(i)}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
     </aside></div>`;
   $("#ac-sair").onclick=()=>{S.bloqueado=false;S.aposPagar=null;sair()};
+  const fc=$("#ac-cupom-f");fc.addEventListener("submit",e=>{e.preventDefault();tentarCupom(normCupom($("#ac-cupom").value))});
+  // cupom digitado no cadastro: tenta sozinho uma vez
+  if(cupomPendente()&&!S.cupomTentado){S.cupomTentado=true;tentarCupom(cupomPendente())}
   $("#ac-assinar").onclick=()=>{const url=linkPedidoWhatsApp("mensal");if(!url){toast("A assinatura pelo WhatsApp ainda não foi configurada. Tente de novo em instantes.");return}
     let w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w)location.href=url;else{try{w.opener=null}catch(e){}}
     registrarPedido("mensal").then(()=>{S.pedidoAcesso={status:"pendente"};if(S.bloqueado)renderAssinar()}).catch(()=>{})}}
-const BENEFICIOS_ACESSO=[["target","Missões ENEM, PISM 1 e Escola Naval","Trilha do ano inteiro, raio-x do que mais cai e banco só com questões da prova."],
+/* Cupom de entrada: o administrador cria em cupons/{código} (painel → Cupons) com {dias, limite, usados, ativo}.
+   O aluno resgata uma vez por conta: as regras do Firestore conferem o cupom, o prazo e o limite e gravam a assinatura. */
+const normCupom=c=>String(c||"").trim().toLowerCase().replace(/\s+/g,"").slice(0,30);
+const cupomPendente=()=>{try{return localStorage.getItem("la_cupom")||""}catch(e){return ""}};
+function guardarCupomPendente(c){try{if(c)localStorage.setItem("la_cupom",c);else localStorage.removeItem("la_cupom")}catch(e){}}
+async function resgatarCupom(cod){
+  if(!/^[a-z0-9_-]{2,30}$/.test(cod))throw new Error("Esse cupom não existe. Confira as letras e tente de novo.");
+  const db=S.db,FV=firebase.firestore.FieldValue,refC=db.collection("cupons").doc(cod),refU=db.collection("cuponsUsados").doc(S.uid),refA=db.collection("assinaturas").doc(S.uid);
+  try{await db.runTransaction(async t=>{
+      const c=await t.get(refC);if(!c.exists)throw {code:"sem-cupom"};const x=c.data();
+      if(x.ativo===false)throw {code:"sem-cupom"};if(x.limite>0&&(x.usados||0)>=x.limite)throw {code:"esgotado"};
+      const u=await t.get(refU);if(u.exists)throw {code:"usado"};
+      const dias=Math.max(1,Math.min(3660,+x.dias||31));
+      t.update(refC,{usados:(x.usados||0)+1});
+      t.set(refU,{cupom:cod,em:FV.serverTimestamp()});
+      t.set(refA,{ate:firebase.firestore.Timestamp.fromMillis(Date.now()+dias*864e5),plano:"cupom",status:"ativo",liberadoPor:"cupom",cupom:cod,atualizado:FV.serverTimestamp()})})}
+  catch(e){const c=e&&e.code;console.warn("cupom",c);
+    throw new Error(c==="sem-cupom"?"Esse cupom não existe ou não vale mais. Confira as letras e tente de novo.":c==="esgotado"?"Esse cupom já foi usado o número máximo de vezes.":
+      c==="usado"?"Esta conta já usou um cupom de entrada.":c==="permission-denied"?"Esse cupom não pode ser usado nesta conta.":"Não foi possível usar o cupom agora. Tente de novo.")}}
+async function tentarCupom(cod){
+  const out=$("#ac-cupom-msg"),bt=$("#ac-cupom-ok"),msg=(t,err)=>{if(out){out.textContent=t;out.className="small "+(err?"err":"")}};
+  if(!cod){msg("Digite o cupom.",true);return}
+  if(bt)bt.disabled=true;msg("Conferindo o cupom…");
+  try{await resgatarCupom(cod);guardarCupomPendente("");msg("Cupom aceito! Liberando seu acesso…");toast("Cupom aceito! Bons estudos. 🎉")}
+  catch(e){guardarCupomPendente("");msg(e.message,true);if(bt)bt.disabled=false}}
+const BENEFICIOS_ACESSO=[["target","Missões ENEM, PISM 1, Escola Naval e EFOMM","Trilha do ano inteiro, raio-x do que mais cai e banco só com questões da prova."],
   ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares, todas com gabarito oficial e resolução comentada."],
   ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade e o tempo livre de cada dia."],
   ["timer","Pomodoro, revisões e estatísticas","Cada sessão entra no seu histórico; o app lembra o que revisar."],
   ["book","Inglês, Francês e Biblioteca","Cursos completos do A1 ao C2 e e-books por matéria com sumário inteligente."],
-  ["list","Simulados com cronômetro","Provas oficiais completas do ENEM, da Escola Naval e do PISM, com resumo no fim e os erros direto no caderno."]];
+  ["list","Simulados com cronômetro","Provas oficiais completas do ENEM, da Escola Naval, da EFOMM e do PISM, com resumo no fim e os erros direto no caderno."]];
 const podeTestar=()=>FBM()&&!!S.uid&&S.testeOk===true&&!S.teste&&!(S.pro&&S.pro.ate);
 const TERMOS_TESTE="v1";
 const LIMITE_IA_GRATIS=3;
@@ -2636,6 +2671,13 @@ async function cancelarPro(uid){
   await S.db.collection("assinaturas").doc(uid).set({ate:firebase.firestore.Timestamp.fromMillis(Date.now()),plano:"mensal",status:"cancelado",liberadoPor:"admin",atualizado:firebase.firestore.FieldValue.serverTimestamp()})}
 const nomeAdm=uid=>(S.soc&&S.soc.perfis&&S.soc.perfis[uid]&&S.soc.perfis[uid].nome)||"";
 const dataCurta=ms=>ms?new Date(ms).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"}):"—";
+// cupons para o painel; cria o primeiro cupom ("matos", pedido do dono) se ainda não existir. null = regras ainda não publicadas
+const CUPONS_INICIAIS=[["matos",{dias:31,limite:0,usados:0,ativo:true}]];
+async function carregarCuponsAdm(){
+  try{const q=await S.db.collection("cupons").get();let l=q.docs.map(d=>({id:d.id,...d.data()}));
+    for(const [cod,v] of CUPONS_INICIAIS)if(!l.some(c=>c.id===cod)){await S.db.collection("cupons").doc(cod).set({...v,criado:firebase.firestore.FieldValue.serverTimestamp()});l.push({id:cod,...v})}
+    return l.sort((a,b)=>a.id.localeCompare(b.id))}
+  catch(e){console.warn("cupons",e&&e.code);return null}}
 async function renderAdmin(){
   if(!ehAdmin()){go("inicio");return}
   $("#main").innerHTML=`<div class="page admin-page" style="max-width:980px">${pageHead("Administração","Libere a assinatura dos alunos e acompanhe pedidos e assinantes.")}<div class="card row muted"><span class="spinner"></span>Carregando…</div></div>`;
@@ -2647,6 +2689,9 @@ async function renderAdmin(){
     tes=c.docs.map(x=>({uid:x.id,...x.data()})).sort((x,y)=>tsMs(y.inicio)-tsMs(x.inicio));
     cfg=d.exists?d.data():{};grupo=e.exists?e.data().link||"":""}
   catch(e){console.warn("admin",e&&e.code);$("#main").innerHTML=`<div class="page">${pageHead("Administração")}<div class="card"><p>Não foi possível carregar (${esc(e&&e.code||"erro")}). As regras novas podem levar alguns minutos para valer; tente de novo.</p></div></div>`;return}
+  if(S.view!=="admin")return;
+  const cupons=await carregarCuponsAdm();let dens=[];
+  if(GRUPOS_LIGADOS)try{dens=(await S.db.collection("denuncias").orderBy("em","desc").limit(50).get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn("denuncias",e&&e.code);dens=null}
   if(S.view!=="admin")return;
   const ativosTeste=tes.filter(t=>tsMs(t.inicio)+3*864e5>Date.now());
   const linhaPedido=p=>`<div class="li adm-li"><div style="min-width:0"><div class="nm">${esc(p.nome||nomeAdm(p.uid)||"(sem nome)")} <span class="pill">${p.plano==="anual"?"Anual":"Mensal · "+PRECO_ACESSO}</span></div>
@@ -2665,6 +2710,20 @@ async function renderAdmin(){
       <form class="row adm-form" id="adm-manual"><input type="text" id="adm-uid" placeholder="Código da conta" autocomplete="off" required style="flex:1;min-width:200px">
         <select id="adm-plano"><option value="mensal">1 mês (31 dias)</option><option value="anual">1 ano (366 dias)</option><option value="cortesia">Cortesia (7 dias)</option></select>
         <button class="btn primary" type="submit">Liberar acesso</button></form></div>
+    ${GRUPOS_LIGADOS?`<div class="card" style="margin-top:14px"><div class="card-h"><h3>Denúncias dos grupos</h3><span class="small muted">${dens&&dens.length?dens.length+" aberta"+(dens.length>1?"s":""):""}</span></div>
+      ${dens==null?`<p class="small muted">As denúncias aparecem aqui depois que as regras novas do Firestore forem publicadas.</p>`:dens.length?`<div class="list">${dens.map(d=>`<div class="li adm-li"><div style="min-width:0"><div class="nm">${esc(d.motivo||"Denúncia")} <span class="pill">${esc((FBC.grupos[d.gid]||{}).nome||"grupo apagado")}</span></div>
+        <div class="small">“${esc(String(d.texto||"").slice(0,240))}”</div><div class="small muted">de ${esc(nomeAdm(d.autor)||nomeDe(d.autor)||"?")} · denunciada por ${esc(nomeAdm(d.de)||nomeDe(d.de)||"?")} · ${dataCurta(tsMs(d.em))}</div></div>
+        <div class="row" style="gap:6px">${d.mid?`<button class="btn sm danger" type="button" data-den-apagar="${esc(d.id)}">Apagar mensagem</button>`:""}<button class="btn sm ghost" type="button" data-den-ok="${esc(d.id)}">Descartar</button></div></div>`).join("")}</div>`:`<p class="small muted">Nenhuma denúncia. 🎉</p>`}</div>`:""}
+    <div class="card" style="margin-top:14px" id="adm-cupons"><div class="card-h"><h3>Cupons de entrada</h3><span class="small muted">o aluno digita na tela de assinatura (letras minúsculas)</span></div>
+      ${cupons==null?`<p class="small muted">Os cupons ainda não estão ativos: falta publicar as regras novas do Firestore.</p>`:`
+      ${cupons.length?`<div class="list">${cupons.map(c=>`<div class="li adm-li"><div style="min-width:0"><div class="nm"><span class="mono">${esc(c.id)}</span> <span class="pill">${c.ativo?"ativo":"pausado"}</span></div>
+        <div class="small muted">${c.dias} dias de acesso · usado ${c.usados||0}${c.limite?` de ${c.limite}`:""} ${(c.usados||0)===1?"vez":"vezes"}${c.limite?"":" · sem limite"}</div></div>
+        <div class="row" style="gap:6px"><button class="btn sm ghost" type="button" data-cupom-pausa="${esc(c.id)}">${c.ativo?"Pausar":"Reativar"}</button></div></div>`).join("")}</div>`:`<p class="small muted">Nenhum cupom criado.</p>`}
+      <form class="row adm-form" id="adm-cupom" style="margin-top:10px"><input type="text" id="adm-cupom-cod" placeholder="código (ex.: matos)" autocomplete="off" autocapitalize="none" required style="flex:1;min-width:140px;text-transform:lowercase">
+        <label class="small row" style="gap:4px">dias <input type="number" id="adm-cupom-dias" value="31" min="1" max="3660" style="width:76px"></label>
+        <label class="small row" style="gap:4px">limite <input type="number" id="adm-cupom-lim" value="0" min="0" style="width:76px" title="0 = sem limite"></label>
+        <button class="btn primary" type="submit">Criar cupom</button></form>
+      <p class="hint">Limite 0 = sem limite. Cada conta usa um cupom só uma vez; os dias contam a partir do uso.</p>`}</div>
     <div class="card" style="margin-top:14px"><div class="card-h"><h3>Assinantes ativos</h3></div>
       ${ass.length?`<div class="list">${ass.map(a=>`<div class="li adm-li"><div style="min-width:0"><div class="nm">${esc(nomeAdm(a.uid)||"(sem nome)")} <span class="pill">${esc(a.plano||"")}</span></div><div class="small muted">até ${dataCurta(tsMs(a.ate))} · <span class="mono">${esc(a.uid)}</span></div></div>
         <div class="row" style="gap:6px"><button class="btn sm" type="button" data-adm-liberar="${esc(a.uid)}" data-plano="mensal">+1 mês</button><button class="btn sm ghost danger" type="button" data-adm-cancelar="${esc(a.uid)}">Encerrar</button></div></div>`).join("")}</div>`:`<p class="small muted">Nenhum assinante ativo.</p>`}</div>
@@ -2680,8 +2739,13 @@ async function renderAdmin(){
   </div>`;
   const recarregar=()=>{if(S.view==="admin")renderAdmin()};
   $("#main").onclick=async e=>{
-    const l=e.target.closest("[data-adm-liberar]"),r=e.target.closest("[data-adm-recusar]"),c=e.target.closest("[data-adm-cancelar]");
+    const l=e.target.closest("[data-adm-liberar]"),r=e.target.closest("[data-adm-recusar]"),c=e.target.closest("[data-adm-cancelar]"),cp=e.target.closest("[data-cupom-pausa]");
     try{
+      const da=e.target.closest("[data-den-apagar]"),dk=e.target.closest("[data-den-ok]");
+      if(da||dk){const d=(dens||[]).find(k=>k.id===(da?da.dataset.denApagar:dk.dataset.denOk));if(!d)return;(da||dk).disabled=true;
+        if(da)try{await S.db.collection("grupos").doc(d.gid).collection("mensagens").doc(d.mid).delete()}catch(x){console.warn("apagar msg",x&&x.code)}
+        await S.db.collection("denuncias").doc(d.id).delete();toast(da?"Mensagem apagada.":"Denúncia descartada.");recarregar();return}
+      if(cp){const x=(cupons||[]).find(k=>k.id===cp.dataset.cupomPausa);if(!x)return;cp.disabled=true;await S.db.collection("cupons").doc(x.id).update({ativo:!x.ativo});toast(x.ativo?"Cupom pausado.":"Cupom reativado.");recarregar();return}
       if(l){l.disabled=true;await liberarPro(l.dataset.admLiberar,l.dataset.plano,DIAS_PLANO[l.dataset.plano]||31);toast("Acesso liberado!");recarregar()}
       else if(r){r.disabled=true;await S.db.collection("pedidos").doc(r.dataset.admRecusar).update({status:"recusado"});toast("Pedido recusado.");recarregar()}
       else if(c){if(c.dataset.ok!=="1"){c.dataset.ok="1";c.textContent="Toque de novo para encerrar";return}await cancelarPro(c.dataset.admCancelar);toast("Pro encerrado.");recarregar()}
@@ -2691,6 +2755,12 @@ async function renderAdmin(){
     if(!/^[A-Za-z0-9]{20,40}$/.test(uid)){toast("Código inválido: copie o código da conta exatamente como veio na mensagem.");return}
     const b=e.target.querySelector("[type=submit]");b.disabled=true;
     try{await liberarPro(uid,pl,DIAS_PLANO[pl]);toast("Acesso liberado!");recarregar()}catch(x){b.disabled=false;toast("Não foi possível liberar ("+(x&&x.code||"erro")+").")}};
+  const fcp=$("#adm-cupom");if(fcp)fcp.onsubmit=async e=>{e.preventDefault();const cod=normCupom($("#adm-cupom-cod").value),dias=Math.round(+$("#adm-cupom-dias").value),lim=Math.max(0,Math.round(+$("#adm-cupom-lim").value||0));
+    if(!/^[a-z0-9_-]{2,30}$/.test(cod)){toast("Use só letras minúsculas, números, - ou _ (2 a 30).");return}
+    if(!(dias>=1&&dias<=3660)){toast("Os dias vão de 1 a 3660.");return}
+    if((cupons||[]).some(k=>k.id===cod)){toast("Esse cupom já existe.");return}
+    try{await S.db.collection("cupons").doc(cod).set({dias,limite:lim,usados:0,ativo:true,criado:firebase.firestore.FieldValue.serverTimestamp()});toast("Cupom criado!");recarregar()}
+    catch(x){toast("Não foi possível criar ("+(x&&x.code||"erro")+").")}};
   $("#adm-cfg").onsubmit=async e=>{e.preventDefault();const zap=$("#adm-zap").value.trim(),gr=$("#adm-grupo").value.trim(),num=zap?LAComp.Pro.celular(zap):"";
     if(zap&&!num){toast("Número inválido: use DDD + 9 dígitos.");return}
     if(gr&&!/^https:\/\/chat\.whatsapp\.com\/\S+$/i.test(gr)){toast("O link do grupo precisa começar com https://chat.whatsapp.com/");return}
@@ -2699,8 +2769,11 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.54";
+const APP_VERSAO="3.55";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
+  {t:"Missão EFOMM 🚢",d:"Nova missão para a Marinha Mercante, com três trilhas (Base sólida, Consolidação EFOMM e Reta final), videoaulas em cada lição, raio-x do que mais cai, insights do edital e o Nivelamento Logic. O banco da EFOMM passou de 178 para 609 questões oficiais, com as provas completas de 2021 a 2026, que também viraram simulados com cronômetro."},
+  {t:"Grupos de estudo de volta 👥",d:"Em Comunidade › Grupos, crie o seu grupo público (qualquer aluno encontra e entra) ou privado (só entra quem tem a senha). Cada grupo tem chat, voz, arquivos e o ranking só da turma. O criador e os administradores apagam mensagens e removem membros, e qualquer membro pode denunciar uma mensagem."},
+  {t:"Cupom de entrada 🎟️",d:"Ganhou um cupom? Digite na hora de criar a conta ou na tela de assinatura e o acesso é liberado na hora, sem precisar pagar."},
   {t:"Base sólida de verdade nas trilhas 🧱",d:"Nas guias de base (Base sólida da Escola Naval e Guia do ano do ENEM e do PISM), o treino de cada lição agora começa do fundamento: questões oficiais da ENCCEJA, depois de provas mais acessíveis (EPCAR, Colégio Naval, ESA, EEAR, ENEM fácil) e uma de ponte. As questões difíceis da sua prova ficam para a Consolidação e a Reta final (no ENEM e no PISM, a última questão de cada lição já é da prova)."},
   {t:"Nivelamento Logic 🧭",d:"Opcional, no topo da trilha: 4 questões em cada uma das matérias que mais pesam na sua prova, da mais fácil até uma da prova. No fim você vê o seu nível em cada matéria e pode pular as lições de base que já domina."},
   {t:"+540 questões da ENCCEJA no banco 📚",d:"Provas oficiais do INEP de 2018, 2019, 2020 e 2022 (Ensino Médio nas 4 áreas e Matemática do Fundamental), com o gabarito oficial. Ótimas para revisar a base: filtre por “ENCCEJA” no banco."},
@@ -2833,7 +2906,7 @@ function publicarRanking(){
   const doc={dias:loc.dias,total,hojeData:hoje,hojeMin,ult:loc.ult,agora:agoraEstudando(),...(per||{})};
   S.soc.ranking[S.uid]={...(prev||{}),...doc,atualizado:agora,ref:mudou?agora:(prev&&(prev.ref!=null?prev.ref:prev.atualizado))};
   if(FBM()){const SV=firebase.firestore.FieldValue.serverTimestamp();const env={...doc,atualizado:SV};if(mudou)env.ref=SV;
-    S.envioRank=Date.now();return S.db.collection("ranking").doc(S.uid).set(env,{merge:true}).catch(e=>console.warn("ranking",e&&e.code))}
+    S.envioRank=Date.now();tempoNosGrupos(doc,mudou);return S.db.collection("ranking").doc(S.uid).set(env,{merge:true}).catch(e=>console.warn("ranking",e&&e.code))}
   return gravarPub("ranking",{...doc,atualizado:agora});
 }
 const estudandoAgora=id=>{const r=S.soc.ranking[id];const a=r&&r.agora;return a&&a.desde&&Date.now()-a.desde<8*3600e3?a:null};
@@ -2957,7 +3030,7 @@ function assinarSocial(){
       if(col==="perfis"||col==="conquistas"){const prim=col==="perfis"&&!S.pubOk;if(col==="perfis"){S.soc.perfisBrutos=m;S.pubOk=true}else{S.soc.conquistas=m;S.soc.conquistasOk=true}
         const b=S.soc.perfisBrutos||{},v={};Object.keys(b).forEach(id=>v[id]=perfilVerificado(id,b[id]));S.soc.perfis=v;S.pub=v[S.uid]||null;atualizarSocial("perfis");
         if(prim)perfilCarregado();return}
-      S.soc[col]=m;if(col==="perfis"){S.pubOk=true}atualizarSocial(col)}))}catch(e){}
+      if(so&&col==="ranking"){S.soc.ranking={...S.soc.ranking,...m}}else S.soc[col]=m;if(col==="perfis"){S.pubOk=true}atualizarSocial(col)}))}catch(e){}
   });
 }
 // convite: o link ?ref=<id> guarda quem convidou até a conta nova criar o perfil público
@@ -3016,7 +3089,7 @@ function assinar(k,q,fn){parar(k);try{SUBS[k]=q.onSnapshot(fn,err=>{console.warn
 const FBC={grupos:{},meus:{},convs:{},vistos:{},grupoTab:"chat",dm:null,busca:""};
 function iniciarComunidadeFB(){
   const db=S.db,me=S.uid;
-  if(!SO_CONVERSA)assinar("grupos",db.collection("grupos").limit(500),snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.nome&&v.dono)m[d.id]={...v,id:d.id}});FBC.grupos=m;refreshCom("grupos")});
+  if(!SO_CONVERSA||GRUPOS_LIGADOS)assinar("grupos",db.collection("grupos").limit(500),snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.nome&&v.dono)m[d.id]={...v,id:d.id}});FBC.grupos=m;refreshCom("grupos")});
   assinar("social",meuDoc("social"),snap=>{const v=snap.exists?snap.data():{};FBC.meus=v.grupos||{};FBC.vistos=v.vistos||{};refreshCom("social")});
   assinar("convs",db.collection("conversas").where("participantes","array-contains",me),snap=>{const m={};snap.docs.forEach(d=>m[d.id]={...d.data(),id:d.id});FBC.convs=m;refreshCom("convs");setTimeout(limparConversasAntigas,4000)});
   if(!SO_CONVERSA){migrarLegado();iniciarPresenca()}assinarChamadas();
@@ -3125,7 +3198,7 @@ async function entrarGrupoFB(gid,quieto,senha){
       if(senha==null){senha=await pedirSenhaGrupo(g);if(senha==null)return false}
       const b=db.batch();b.set(base.collection("entradas").doc(S.uid),{chave:await hashSenha(gid,senha),em:Date.now()});b.set(base.collection("membros").doc(S.uid),{em:Date.now()});await b.commit()}
     else await base.collection("membros").doc(S.uid).set({em:Date.now()});
-    await meuDoc("social").set({grupos:{[gid]:true}},{merge:true});if(!quieto)toast("Você entrou no grupo.");return true}
+    await meuDoc("social").set({grupos:{[gid]:true}},{merge:true});FBC.meus={...FBC.meus,[gid]:true};S.rankGrupoEm=0;const r=S.soc.ranking[S.uid];if(r)tempoNosGrupos(r,true);if(!quieto)toast("Você entrou no grupo.");return true}
   catch(e){toast(e&&e.code==="permission-denied"&&g&&g.temSenha?"Senha incorreta. Peça a senha a um administrador do grupo.":"Não foi possível entrar no grupo ("+(e&&e.code||"erro")+").");return false}
 }
 function pedirSenhaGrupo(g){return new Promise(res=>{document.querySelectorAll(".modal-bg").forEach(m=>m.remove());const bg=document.createElement("div");bg.className="modal-bg";
@@ -3137,7 +3210,7 @@ function pedirSenhaGrupo(g){return new Promise(res=>{document.querySelectorAll("
   f.onsubmit=e=>{e.preventDefault();const v=bg.querySelector("#gs-senha").value;if(v)fim(v)}})}
 function cartaoGrupo(g){const sou=!!FBC.meus[g.id];return `
   <div class="card gcard"><div class="row" style="gap:12px;flex-wrap:nowrap">${gAvatar(g,"md")}<div style="min-width:0;flex:1"><h3 style="overflow-wrap:anywhere">${esc(g.nome)}</h3>
-    <div class="row small muted" style="gap:6px">${g.temSenha?`<span class="pill">${ico("lock")}Com senha</span>`:`<span class="pill">Aberto</span>`}${sou?`<span class="pill solid">Membro</span>`:""}</div></div></div>
+    <div class="row small muted" style="gap:6px">${g.temSenha?`<span class="pill">${ico("lock")}Privado</span>`:`<span class="pill">Público</span>`}${sou?`<span class="pill solid">Membro</span>`:""}</div></div></div>
     <p class="small muted" style="flex:1">${esc(g.desc||g.bio||"Sem descrição.")}</p>
     <div class="row small muted" style="flex-wrap:nowrap">${avatar(g.dono,"sm")}<span>Criado por ${esc(nomeDe(g.dono))}</span></div>
     <div class="row"><button class="btn sm ${sou?"primary":""}" type="button" data-abrir="${g.id}">${sou?"Abrir":"Ver grupo"}</button>${sou?"":`<button class="btn sm" type="button" data-entrar="${g.id}">${g.temSenha?ico("lock"):""}Entrar</button>`}</div>
@@ -3145,6 +3218,16 @@ function cartaoGrupo(g){const sou=!!FBC.meus[g.id];return `
 function ligarCartoesGrupo(){
   $$("[data-abrir]").forEach(b=>b.onclick=()=>{S.grupoAberto=b.dataset.abrir;FBC.grupoTab="chat";go("grupos")});
   $$("[data-entrar]").forEach(b=>b.onclick=async()=>{if(await entrarGrupoFB(b.dataset.entrar)){S.grupoAberto=b.dataset.entrar;FBC.grupoTab="chat";go("grupos")}})}
+// denúncia: vai para o painel do administrador do site (coleção denuncias), com o texto da mensagem
+function denunciarMensagem(g,m){document.querySelectorAll(".modal-bg").forEach(x=>x.remove());const bg=document.createElement("div");bg.className="modal-bg";
+  bg.innerHTML=`<form class="card stack modal" role="dialog" aria-modal="true"><h3>Denunciar mensagem</h3><p class="small muted" style="margin:0">De ${esc(nomeDe(m.autor))}: “${esc(String(m.texto||"(arquivo)").slice(0,200))}”</p>
+    <div class="field"><label for="dn-mot">O que aconteceu?</label><select id="dn-mot"><option>Ofensa, xingamento ou bullying</option><option>Conteúdo impróprio ou adulto</option><option>Assédio ou pedido de dados pessoais</option><option>Golpe, spam ou propaganda</option><option>Outro motivo</option></select></div>
+    <p class="small muted" style="margin:0">A equipe do Logic Academy vê a denúncia e pode apagar a mensagem ou o grupo. Quem foi denunciado não fica sabendo quem denunciou.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" type="button" id="dn-x">Cancelar</button><button class="btn primary" type="submit">Enviar denúncia</button></div></form>`;
+  document.body.appendChild(bg);const fim=()=>bg.remove();bg.querySelector("#dn-x").onclick=fim;bg.addEventListener("click",e=>{if(e.target===bg)fim()});
+  bg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector("[type=submit]");b.disabled=true;
+    try{await S.db.collection("denuncias").add({de:S.uid,gid:g.id,mid:m._id||"",autor:m.autor||"",texto:String(m.texto||"(arquivo)").slice(0,1000),motivo:bg.querySelector("#dn-mot").value,em:firebase.firestore.FieldValue.serverTimestamp()});
+      fim();toast("Denúncia enviada. Obrigado por ajudar a manter o grupo seguro.")}catch(x){b.disabled=false;toast("Não foi possível enviar agora. Tente de novo.")}}}
 function renderGruposFB(){
   if(S.grupoAberto){renderGrupoFB();return}
   const gs=Object.values(FBC.grupos).filter(g=>FBC.meus[g.id]).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
@@ -3154,14 +3237,19 @@ function renderGruposFB(){
     <form class="card stack" id="g-form" ${aberto?"":"hidden"} style="margin-bottom:16px">
       <div class="grid2"><div class="field"><label for="g-nome">Nome do grupo</label><input type="text" id="g-nome" maxlength="60" placeholder="Ex.: CMB 1º ano" required></div>
       <div class="field"><label for="g-desc">Descrição curta</label><input type="text" id="g-desc" maxlength="160" placeholder="Para quem é o grupo e como vocês estudam"></div></div>
-      <div class="field"><label for="g-senha">Senha (opcional)</label><input type="password" id="g-senha" maxlength="60" autocomplete="new-password" placeholder="Deixe vazio para qualquer pessoa poder entrar"><span class="hint">Com senha, só entra quem souber. Foto, papel de parede, bio e administradores ficam nas configurações do grupo.</span></div>
+      <div class="field"><span class="lbl">Tipo de grupo</span><div class="seg" role="radiogroup" id="g-tipo"><button type="button" data-gtipo="pub" class="on" aria-pressed="true">🌎 Público</button><button type="button" data-gtipo="priv" aria-pressed="false">🔒 Privado</button></div>
+        <span class="hint" id="g-tipo-h">Público: qualquer aluno encontra na busca e entra.</span></div>
+      <div class="field" id="g-senha-f" hidden><label for="g-senha">Senha do grupo</label><input type="password" id="g-senha" maxlength="60" autocomplete="new-password" placeholder="Combine a senha com quem vai entrar"><span class="hint">Com senha, só entra quem souber. Foto, papel de parede, bio e administradores ficam nas configurações do grupo.</span></div>
       <div class="row"><button class="btn primary" type="submit">Criar e entrar</button><button class="btn ghost" type="button" id="g-cancel">Cancelar</button></div>
     </form>
     ${gs.length?`<div class="groups">${gs.map(cartaoGrupo).join("")}</div>`:`<div class="empty-state">${ico("users")}<b>Você ainda não está em nenhum grupo</b><span>Busque um grupo para entrar ou crie o seu e chame seus colegas.</span><button class="btn" type="button" data-link="buscarGrupos">${ico("search")}Buscar grupos</button></div>`}
   </div>`;
   const f=$("#g-form");$("#g-novo").onclick=()=>{f.hidden=false;$("#g-nome").focus()};$("#g-cancel").onclick=()=>f.hidden=true;
+  $$("[data-gtipo]",f).forEach(b=>b.onclick=()=>{const priv=b.dataset.gtipo==="priv";$$("[data-gtipo]",f).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+    $("#g-senha-f").hidden=!priv;$("#g-tipo-h").textContent=priv?"Privado: aparece na busca com cadeado e só entra quem souber a senha.":"Público: qualquer aluno encontra na busca e entra.";if(priv)$("#g-senha").focus();else $("#g-senha").value=""});
   $$("[data-link]").forEach(a=>a.onclick=()=>go(a.dataset.link));
-  f.addEventListener("submit",async e=>{e.preventDefault();const nome=$("#g-nome").value.trim(),desc=$("#g-desc").value.trim();let senha=$("#g-senha").value;if(!nome)return;const bt=f.querySelector("[type=submit]");bt.disabled=true;
+  f.addEventListener("submit",async e=>{e.preventDefault();const nome=$("#g-nome").value.trim(),desc=$("#g-desc").value.trim();let senha=$("#g-senha").value;if(!nome)return;
+    if(!$("#g-senha-f").hidden&&senha.length<4){toast("Grupo privado: crie uma senha com pelo menos 4 caracteres.");$("#g-senha").focus();return}const bt=f.querySelector("[type=submit]");bt.disabled=true;
     try{const ref=S.db.collection("grupos").doc();await ref.set({nome,desc,bio:"",foto:"",fundo:"",admins:[],temSenha:false,dono:S.uid,criadoEm:Date.now()});
       if(senha){try{const b=S.db.batch();b.set(ref.collection("privado").doc("senha"),{hash:await hashSenha(ref.id,senha)});b.update(ref,{temSenha:true});await b.commit()}
         catch(e2){toast("O grupo foi criado, mas a senha não foi salva ("+(e2&&e2.code||"erro")+"). Defina a senha nas configurações do grupo.");senha=""}}
@@ -3177,7 +3265,7 @@ function renderBuscarGruposFB(){
     ${pageHead("Buscar grupos",`${Object.keys(FBC.grupos).length} grupos no Logic Academy. Encontre um grupo da sua prova, escola ou matéria.`,`<button class="btn" type="button" data-link="grupos">${ico("users")}Meus grupos</button>`)}
     <div class="card stack sm" style="margin-bottom:16px">
       <div class="qb-busca">${ico("search")}<input id="gb-busca" type="search" placeholder="Nome do grupo, prova, escola ou criador" value="${esc(FBC.busca||"")}" aria-label="Buscar grupos"></div>
-      <div class="qb-chips">${[["","Todos"],["fora","Que não participo"],["aberto","Abertos"],["senha","Com senha"]].map(([k,n])=>`<button type="button" class="qb-chip ${filtro===k?"on":""}" data-gfiltro="${k}">${n}</button>`).join("")}</div>
+      <div class="qb-chips">${[["","Todos"],["fora","Que não participo"],["aberto","Públicos"],["senha","Privados"]].map(([k,n])=>`<button type="button" class="qb-chip ${filtro===k?"on":""}" data-gfiltro="${k}">${n}</button>`).join("")}</div>
     </div>
     <p class="small muted" style="margin-bottom:8px">${gs.length} ${gs.length===1?"grupo encontrado":"grupos encontrados"}</p>
     ${gs.length?`<div class="groups">${gs.map(cartaoGrupo).join("")}</div>`:`<div class="empty-state">${ico("search")}<b>Nenhum grupo encontrado</b><span>Tente outra palavra ou crie um grupo novo.</span><button class="btn" type="button" data-link="grupos">${ico("plus")}Criar grupo</button></div>`}
@@ -3199,7 +3287,7 @@ function renderGrupoFB(){
     <button class="btn ghost sm" type="button" id="g-voltar" style="margin-bottom:10px">${ico("back")}Meus grupos</button>
     <div class="g-hero card"><div class="g-capa" id="g-capa" style="${fundo?`background:${fundo}`:""}"></div>
       <div class="g-hero-c">${gAvatar(g,"lg")}
-        <div style="min-width:0;flex:1"><h1>${esc(g.nome)}</h1><div class="row small muted" style="gap:6px;margin-top:4px">${g.temSenha?`<span class="pill">${ico("lock")}Com senha</span>`:`<span class="pill">Aberto</span>`}<span>criado por ${esc(nomeDe(g.dono))}</span>${(g.admins||[]).length?`<span>· ${(g.admins||[]).length} ${(g.admins||[]).length===1?"admin":"admins"}</span>`:""}</div>
+        <div style="min-width:0;flex:1"><h1>${esc(g.nome)}</h1><div class="row small muted" style="gap:6px;margin-top:4px">${g.temSenha?`<span class="pill">${ico("lock")}Privado</span>`:`<span class="pill">Público</span>`}<span>criado por ${esc(nomeDe(g.dono))}</span>${(g.admins||[]).length?`<span>· ${(g.admins||[]).length} ${(g.admins||[]).length===1?"admin":"admins"}</span>`:""}</div>
           ${g.desc?`<p style="margin-top:6px">${esc(g.desc)}</p>`:""}</div>
         <div class="row g-acoes">${sou?(dono?"":`<button class="btn" type="button" id="g-sair">Sair do grupo</button>`):`<button class="btn primary" type="button" id="g-entrar">${g.temSenha?ico("lock"):""}Entrar no grupo</button>`}</div></div>
       ${g.bio?`<details class="g-bio" ${sou?"":"open"}><summary>Sobre o grupo</summary><p>${esc(g.bio)}</p></details>`:""}</div>
@@ -3219,7 +3307,9 @@ function renderGrupoFB(){
     const chat=corpo.querySelector(".chat");fundoGrupoCss(g).then(css=>{if(css&&chat.isConnected){chat.classList.add("com-fundo");chat.style.setProperty("--g-fundo",css)}});
     equiparChat("gchat",{base});
     assinar("tela:gchat",base.collection("mensagens").orderBy("em","desc").limit(150),snap=>{const lista=snap.docs.map(d=>({...d.data(),_id:d.id,_gid:g.id})).reverse();pintarMsgs("gchat",lista);carregarPrevias($("#gchat"));
-      $$("#gchat .msg").forEach((el,i)=>{const m=lista[i];if(!m||!(gestor||m.autor===S.uid))return;const bt=document.createElement("button");bt.type="button";bt.className="msg-del";bt.title="Apagar mensagem";bt.setAttribute("aria-label","Apagar mensagem");bt.textContent="✕";
+      $$("#gchat .msg").forEach((el,i)=>{const m=lista[i];if(m&&m.autor!==S.uid){const dn=document.createElement("button");dn.type="button";dn.className="msg-den";dn.title="Denunciar mensagem";dn.setAttribute("aria-label","Denunciar mensagem");dn.textContent="⚑";
+          dn.onclick=ev=>{ev.stopPropagation();denunciarMensagem(g,m)};el.appendChild(dn)}
+        if(!m||!(gestor||m.autor===S.uid))return;const bt=document.createElement("button");bt.type="button";bt.className="msg-del";bt.title="Apagar mensagem";bt.setAttribute("aria-label","Apagar mensagem");bt.textContent="✕";
         let c=false;bt.onclick=async ev=>{ev.stopPropagation();if(!c){c=true;bt.textContent="Apagar?";bt.classList.add("conf");return}try{await base.collection("mensagens").doc(m._id).delete()}catch(e){toast("Não foi possível apagar.")}};el.appendChild(bt)})});
     ligarComposer("gchat",t=>base.collection("mensagens").add({autor:S.uid,texto:t,em:Date.now()}));
   }else if(tab==="arquivos"){
@@ -3244,16 +3334,16 @@ function renderGrupoFB(){
     let ids=[];const desenhar=()=>{const box=$("#grank");if(!box)return;box.innerHTML=rankingGrupoHtml(g,ids);
       $$("[data-grt]",box).forEach(b=>b.onclick=()=>{S.gRankTab=b.dataset.grt;desenhar()});
       $$("[data-link]",box).forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.link)})};
-    assinar("tela:grank",base.collection("membros"),snap=>{ids=snap.docs.map(d=>d.id);desenhar()});
+    assinar("tela:grank",base.collection("membros"),snap=>{ids=snap.docs.map(d=>d.id);ouvirRankingMembros(snap.docs);desenhar()});
     clearInterval(S.gRankTimer);S.gRankTimer=setInterval(()=>{if(!$("#grank")){clearInterval(S.gRankTimer);return}desenhar()},30000);
   }else if(tab==="membros"){
     corpo.innerHTML=`<div class="card"><div class="card-h"><h3>Membros · tempo de hoje</h3>${dono?`<span class="small muted">Toque em ${ico("shield")} para tornar alguém administrador</span>`:""}</div><div id="gmemb"><div class="row muted small"><span class="spinner"></span>Carregando…</div></div></div>`;
-    assinar("tela:gmemb",base.collection("membros"),snap=>{const box=$("#gmemb");if(!box)return;const g2=FBC.grupos[g.id]||g,adm=g2.admins||[];const ids=snap.docs.map(d=>d.id).sort((a,b)=>minHoje(b)-minHoje(a));
+    assinar("tela:gmemb",base.collection("membros"),snap=>{const box=$("#gmemb");if(!box)return;ouvirRankingMembros(snap.docs);const g2=FBC.grupos[g.id]||g,adm=g2.admins||[];const ids=snap.docs.map(d=>d.id).sort((a,b)=>minHoje(b)-minHoje(a));
       box.innerHTML=`<div class="list">${ids.map((id,i)=>{const ehAdm=adm.includes(id),ehDono=id===g2.dono;return `<div class="li ${id===S.uid?"me-row":""}"><span class="pos">${i+1}</span><div class="row" style="flex-wrap:nowrap;min-width:0" data-perfil="${id}">${avatar(id,"sm")}<span class="nm">${esc(nomeDe(id))}${ponto(id)}${ehDono?' <span class="pill solid">criador</span>':ehAdm?' <span class="pill">admin</span>':""}</span></div>
         <div class="row" style="flex-wrap:nowrap;gap:6px"><span class="mono small">${fmtH(minPeriodo(id,1))}</span>
           ${dono&&!ehDono?`<button class="btn sm ${ehAdm?"primary":"ghost"}" type="button" data-adm="${id}" aria-pressed="${ehAdm}" title="${ehAdm?"Tirar de administrador":"Tornar administrador"}">${ico("shield")}<span class="sr-mob">${ehAdm?"Admin":"Tornar admin"}</span></button>`:""}
           ${gestor&&!ehDono&&id!==S.uid&&(dono||!ehAdm)?`<button class="btn sm ghost danger" type="button" data-remover="${id}" title="Remover do grupo" aria-label="Remover ${esc(nomeDe(id))} do grupo">✕</button>`:""}
-          ${id!==S.uid?`<button class="btn sm ghost" type="button" data-dm="${id}" aria-label="Mensagem para ${esc(nomeDe(id))}">${ico("chat")}</button>`:""}</div></div>`}).join("")}</div>`;
+          ${id!==S.uid&&MENSAGENS_LIGADAS?`<button class="btn sm ghost" type="button" data-dm="${id}" aria-label="Mensagem para ${esc(nomeDe(id))}">${ico("chat")}</button>`:""}</div></div>`}).join("")}</div>`;
       $$("[data-dm]",box).forEach(b=>b.onclick=()=>abrirDM(b.dataset.dm));
       $$("[data-adm]",box).forEach(b=>b.onclick=async()=>{const id=b.dataset.adm,cur=(FBC.grupos[g.id]||g).admins||[],novo=cur.includes(id)?cur.filter(x=>x!==id):cur.concat(id);
         if(novo.length>20){toast("Limite de 20 administradores.");return}b.disabled=true;
@@ -3304,6 +3394,17 @@ function renderGrupoFB(){
   }
 }
 // ranking só com os membros do grupo: pódio, barras e quanto falta para passar o próximo
+/* Com a comunidade aberta desligada, o tempo de estudo de cada um é privado. Dentro de um grupo, cada membro publica o próprio
+   tempo no documento de membro (grupos/{gid}/membros/{uid}.rank), visível só para quem está no grupo: é o que alimenta o ranking da turma. */
+function tempoNosGrupos(doc,mudou){
+  if(!GRUPOS_LIGADOS||!FBM())return;const ids=Object.keys(FBC.meus||{}).filter(g=>FBC.meus[g]);if(!ids.length)return;
+  if(!mudou&&Date.now()-(S.rankGrupoEm||0)<5*60000)return;S.rankGrupoEm=Date.now();
+  const dias={};Object.keys(doc.dias||{}).sort().slice(-31).forEach(k=>dias[k]=doc.dias[k]);
+  const rank={dias,total:doc.total,hojeData:doc.hojeData,hojeMin:doc.hojeMin,ult:doc.ult||0,agora:doc.agora||null,atualizado:Date.now()};
+  ids.slice(0,30).forEach(g=>S.db.collection("grupos").doc(g).collection("membros").doc(S.uid).set({rank},{merge:true}).catch(()=>{}))}
+function ouvirRankingMembros(docs){
+  if(!SO_CONVERSA||!FBM())return;const r={...S.soc.ranking};
+  docs.forEach(d=>{const v=d.data&&d.data();if(d.id!==S.uid&&v&&v.rank)r[d.id]=v.rank});S.soc.ranking=r}
 function rankingGrupoHtml(g,ids){
   const PER={hoje:["Hoje",id=>minPeriodo(id,1)],semana:["7 dias",id=>minPeriodo(id,7)],mes:["30 dias",id=>minPeriodo(id,30)],geral:["Geral",minTotalR]};
   const tab=PER[S.gRankTab]?S.gRankTab:"semana",val=PER[tab][1];
@@ -3651,7 +3752,7 @@ const QB_INDICE_PAS={"fonte":"PAS/UnB — provas e gabaritos oficiais definitivo
 const QB_PROVAS=[["","Todas as provas"],["enem","ENEM (INEP)"],["espcex","EsPCEx (Exército)"],["en","Escola Naval (Marinha)"],["efomm","EFOMM (Marinha Mercante)"],["afa","AFA (Aeronáutica)"],["epcar","EPCAR (Aeronáutica)"],["eear","EEAR (Aeronáutica)"],["esa","ESA (Exército)"],["encceja","ENCCEJA (INEP) · base"],["cn","Colégio Naval (Marinha)"],["pism","PISM (UFJF)"],["pas","PAS (UnB)"],["outras","Outras provas (PDF)"],["minhas","Minhas questões (importadas)"],["comunidade","Enviadas pelos estudantes"]];
 const QB_INDICE_OUT={"fonte":"Outras provas — questões de concursos e vestibulares enviadas em PDF, com gabarito conferido e explicação","areas":{"matematica":{"n":5,"topicos":[["mat","Produtos notáveis e fatoração",5]]}}};
 const QB_INDICE_EN={"fonte":"Escola Naval (CPAEN) — provas e gabaritos oficiais da Marinha do Brasil (SSPM)","areas":{"linguagens":{"n":266,"topicos":[["ing","Gramática e vocabulário em inglês",54],["ing","Interpretação de textos em inglês",80],["por","Classes de palavras",23],["por","Coesão e coerência",6],["por","Concordância verbal e nominal",2],["por","Figuras de linguagem",7],["por","Gêneros e tipos textuais",4],["por","Interpretação e compreensão de textos",30],["por","Ortografia e acentuação",5],["por","Pontuação",6],["por","Regência e crase",8],["por","Semântica: sentido das palavras no contexto",17],["por","Sintaxe do período simples e composto",22],["por","Variação linguística e funções da linguagem",2]]},"matematica":{"n":141,"topicos":[["mat","Análise combinatória",6],["mat","Conjuntos e conjuntos numéricos",6],["mat","Cálculo: derivadas e aplicações",15],["mat","Cálculo: integrais e aplicações",15],["mat","Cálculo: limites e continuidade",7],["mat","Estatística: média, moda, mediana e dispersão",2],["mat","Funções: domínio, imagem e gráficos",5],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",8],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",5],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",9],["mat","Matrizes, determinantes e sistemas lineares",5],["mat","Números complexos",5],["mat","Outros temas",9],["mat","Polinômios e equações algébricas",8],["mat","Probabilidade",7],["mat","Razão, proporção, porcentagem e regra de três",2],["mat","Trigonometria no triângulo retângulo e no ciclo trigonométrico",12],["mat","Vetores e geometria analítica no espaço",10],["mat","Função exponencial e logaritmos",1],["mat","Progressões aritméticas e geométricas",4]]},"natureza":{"n":141,"topicos":[["fis","Cinemática: movimentos uniforme, variado e circular",9],["fis","Eletrodinâmica: corrente, resistores e circuitos",13],["fis","Eletrostática: carga, campo e potencial",12],["fis","Estática e hidrostática",19],["fis","Gases ideais e termodinâmica",12],["fis","Gravitação universal e leis de Kepler",5],["fis","Impulso, quantidade de movimento e colisões",7],["fis","Leis de Newton e aplicações",12],["fis","Magnetismo e indução eletromagnética",10],["fis","Ondas, MHS e acústica",28],["fis","Termometria, calorimetria e dilatação",7],["fis","Trabalho, energia e potência",3],["fis","Óptica geométrica: espelhos, lentes e refração",4]]}}};
-const QB_INDICE_EFOMM={"fonte":"EFOMM (Oficial da Marinha Mercante) — provas e gabaritos oficiais da Marinha do Brasil (DPC/CIAGA)","areas":{"linguagens":{"n":67,"topicos":[["ing","Gramática e vocabulário em inglês",13],["ing","Interpretação de textos em inglês",18],["por","Classes de palavras",7],["por","Figuras de linguagem",1],["por","Interpretação e compreensão de textos",16],["por","Semântica: sentido das palavras no contexto",1],["por","Sintaxe do período simples e composto",9],["por","Variação linguística e funções da linguagem",2]]},"matematica":{"n":54,"topicos":[["mat","Conjuntos e conjuntos numéricos",2],["mat","Cálculo: integrais e aplicações",1],["mat","Cálculo: limites e continuidade",1],["mat","Função afim e função quadrática",2],["mat","Função exponencial e logaritmos",1],["mat","Funções: domínio, imagem e gráficos",7],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",2],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",4],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",8],["mat","Matrizes, determinantes e sistemas lineares",4],["mat","Números complexos",1],["mat","Polinômios e equações algébricas",1],["mat","Probabilidade",4],["mat","Progressões aritméticas e geométricas",3],["mat","Razão, proporção, porcentagem e regra de três",9],["mat","Trigonometria no triângulo retângulo e no ciclo trigonométrico",4]]},"natureza":{"n":57,"topicos":[["fis","Cinemática: movimentos uniforme, variado e circular",10],["fis","Eletrodinâmica: corrente, resistores e circuitos",9],["fis","Eletrostática: carga, campo e potencial",3],["fis","Estática e hidrostática",4],["fis","Gases ideais e termodinâmica",1],["fis","Gravitação universal e leis de Kepler",1],["fis","Leis de Newton e aplicações",8],["fis","Magnetismo e indução eletromagnética",5],["fis","Ondas, MHS e acústica",7],["fis","Termometria, calorimetria e dilatação",6],["fis","Trabalho, energia e potência",1],["fis","Óptica geométrica: espelhos, lentes e refração",2]]}}};
+const QB_INDICE_EFOMM={"fonte":"EFOMM (Oficial da Marinha Mercante) — provas e gabaritos oficiais da Marinha do Brasil (DPC/CIAGA)","areas":{"linguagens":{"n":305,"topicos":[["ing","Gramática e vocabulário em inglês",47],["ing","Interpretação de textos em inglês",103],["por","Classes de palavras",11],["por","Coesão e coerência",1],["por","Figuras de linguagem",1],["por","Gêneros e tipos textuais",3],["por","Interpretação e compreensão de textos",73],["por","Ortografia e acentuação",1],["por","Pontuação",1],["por","Semântica: sentido das palavras no contexto",16],["por","Sintaxe do período simples e composto",46],["por","Variação linguística e funções da linguagem",2]]},"matematica":{"n":151,"topicos":[["mat","Análise combinatória",1],["mat","Conjuntos e conjuntos numéricos",7],["mat","Cálculo: integrais e aplicações",3],["mat","Cálculo: limites e continuidade",3],["mat","Estatística: média, moda, mediana e dispersão",3],["mat","Função afim e função quadrática",2],["mat","Função exponencial e logaritmos",2],["mat","Funções: domínio, imagem e gráficos",14],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",11],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",8],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",25],["mat","Matemática financeira: juros simples e compostos",3],["mat","Matrizes, determinantes e sistemas lineares",10],["mat","Números complexos",4],["mat","Outros temas",5],["mat","Polinômios e equações algébricas",4],["mat","Probabilidade",4],["mat","Progressões aritméticas e geométricas",10],["mat","Razão, proporção, porcentagem e regra de três",22],["mat","Trigonometria no triângulo retângulo e no ciclo trigonométrico",10]]},"natureza":{"n":153,"topicos":[["fis","Cinemática: movimentos uniforme, variado e circular",27],["fis","Eletrodinâmica: corrente, resistores e circuitos",15],["fis","Eletrostática: carga, campo e potencial",11],["fis","Estática e hidrostática",9],["fis","Gases ideais e termodinâmica",8],["fis","Gravitação universal e leis de Kepler",4],["fis","Impulso, quantidade de movimento e colisões",2],["fis","Leis de Newton e aplicações",31],["fis","Magnetismo e indução eletromagnética",10],["fis","Ondas, MHS e acústica",17],["fis","Termometria, calorimetria e dilatação",15],["fis","Trabalho, energia e potência",2],["fis","Óptica geométrica: espelhos, lentes e refração",2]]}}};
 const QB_INDICE_AFA={"fonte":"AFA (Academia da Força Aérea) — provas e gabaritos oficiais da EPCAR/Comando da Aeronáutica","areas":{"linguagens":{"n":148,"topicos":[["ing","Gramática e vocabulário em inglês",35],["ing","Interpretação de textos em inglês",40],["por","Classes de palavras",2],["por","Coesão e coerência",1],["por","Gêneros e tipos textuais",7],["por","Interpretação e compreensão de textos",56],["por","Pontuação",1],["por","Sintaxe do período simples e composto",6]]},"matematica":{"n":75,"topicos":[["mat","Análise combinatória",1],["mat","Conjuntos e conjuntos numéricos",1],["mat","Estatística: média, moda, mediana e dispersão",2],["mat","Função afim e função quadrática",2],["mat","Função exponencial e logaritmos",1],["mat","Funções: domínio, imagem e gráficos",16],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",3],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",6],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",7],["mat","Matrizes, determinantes e sistemas lineares",6],["mat","Números complexos",3],["mat","Outros temas",3],["mat","Polinômios e equações algébricas",3],["mat","Probabilidade",2],["mat","Progressões aritméticas e geométricas",3],["mat","Razão, proporção, porcentagem e regra de três",15],["mat","Trigonometria no triângulo retângulo e no ciclo trigonométrico",1]]},"natureza":{"n":69,"topicos":[["fis","Cinemática: movimentos uniforme, variado e circular",21],["fis","Eletrodinâmica: corrente, resistores e circuitos",4],["fis","Eletrostática: carga, campo e potencial",3],["fis","Estática e hidrostática",2],["fis","Gases ideais e termodinâmica",2],["fis","Gravitação universal e leis de Kepler",1],["fis","Leis de Newton e aplicações",11],["fis","Magnetismo e indução eletromagnética",6],["fis","Ondas, MHS e acústica",8],["fis","Termometria, calorimetria e dilatação",8],["fis","Óptica geométrica: espelhos, lentes e refração",3]]}}};
 const QB_INDICE_EPCAR={"fonte":"EPCAR (Escola Preparatória de Cadetes do Ar) — provas e gabaritos oficiais do Comando da Aeronáutica","areas":{"linguagens":{"n":209,"topicos":[["ing","Gramática e vocabulário em inglês",7],["ing","Interpretação de textos em inglês",93],["por","Coesão e coerência",3],["por","Gêneros e tipos textuais",17],["por","Interpretação e compreensão de textos",72],["por","Pontuação",1],["por","Semântica: sentido das palavras no contexto",1],["por","Sintaxe do período simples e composto",9],["por","Variação linguística e funções da linguagem",6]]},"matematica":{"n":103,"topicos":[["mat","Conjuntos e conjuntos numéricos",4],["mat","Estatística: média, moda, mediana e dispersão",5],["mat","Função afim e função quadrática",6],["mat","Funções: domínio, imagem e gráficos",6],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",6],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",3],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",26],["mat","Outros temas",7],["mat","Polinômios e equações algébricas",5],["mat","Probabilidade",3],["mat","Razão, proporção, porcentagem e regra de três",29],["mat","Trigonometria no triângulo retângulo e no ciclo trigonométrico",3]]}}};
 const QB_INDICE_ENCCEJA={"fonte":"ENCCEJA (INEP) — provas e gabaritos oficiais, Ensino Médio e Fundamental; questões de base","areas":{"humanas":{"n":120,"topicos":[["fil","Filosofia contemporânea",1],["fil","Racionalismo e empirismo",1],["geo","Agropecuária e questão agrária",5],["geo","Biomas e domínios morfoclimáticos",3],["geo","Cartografia: coordenadas, escalas e projeções",3],["geo","Clima e fenômenos atmosféricos",3],["geo","Geopolítica e conflitos mundiais",3],["geo","Globalização, blocos econômicos e comércio",6],["geo","Hidrografia e recursos hídricos",3],["geo","Industrialização e fontes de energia",9],["geo","Outros temas",2],["geo","População: crescimento, estrutura e migrações",8],["geo","Questões ambientais e acordos internacionais",4],["geo","Regionalização e economia do Brasil",2],["geo","Urbanização e rede urbana",10],["his","Antiguidade: Egito, Mesopotâmia, Grécia e Roma",1],["his","Brasil Colônia: açúcar, mineração e escravidão",8],["his","Brasil Império",1],["his","Brasil República: Primeira República e Era Vargas",6],["his","Ditadura militar no Brasil",2],["his","Guerra Fria e descolonização da África e da Ásia",4],["his","História da África e dos povos indígenas",6],["his","Idade Média: feudalismo, Igreja e mundo islâmico",4],["his","Iluminismo, Revoluções Inglesas e Revolução Industrial",5],["his","Redemocratização e Brasil contemporâneo",1],["his","Segunda Guerra Mundial",1],["soc","Cultura, identidade e diversidade",8],["soc","Estado, poder e democracia",4],["soc","Outros temas",5],["soc","Trabalho e sociedade",1]]},"linguagens":{"n":120,"topicos":[["art","Artes visuais, música, teatro e dança",10],["edf","Educação física, esporte e saúde",11],["esp","Interpretação de textos em espanhol",7],["ing","Interpretação de textos em inglês",6],["lit","Gêneros literários",7],["lit","Modernismo",1],["lit","Realismo e Naturalismo",1],["por","Classes de palavras",1],["por","Gêneros e tipos textuais",8],["por","Interpretação e compreensão de textos",61],["por","Semântica: sentido das palavras no contexto",2],["por","Sintaxe do período simples e composto",4],["por","Variação linguística e funções da linguagem",1]]},"matematica":{"n":180,"topicos":[["mat","Conjuntos e conjuntos numéricos",6],["mat","Estatística: média, moda, mediana e dispersão",30],["mat","Funções: domínio, imagem e gráficos",12],["mat","Geometria analítica: ponto, reta, circunferência e cônicas",1],["mat","Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",12],["mat","Geometria plana: ângulos, semelhança, polígonos e áreas",28],["mat","Matemática financeira: juros simples e compostos",8],["mat","Probabilidade",8],["mat","Progressões aritméticas e geométricas",5],["mat","Razão, proporção, porcentagem e regra de três",70]]},"natureza":{"n":120,"topicos":[["bio","Bioquímica: água, sais, carboidratos, lipídios, proteínas e ácidos nucleicos",5],["bio","Citologia: membrana, organelas e núcleo",2],["bio","Classificação dos seres vivos",5],["bio","Ecologia: cadeias, ciclos, populações e biomas",2],["bio","Evolução",1],["bio","Genética: leis de Mendel e heranças",4],["bio","Histologia e embriologia",1],["bio","Metabolismo energético: fotossíntese e respiração",2],["bio","Problemas ambientais",1],["bio","Vírus, bactérias, protistas e fungos",10],["bio","Zoologia",1],["fis","Cinemática: movimentos uniforme, variado e circular",4],["fis","Eletrodinâmica: corrente, resistores e circuitos",11],["fis","Estática e hidrostática",4],["fis","Gases ideais e termodinâmica",1],["fis","Gravitação universal e leis de Kepler",1],["fis","Leis de Newton e aplicações",4],["fis","Magnetismo e indução eletromagnética",2],["fis","Ondas, MHS e acústica",5],["fis","Outros temas",1],["fis","Termometria, calorimetria e dilatação",7],["fis","Trabalho, energia e potência",8],["fis","Óptica geométrica: espelhos, lentes e refração",3],["qui","Eletroquímica: pilhas e eletrólise",2],["qui","Forças intermoleculares e polaridade",3],["qui","Funções inorgânicas: ácidos, bases, sais e óxidos",10],["qui","Matéria, substâncias, misturas e separação",3],["qui","Mol, massa molar e estequiometria",2],["qui","Química ambiental",2],["qui","Química orgânica: cadeias e funções",3],["qui","Reações orgânicas e polímeros",1],["qui","Reações químicas e balanceamento",5],["qui","Soluções e concentrações",3],["qui","Tabela periódica e propriedades periódicas",1]]}}};
@@ -4878,7 +4979,7 @@ const TUT_PASSOS=[
   {v:"semana",c:"estudos",e:"🗓️",t:"Minha semana",x:"Seu plano de estudos, dia a dia, montado a partir das suas matérias e horários. Arraste o cartão para os lados para ver os outros dias.",d:"Marque um bloco como feito e veja o progresso subir.",a:".dia-card, .week"},
   {v:"questoes",c:"estudos",e:"❓",t:"Banco de questões",x:`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões reais com gabarito oficial: ENEM, PISM, PAS e provas militares (Escola Naval, EsPCEx, AFA, EFOMM e outras). Depois de responder, veja a resolução comentada.`,d:"Errou? A questão vai para o <b>caderno de erros</b> e você pode refazer até acertar.",a:".qb-filtros"},
   {v:"estante",c:"estudos",e:"🗂️",t:"Minha estante",x:"Seus arquivos de estudo organizados em categorias que você cria (Matemática, Geografia…). Abra um PDF ou uma foto e escreva por cima com caneta, marca-texto e borracha.",d:"Crie um caderno em branco pautado ou quadriculado para fazer resumos à mão.",a:".est-cats"},
-  {v:"missoes",c:"estudos",e:"🎯",t:"Missões",x:"Uma missão para cada prova (PISM 1, ENEM, Escola Naval): trilha do ano com videoaulas e treinos, raio-x do que mais cai, provas antigas e banco só daquela prova.",d:"Comece pela aba <b>Trilha</b>: cada etapa tem aula em vídeo e questões reais.",a:"#main .card"},
+  {v:"missoes",c:"estudos",e:"🎯",t:"Missões",x:"Uma missão para cada prova (PISM 1, ENEM, Escola Naval, EFOMM): trilha do ano com videoaulas e treinos, raio-x do que mais cai, provas antigas e banco só daquela prova.",d:"Comece pela aba <b>Trilha</b>: cada etapa tem aula em vídeo e questões reais.",a:"#main .card"},
   {v:"pomodoro",c:"estudos",e:"🍅",t:"Pomodoro",x:"Foco com tempo marcado e pausa no fim. Cada sessão conta para a sua meta do dia.",d:"Escolha a matéria antes de começar: assim suas estatísticas ficam certinhas.",a:".pomo"},
   {v:"cronometro",c:"estudos",e:"⏱️",t:"Cronômetro",x:"Prefere estudar sem relógio apertando? O cronômetro conta o tempo livremente e você para quando terminar.",d:"Ao finalizar, anote o assunto para agendar revisões em 1, 7 e 30 dias.",a:"#main .card"},
   {v:"desafios",c:"estudos",e:"🏆",t:"Desafios",x:"Missões diárias, semanais e mensais que viram XP, níveis, molduras e títulos para o seu perfil. Estudar vira jogo!",d:"Quando um desafio fica pronto, aparece o botão de resgatar.",a:"#main .card"},
@@ -4887,8 +4988,8 @@ const TUT_PASSOS=[
   {v:"topicos",c:"prova",e:"✅",t:"Tópicos da prova",x:"A lista do que cai na prova, matéria por matéria. Marque o que já estudou e acompanhe a contagem regressiva até o dia.",d:"Use <b>Fazer triagem da prova</b> para encaixar a prova na sua semana.",a:"#main .card",se:()=>!!S.edital},
   {v:"biblioteca",c:"prova",e:"📚",t:"Biblioteca",x:"Livros didáticos de uso livre, separados por matéria, com sumário que abre direto na página do assunto.",d:"Toque num assunto embaixo do livro para ir direto à página.",a:"#main .card"},
   {v:"flashcards",c:"prova",e:"🃏",t:"Flashcards",x:"Crie cartões de pergunta e resposta. A revisão volta no dia certo para você não esquecer.",d:"Revise com o teclado: espaço vira o cartão; 1, 2 e 3 dão a nota.",a:"#main .card, #fc-novo"},
-  {v:"grupos",c:"comunidade",se:()=>!SO_CONVERSA,e:"👥",t:"Meus grupos",x:"Grupos de estudo com chat, arquivos, canal de voz e ranking só da turma. Estudar junto rende mais!",d:"Crie um grupo e chame os colegas de sala.",a:"#main .card, #g-novo"},
-  {v:"buscarGrupos",c:"comunidade",se:()=>!SO_CONVERSA,e:"🧭",t:"Buscar grupos",x:"Encontre grupos abertos de quem estuda para a mesma prova que você.",d:"Busque pelo nome da prova, como ENEM ou EsPCEx.",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="buscarGrupos"))},
+  {v:"grupos",c:"comunidade",se:()=>!SO_CONVERSA||GRUPOS_LIGADOS,e:"👥",t:"Meus grupos",x:"Grupos de estudo com chat, arquivos, canal de voz e ranking só da turma. Estudar junto rende mais!",d:"Crie um grupo e chame os colegas de sala.",a:"#main .card, #g-novo"},
+  {v:"buscarGrupos",c:"comunidade",e:"🧭",t:"Buscar grupos",x:"Encontre grupos abertos de quem estuda para a mesma prova que você.",d:"Busque pelo nome da prova, como ENEM ou EsPCEx.",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="buscarGrupos"))},
   {v:"voz",c:"comunidade",se:()=>!SO_CONVERSA,e:"🎙️",t:"Voz global",x:"Uma sala de voz aberta para estudar “junto” com gente do Brasil inteiro, enquanto usa o pomodoro ou o banco de questões.",d:"Use fone de ouvido para não dar eco.",a:"#main .card"},
   {v:"chat",c:"comunidade",se:()=>!SO_CONVERSA,e:"💬",t:"Chat global",x:"Converse com todos os estudantes do site. Dá para mandar fotos, documentos e áudios.",d:"Toque no 🎤 para gravar um áudio de até 5 minutos.",a:".chat"},
   {v:"mensagens",c:"comunidade",e:"✉️",t:"Mensagens",x:"Conversas privadas, só entre você e a outra pessoa, com fotos, arquivos, áudios e chamada de vídeo.",d:"Na chamada dá para compartilhar a tela (no computador).",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="mensagens"))},
@@ -4983,9 +5084,13 @@ function renderTutorial(){
    O código continua aqui: para religar as mensagens, troque MENSAGENS_LIGADAS para true. */
 /* Telas que saíram do app para ele ficar enxuto: desafios (XP, molduras, títulos), idiomas, estante de anotações e PRO/mentoria. */
 const TELAS_FORA=new Set(["desafios","idiomas","estante","compartilhadas","pro","mentoria"]);
-const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set(["grupos","buscarGrupos","voz","chat","amigos","ranking"].concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
+/* Grupos de estudo religados a pedido do dono (v3.55): cada pessoa cria o seu, público (aberto) ou privado (com senha), com chat, voz,
+   arquivos, ranking da turma e moderação (o criador/admins apagam mensagens e removem membros; qualquer membro pode denunciar uma mensagem). */
+const GRUPOS_LIGADOS=true;
+const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set((GRUPOS_LIGADOS?[]:["grupos","buscarGrupos"]).concat(["voz","chat","amigos","ranking"]).concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
 const NAV=[
   ["Estudar",[["inicio","Início","home"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["missoes","Missões","flag"],["pomodoro","Pomodoro","timer"]]],
+  ["Comunidade",GRUPOS_LIGADOS?[["grupos","Grupos","users"],["buscarGrupos","Buscar grupos","search"]]:[]],
   ["Mais ferramentas",[["simulados","Simulados","target"],["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["cronometro","Cronômetro","watch"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
 ].concat(MENSAGENS_LIGADAS?[["Conversas",[["mensagens","Mensagens","send"]]]]:[]).concat([
   ["Conta",[["perfil","Meu perfil","user"],["aparencia","Aparência","palette"],["config","Configurações","gear"],["admin","Administração","lock"]]],
@@ -5206,7 +5311,7 @@ function acharBloco(ref){const [k,id]=ref.split("|");return (S.plano&&S.plano.se
    A trilha que a pessoa está fazendo (missão + guia, gravada em trilha._ativa) aparece dentro dos blocos da semana:
    cada bloco de Matemática, Física… mostra a próxima lição daquela matéria. Ao concluir a lição na trilha, o bloco do dia
    é marcado sozinho e entram 3 revisões com data (amanhã, em 7 e em 30 dias), que aparecem nos dias da semana. */
-const MIS_INFO={pism1:{nome:"Missão PISM 1",dir:"missoes/pism1",banco:{prova:"pism",mo:"I"}},enem:{nome:"Missão ENEM",dir:"missoes/enem",banco:{prova:"enem"}},en:{nome:"Missão Escola Naval",dir:"missoes/en",banco:{prova:"en"}}};
+const MIS_INFO={pism1:{nome:"Missão PISM 1",dir:"missoes/pism1",banco:{prova:"pism",mo:"I"}},enem:{nome:"Missão ENEM",dir:"missoes/enem",banco:{prova:"enem"}},en:{nome:"Missão Escola Naval",dir:"missoes/en",banco:{prova:"en"}},efomm:{nome:"Missão EFOMM",dir:"missoes/efomm",banco:{prova:"efomm"}}};
 const MSY={prog:null,trilhas:{},carregando:null};
 async function missaoSyncCarregar(){if(MSY.carregando)return MSY.carregando;
   MSY.carregando=(async()=>{if(!MSY.prog){try{MSY.prog=(await ler("trilha"))||{}}catch(e){MSY.prog={}}}const a=MSY.prog._ativa;
