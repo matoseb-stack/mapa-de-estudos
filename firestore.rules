@@ -293,12 +293,52 @@ service cloud.firestore {
     match /assinaturas/{uid} {
       allow read: if eu(uid) || ehAdmin();
       allow create, update: if ehAdmin()
-        && request.resource.data.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'ultimoPagamento'])
-        && request.resource.data.ate is timestamp && request.resource.data.plano in ['mensal', 'anual', 'cortesia']
+        && request.resource.data.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'ultimoPagamento', 'cupom'])
+        && request.resource.data.ate is timestamp && request.resource.data.plano in ['mensal', 'anual', 'cortesia', 'cupom']
         && request.resource.data.atualizado == request.time;
+      // cupom de entrada: o próprio aluno grava, uma vez por conta, junto com cuponsUsados/{uid} e +1 em cupons/{código}.usados
+      allow create, update: if eu(uid) && cupomResgateOk(uid, request.resource.data)
+        && (resource == null || resource.data.ate < request.time);
       allow delete: if ehAdmin();
     }
     // pedido de assinatura: o aluno registra (mensal ou anual) e chama no WhatsApp; o administrador marca como pago
+    function cupomResgateOk(uid, d) {
+      let c = /databases/$(database)/documents/cupons/$(d.cupom);
+      let u = /databases/$(database)/documents/cuponsUsados/$(uid);
+      return d.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'cupom'])
+        && d.plano == 'cupom' && d.status == 'ativo' && d.liberadoPor == 'cupom' && d.atualizado == request.time
+        && d.cupom is string && exists(c) && get(c).data.ativo == true
+        && d.ate is timestamp && d.ate > request.time && d.ate <= request.time + duration.value(get(c).data.dias, 'd') + duration.value(1, 'h')
+        && !exists(u) && existsAfter(u) && getAfter(u).data.cupom == d.cupom
+        && getAfter(c).data.usados == get(c).data.usados + 1;
+    }
+    // cupons de entrada: só o administrador cria e edita; o aluno lê um cupom pelo código (sem listar) e soma 1 em "usados" ao resgatar
+    match /cupons/{cod} {
+      allow get: if logado();
+      allow list: if ehAdmin();
+      allow create, update: if ehAdmin()
+        && request.resource.data.keys().hasOnly(['dias', 'limite', 'usados', 'ativo', 'criado', 'nota'])
+        && request.resource.data.dias is int && request.resource.data.dias >= 1 && request.resource.data.dias <= 3660
+        && request.resource.data.limite is int && request.resource.data.limite >= 0
+        && request.resource.data.usados is int && request.resource.data.ativo is bool;
+      allow update: if logado()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usados'])
+        && request.resource.data.usados == resource.data.usados + 1
+        && resource.data.ativo == true
+        && (resource.data.limite == 0 || request.resource.data.usados <= resource.data.limite)
+        && !exists(/databases/$(database)/documents/cuponsUsados/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/cuponsUsados/$(request.auth.uid)).data.cupom == cod
+        && getAfter(/databases/$(database)/documents/assinaturas/$(request.auth.uid)).data.cupom == cod;
+      allow delete: if ehAdmin();
+    }
+    // quem já usou cupom (um por conta)
+    match /cuponsUsados/{uid} {
+      allow read: if eu(uid) || ehAdmin();
+      allow create: if eu(uid) && request.resource.data.keys().hasOnly(['cupom', 'em'])
+        && request.resource.data.cupom is string && request.resource.data.em == request.time
+        && getAfter(/databases/$(database)/documents/assinaturas/$(uid)).data.cupom == request.resource.data.cupom;
+      allow delete: if ehAdmin();
+    }
     match /pedidos/{uid} {
       allow read: if eu(uid) || ehAdmin();
       allow create, update: if (eu(uid) && request.resource.data.keys().hasOnly(['plano', 'nome', 'email', 'em', 'status'])
@@ -355,6 +395,16 @@ service cloud.firestore {
     }
 
     // Grupos de estudo: criador (dono), administradores, senha opcional, foto e papel de parede
+    // denúncia de mensagem de grupo: qualquer pessoa logada cria; só o administrador do site lê e apaga
+    match /denuncias/{id} {
+      allow create: if logado() && request.resource.data.de == request.auth.uid
+        && request.resource.data.keys().hasOnly(['de', 'gid', 'mid', 'autor', 'texto', 'motivo', 'em'])
+        && request.resource.data.gid is string && request.resource.data.mid is string
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 1000
+        && request.resource.data.motivo is string && request.resource.data.motivo.size() <= 300
+        && request.resource.data.em == request.time;
+      allow read, delete: if ehAdmin();
+    }
     match /grupos/{gid} {
       function grupo() { return get(/databases/$(database)/documents/grupos/$(gid)).data; }
       function membro() { return exists(/databases/$(database)/documents/grupos/$(gid)/membros/$(request.auth.uid)); }
@@ -379,7 +429,7 @@ service cloud.firestore {
         && (resource.data.dono == request.auth.uid
             || (request.auth.uid in resource.data.get('admins', [])
                 && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'desc', 'bio', 'foto', 'fundo', 'temSenha', 'atualizado'])));
-      allow delete: if logado() && (resource.data.dono == request.auth.uid || gid == request.auth.uid);
+      allow delete: if logado() && (resource.data.dono == request.auth.uid || gid == request.auth.uid || ehAdmin());
 
       // senha do grupo: ninguém lê (nem o dono); só o resumo (hash) fica guardado
       match /privado/{doc} {
@@ -400,7 +450,8 @@ service cloud.firestore {
       }
 
       match /membros/{uid} {
-        allow read: if logado();
+        // o documento de membro leva o tempo de estudo (rank) para o ranking da turma: só quem está no grupo vê
+        allow read: if logado() && (eu(uid) || membro() || ehAdmin());
         allow create: if eu(uid) && (!grupo().get('temSenha', false) || dono()
           || existsAfter(/databases/$(database)/documents/grupos/$(gid)/entradas/$(uid)));
         allow update: if eu(uid);
@@ -411,7 +462,7 @@ service cloud.firestore {
         allow read: if logado() && membro();
         allow create: if logado() && membro() && request.resource.data.autor == request.auth.uid
                       && request.resource.data.texto is string && request.resource.data.texto.size() <= 1000;
-        allow delete: if logado() && (resource.data.autor == request.auth.uid || gestor());
+        allow delete: if logado() && (resource.data.autor == request.auth.uid || gestor() || ehAdmin());
       }
 
       match /arquivos/{fid} {

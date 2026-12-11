@@ -1,0 +1,1450 @@
+{
+ "versao": 1,
+ "rotulo": "EFOMM",
+ "guias": [
+  {
+   "id": "base",
+   "nome": "Base sólida",
+   "icone": "🧱",
+   "base": "total",
+   "sub": "12 semanas para firmar o ensino médio que a EFOMM cobra: as quatro matérias valem o mesmo (20 questões cada) e é preciso 10 acertos em todas. Questões de acervos públicos (ENCCEJA, ENEM, EPCAR, ESA, EsPCEx e outros) do fácil ao nível de prova, redação a cada 2 semanas e o teste físico desde o começo.",
+   "unidades": [
+    {
+     "titulo": "Semanas 1–2 · Funções e leitura",
+     "cor": "#58cc02",
+     "etapas": [
+      {
+       "id": "b1",
+       "tipo": "licao",
+       "titulo": "Funções: domínio, imagem e gráficos",
+       "m": "mat",
+       "t": [
+        "Funções: domínio, imagem e gráficos",
+        "Função afim e função quadrática",
+        "Conjuntos e conjuntos numéricos"
+       ],
+       "n": 5,
+       "dica": "Funções são o assunto nº 1 da Matemática da EFOMM (cerca de 19% das questões de 2010 a 2022). Domine leitura de gráfico, domínio, imagem, função afim e quadrática antes de tudo.",
+       "livro": null
+      },
+      {
+       "id": "b2",
+       "tipo": "licao",
+       "titulo": "Cinemática",
+       "m": "fis",
+       "t": [
+        "Cinemática: movimentos uniforme, variado e circular"
+       ],
+       "n": 5,
+       "dica": "Cinemática cai todo ano (cerca de 12% da Física) e aparece dentro de questões de dinâmica e lançamento. Treine as equações e, principalmente, os gráficos.",
+       "livro": null
+      },
+      {
+       "id": "b3",
+       "tipo": "licao",
+       "titulo": "Leitura em inglês",
+       "m": "ing",
+       "t": [
+        "Interpretação de textos em inglês"
+       ],
+       "n": 5,
+       "dica": "Interpretação é o que mais cai em Inglês e está em alta. A EFOMM gosta de textos sobre navios, portos e o mar: leia a pergunta antes do texto e ache a resposta nele.",
+       "livro": null
+      },
+      {
+       "id": "b4",
+       "tipo": "licao",
+       "titulo": "Interpretação de textos",
+       "m": "por",
+       "t": [
+        "Interpretação e compreensão de textos",
+        "Gêneros e tipos textuais"
+       ],
+       "n": 5,
+       "dica": "Interpretação é quase metade da prova de Português da EFOMM (44% das questões). As provas usam crônicas e contos (Rubem Braga, Fernando Sabino, Clarice): leia com atenção ao sentido de cada trecho.",
+       "livro": null
+      },
+      {
+       "id": "br1",
+       "tipo": "tarefa",
+       "titulo": "Redação 1: conheça a prova",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Leia no edital do CIAGA as regras da redação (item 9 do edital).",
+        "Escreva uma dissertação sobre um tema atual, de 20 a 30 linhas, à caneta.",
+        "Sem nome nem assinatura: marca identificadora zera a redação.",
+        "Corrija em dois blocos: estrutura (50) e expressão (50)."
+       ]
+      },
+      {
+       "id": "bt1",
+       "tipo": "tarefa",
+       "titulo": "Teste físico: comece a treinar",
+       "ic": "🏊",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "TSF eliminatório (edital PS EFOMM/2026): homens, 2.300 m de corrida em até 12 min e 50 m de natação em até 1 min 30 s; mulheres, 1.900 m em até 12 min e 50 m em até 1 min 45 s (livre, peito, borboleta ou costas). Quem não atinge o índice tem só mais uma chance, em até 2 dias.",
+       "itens": [
+        "Corrida: 3 vezes por semana, começando com 20–30 min leves.",
+        "Natação: 2 vezes por semana, técnica e respiração (nado cachorrinho não vale).",
+        "Cronometre hoje quantos metros você corre em 12 min e quanto tempo leva para nadar 50 m. Anote."
+       ]
+      },
+      {
+       "id": "b5",
+       "tipo": "desafio",
+       "titulo": "Desafio das semanas 1–2",
+       "m": [
+        "mat",
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Questões de base misturadas. Acerte 60% para abrir a próxima unidade."
+      }
+     ]
+    },
+    {
+     "titulo": "Semanas 3–4 · Proporção, trigonometria e Newton",
+     "cor": "#1cb0f6",
+     "etapas": [
+      {
+       "id": "b6",
+       "tipo": "licao",
+       "titulo": "Razão, proporção e porcentagem",
+       "m": "mat",
+       "t": [
+        "Razão, proporção, porcentagem e regra de três",
+        "Matemática financeira: juros simples e compostos"
+       ],
+       "n": 5,
+       "dica": "Problemas de proporção, porcentagem e juros aparecem com frequência e são pontos fáceis: garanta-os. O edital também cobra matemática financeira (juros, descontos, SAC e Price).",
+       "livro": null
+      },
+      {
+       "id": "b7",
+       "tipo": "licao",
+       "titulo": "Trigonometria",
+       "m": "mat",
+       "t": [
+        "Trigonometria no triângulo retângulo e no ciclo trigonométrico"
+       ],
+       "n": 5,
+       "dica": "Triângulo retângulo, ciclo trigonométrico, identidades e leis dos senos e cossenos. Trigonometria aparece também nas questões de geometria e de física (planos inclinados, vetores).",
+       "livro": null
+      },
+      {
+       "id": "b8",
+       "tipo": "licao",
+       "titulo": "Leis de Newton",
+       "m": "fis",
+       "t": [
+        "Leis de Newton e aplicações"
+       ],
+       "n": 5,
+       "dica": "Dinâmica está em alta na EFOMM (cerca de 19% da Física). Desenhe todas as forças de cada corpo antes de escrever qualquer equação: atrito, plano inclinado, polias e resultante centrípeta.",
+       "livro": null
+      },
+      {
+       "id": "b9",
+       "tipo": "licao",
+       "titulo": "Verbos e tempos em inglês",
+       "m": "ing",
+       "t": [
+        "Gramática e vocabulário em inglês"
+       ],
+       "n": 5,
+       "dica": "Verbos são o 2º assunto que mais cai em Inglês (cerca de 20%): tempos verbais, modais, voz passiva e condicionais.",
+       "livro": null
+      },
+      {
+       "id": "b10",
+       "tipo": "licao",
+       "titulo": "Sintaxe",
+       "m": "por",
+       "t": [
+        "Sintaxe do período simples e composto"
+       ],
+       "n": 5,
+       "dica": "Sintaxe é o 2º assunto de Português na EFOMM (cerca de 27%): termos da oração, coordenação e subordinação, sempre dentro do texto.",
+       "livro": null
+      },
+      {
+       "id": "br2",
+       "tipo": "tarefa",
+       "titulo": "Redação 2: tese e argumentos",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Escolha um tema atual (tecnologia, meio ambiente, trabalho, mar e logística).",
+        "Escreva a tese em uma frase e dois argumentos com exemplo ou dado.",
+        "Escreva a redação completa (20 a 30 linhas) e corrija pelos dois blocos."
+       ]
+      },
+      {
+       "id": "b11",
+       "tipo": "desafio",
+       "titulo": "Desafio das semanas 3–4",
+       "m": [
+        "mat",
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Acerte 60% para abrir a próxima unidade."
+      }
+     ]
+    },
+    {
+     "titulo": "Semanas 5–6 · Geometria plana e energia",
+     "cor": "#ce82ff",
+     "etapas": [
+      {
+       "id": "b12",
+       "tipo": "licao",
+       "titulo": "Geometria plana",
+       "m": "mat",
+       "t": [
+        "Geometria plana: ângulos, semelhança, polígonos e áreas"
+       ],
+       "n": 5,
+       "dica": "2º assunto que mais cai em Matemática (cerca de 12%): semelhança, áreas, polígonos e circunferência. Faça o desenho sempre.",
+       "livro": null
+      },
+      {
+       "id": "b13",
+       "tipo": "licao",
+       "titulo": "Energia e quantidade de movimento",
+       "m": "fis",
+       "t": [
+        "Trabalho, energia e potência",
+        "Impulso, quantidade de movimento e colisões"
+       ],
+       "n": 5,
+       "dica": "Trabalho, energia mecânica, potência, impulso e colisões. Conservação de energia resolve em uma linha o que por força levaria várias.",
+       "livro": null
+      },
+      {
+       "id": "b14",
+       "tipo": "licao",
+       "titulo": "Classes de palavras e semântica",
+       "m": "por",
+       "t": [
+        "Classes de palavras",
+        "Semântica: sentido das palavras no contexto"
+       ],
+       "n": 5,
+       "dica": "Morfologia (pronomes e verbos principalmente) cai todo ano. A pergunta quase sempre é sobre a função da palavra no texto, não a regra solta.",
+       "livro": null
+      },
+      {
+       "id": "b15",
+       "tipo": "licao",
+       "titulo": "Vocabulário e preposições",
+       "m": "ing",
+       "t": [
+        "Gramática e vocabulário em inglês"
+       ],
+       "n": 5,
+       "dica": "Vocabulário em contexto, sinônimos, phrasal verbs e preposições somam mais de 30% do Inglês. Faça um caderno de palavras dos textos sobre o mar.",
+       "livro": null
+      },
+      {
+       "id": "b16",
+       "tipo": "desafio",
+       "titulo": "Desafio das semanas 5–6",
+       "m": [
+        "mat",
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Acerte 60% para abrir a próxima unidade."
+      }
+     ]
+    },
+    {
+     "titulo": "Semanas 7–8 · Álgebra e calor",
+     "cor": "#ff9600",
+     "etapas": [
+      {
+       "id": "b17",
+       "tipo": "licao",
+       "titulo": "Matrizes, determinantes e sistemas",
+       "m": "mat",
+       "t": [
+        "Matrizes, determinantes e sistemas lineares"
+       ],
+       "n": 5,
+       "dica": "Álgebra linear é o 3º assunto de Matemática na EFOMM (cerca de 7%). O edital pede Laplace, Cramer e Gauss-Jordan.",
+       "livro": null
+      },
+      {
+       "id": "b18",
+       "tipo": "licao",
+       "titulo": "Progressões",
+       "m": "mat",
+       "t": [
+        "Progressões aritméticas e geométricas"
+       ],
+       "n": 5,
+       "dica": "PA e PG caem quase todo ano, muitas vezes junto com funções ou geometria.",
+       "livro": null
+      },
+      {
+       "id": "b19",
+       "tipo": "licao",
+       "titulo": "Termologia e gases",
+       "m": "fis",
+       "t": [
+        "Termometria, calorimetria e dilatação",
+        "Gases ideais e termodinâmica"
+       ],
+       "n": 5,
+       "dica": "Física térmica é cerca de 13% da prova: termometria, dilatação, calorimetria, gases ideais e as leis da termodinâmica.",
+       "livro": null
+      },
+      {
+       "id": "b20",
+       "tipo": "licao",
+       "titulo": "Textos sobre o mar",
+       "m": "ing",
+       "t": [
+        "Interpretação de textos em inglês"
+       ],
+       "n": 5,
+       "dica": "Os textos da EFOMM falam de navios, portos, acidentes e vida a bordo. Ler notícias marítimas em inglês ajuda no vocabulário e na velocidade.",
+       "livro": null
+      },
+      {
+       "id": "br3",
+       "tipo": "tarefa",
+       "titulo": "Redação 3: repertório",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Separe 3 repertórios (um dado, um fato histórico, um autor ou lei) que sirvam para vários temas.",
+        "Escreva uma redação usando pelo menos um deles ligado ao argumento.",
+        "Conte as linhas: 20 a 30."
+       ]
+      },
+      {
+       "id": "bt2",
+       "tipo": "tarefa",
+       "titulo": "Teste físico: primeira marca",
+       "ic": "🏃",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "TSF eliminatório (edital PS EFOMM/2026): homens, 2.300 m de corrida em até 12 min e 50 m de natação em até 1 min 30 s; mulheres, 1.900 m em até 12 min e 50 m em até 1 min 45 s (livre, peito, borboleta ou costas). Quem não atinge o índice tem só mais uma chance, em até 2 dias.",
+       "itens": [
+        "Cronometre de novo a corrida de 12 min e os 50 m de natação e compare com a primeira marca.",
+        "Se estiver longe do índice, aumente um treino por semana."
+       ]
+      },
+      {
+       "id": "b21",
+       "tipo": "desafio",
+       "titulo": "Desafio das semanas 7–8",
+       "m": [
+        "mat",
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Acerte 60% para abrir a próxima unidade."
+      }
+     ]
+    },
+    {
+     "titulo": "Semanas 9–10 · Espaço e ondas",
+     "cor": "#ff4b4b",
+     "etapas": [
+      {
+       "id": "b22",
+       "tipo": "licao",
+       "titulo": "Geometria espacial",
+       "m": "mat",
+       "t": [
+        "Geometria espacial: prismas, pirâmides, cilindros, cones e esferas"
+       ],
+       "n": 5,
+       "dica": "Prismas, pirâmides, cilindros, cones e esferas: volumes e áreas. Cai em quase todas as provas.",
+       "livro": null
+      },
+      {
+       "id": "b23",
+       "tipo": "licao",
+       "titulo": "Geometria analítica",
+       "m": "mat",
+       "t": [
+        "Geometria analítica: ponto, reta, circunferência e cônicas"
+       ],
+       "n": 5,
+       "dica": "Ponto, reta, circunferência e cônicas. O edital também pede cálculo vetorial.",
+       "livro": null
+      },
+      {
+       "id": "b24",
+       "tipo": "licao",
+       "titulo": "Ondas, MHS e acústica",
+       "m": "fis",
+       "t": [
+        "Ondas, MHS e acústica"
+       ],
+       "n": 5,
+       "dica": "Oscilação e ondas é o 3º assunto de Física na EFOMM (cerca de 14%): MHS, ondas em cordas, acústica e efeito Doppler.",
+       "livro": null
+      },
+      {
+       "id": "b25",
+       "tipo": "licao",
+       "titulo": "Estática e hidrostática",
+       "m": "fis",
+       "t": [
+        "Estática e hidrostática"
+       ],
+       "n": 5,
+       "dica": "Momento de uma força, equilíbrio, Stevin, Pascal e Arquimedes.",
+       "livro": null
+      },
+      {
+       "id": "b26",
+       "tipo": "licao",
+       "titulo": "Pontuação, regência e concordância",
+       "m": "por",
+       "t": [
+        "Pontuação",
+        "Regência e crase",
+        "Concordância verbal e nominal",
+        "Coesão e coerência"
+       ],
+       "n": 5,
+       "dica": "Pontuação e colocação dos termos aparecem em quase todas as provas, sempre em trechos do texto.",
+       "livro": null
+      },
+      {
+       "id": "b27",
+       "tipo": "desafio",
+       "titulo": "Desafio das semanas 9–10",
+       "m": [
+        "mat",
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Acerte 60% para abrir a próxima unidade."
+      }
+     ]
+    },
+    {
+     "titulo": "Semanas 11–12 · Eletricidade e fechamento",
+     "cor": "#2b70c9",
+     "etapas": [
+      {
+       "id": "b28",
+       "tipo": "licao",
+       "titulo": "Eletrostática e circuitos",
+       "m": "fis",
+       "t": [
+        "Eletrostática: carga, campo e potencial",
+        "Eletrodinâmica: corrente, resistores e circuitos"
+       ],
+       "n": 5,
+       "dica": "Eletricidade é o assunto nº 1 da Física da EFOMM (cerca de 20%): Coulomb, campo, potencial, capacitores, Ohm e circuitos.",
+       "livro": null
+      },
+      {
+       "id": "b29",
+       "tipo": "licao",
+       "titulo": "Magnetismo e óptica",
+       "m": "fis",
+       "t": [
+        "Magnetismo e indução eletromagnética",
+        "Óptica geométrica: espelhos, lentes e refração"
+       ],
+       "n": 5,
+       "dica": "Campo magnético, força magnética, indução de Faraday-Lenz e óptica geométrica.",
+       "livro": null
+      },
+      {
+       "id": "b30",
+       "tipo": "licao",
+       "titulo": "Complexos, polinômios e probabilidade",
+       "m": "mat",
+       "t": [
+        "Números complexos",
+        "Polinômios e equações algébricas",
+        "Análise combinatória",
+        "Probabilidade",
+        "Função exponencial e logaritmos"
+       ],
+       "n": 5,
+       "dica": "Assuntos que caem menos, mas todo ano aparece pelo menos um: números complexos, polinômios, logaritmos, combinatória e probabilidade.",
+       "livro": null
+      },
+      {
+       "id": "br4",
+       "tipo": "tarefa",
+       "titulo": "Redação 4: tempo de prova",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Escreva uma redação em até 1 hora, como no 1º dia (que tem Português, Inglês e redação em 4 horas).",
+        "Revise coesão (conectivos) e correção no fim.",
+        "Corrija e compare com a redação 1."
+       ]
+      },
+      {
+       "id": "b31",
+       "tipo": "simulado",
+       "titulo": "Simulado da base",
+       "m": [
+        "mat",
+        "mat",
+        "fis",
+        "fis",
+        "ing",
+        "ing",
+        "por",
+        "por"
+       ],
+       "t": [],
+       "n": 16,
+       "dica": "Questões de base das quatro matérias. Faça sem consultar e cronometre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consolida",
+   "nome": "Consolidação EFOMM",
+   "icone": "⚓",
+   "sub": "Agora com questões reais da EFOMM (2010 a 2026): os assuntos que mais caem em nível de prova, o Cálculo do edital, provas oficiais cronometradas e redação.",
+   "unidades": [
+    {
+     "titulo": "Unidade 1 · Funções e Dinâmica de prova",
+     "cor": "#58cc02",
+     "etapas": [
+      {
+       "id": "c1",
+       "tipo": "licao",
+       "titulo": "Funções em nível EFOMM",
+       "m": "mat",
+       "t": [
+        "Funções: domínio, imagem e gráficos",
+        "Função afim e função quadrática",
+        "Função exponencial e logaritmos"
+       ],
+       "n": 5,
+       "dica": "Na prova, funções vêm com gráfico, composta, inversa, exponencial e logaritmo.",
+       "livro": null
+      },
+      {
+       "id": "c2",
+       "tipo": "licao",
+       "titulo": "Dinâmica em nível EFOMM",
+       "m": "fis",
+       "t": [
+        "Leis de Newton e aplicações",
+        "Trabalho, energia e potência"
+       ],
+       "n": 5,
+       "dica": "Blocos, polias, plano inclinado e movimento circular com atrito.",
+       "livro": null
+      },
+      {
+       "id": "c3",
+       "tipo": "licao",
+       "titulo": "Interpretação em inglês",
+       "m": "ing",
+       "t": [
+        "Interpretação de textos em inglês"
+       ],
+       "n": 5,
+       "dica": "Textos longos com 3 a 7 questões cada. Faça um texto por dia.",
+       "livro": null
+      },
+      {
+       "id": "c4",
+       "tipo": "desafio",
+       "titulo": "Desafio da unidade 1",
+       "m": [
+        "mat",
+        "fis",
+        "ing"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só questões da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Unidade 2 · Geometria",
+     "cor": "#1cb0f6",
+     "etapas": [
+      {
+       "id": "c5",
+       "tipo": "licao",
+       "titulo": "Geometria plana de prova",
+       "m": "mat",
+       "t": [
+        "Geometria plana: ângulos, semelhança, polígonos e áreas",
+        "Trigonometria no triângulo retângulo e no ciclo trigonométrico"
+       ],
+       "n": 5,
+       "dica": "As questões juntam semelhança, trigonometria e áreas.",
+       "livro": null
+      },
+      {
+       "id": "c6",
+       "tipo": "licao",
+       "titulo": "Espacial e analítica",
+       "m": "mat",
+       "t": [
+        "Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",
+        "Geometria analítica: ponto, reta, circunferência e cônicas"
+       ],
+       "n": 5,
+       "dica": "Volumes, sólidos inscritos, retas, circunferências e cônicas.",
+       "livro": null
+      },
+      {
+       "id": "c7",
+       "tipo": "licao",
+       "titulo": "Cinemática de prova",
+       "m": "fis",
+       "t": [
+        "Cinemática: movimentos uniforme, variado e circular"
+       ],
+       "n": 5,
+       "dica": "Lançamentos, movimento circular e gráficos.",
+       "livro": null
+      },
+      {
+       "id": "c8",
+       "tipo": "licao",
+       "titulo": "Sintaxe no texto",
+       "m": "por",
+       "t": [
+        "Sintaxe do período simples e composto",
+        "Classes de palavras"
+       ],
+       "n": 5,
+       "dica": "Classificação de orações e função dos termos em trechos da crônica.",
+       "livro": null
+      },
+      {
+       "id": "c9",
+       "tipo": "desafio",
+       "titulo": "Desafio da unidade 2",
+       "m": [
+        "mat",
+        "fis",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só questões da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Unidade 3 · Álgebra e eletricidade",
+     "cor": "#ce82ff",
+     "etapas": [
+      {
+       "id": "c10",
+       "tipo": "licao",
+       "titulo": "Matrizes e sistemas de prova",
+       "m": "mat",
+       "t": [
+        "Matrizes, determinantes e sistemas lineares"
+       ],
+       "n": 5,
+       "dica": "Determinantes, sistemas e discussão de sistemas.",
+       "livro": null
+      },
+      {
+       "id": "c11",
+       "tipo": "licao",
+       "titulo": "Sequências e financeira",
+       "m": "mat",
+       "t": [
+        "Progressões aritméticas e geométricas",
+        "Razão, proporção, porcentagem e regra de três",
+        "Matemática financeira: juros simples e compostos"
+       ],
+       "n": 5,
+       "dica": "PA, PG, porcentagem e juros compostos.",
+       "livro": null
+      },
+      {
+       "id": "c12",
+       "tipo": "licao",
+       "titulo": "Eletricidade em nível EFOMM",
+       "m": "fis",
+       "t": [
+        "Eletrostática: carga, campo e potencial",
+        "Eletrodinâmica: corrente, resistores e circuitos",
+        "Magnetismo e indução eletromagnética"
+       ],
+       "n": 5,
+       "dica": "O assunto que mais cai em Física: circuitos, capacitores e campo.",
+       "livro": null
+      },
+      {
+       "id": "cr1",
+       "tipo": "tarefa",
+       "titulo": "Redação 5: tema de prova",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Escolha um tema atual ligado ao trabalho, à tecnologia ou ao meio ambiente.",
+        "Escreva em 1 hora, de 20 a 30 linhas.",
+        "Peça a alguém para ler e dizer se a tese ficou clara."
+       ]
+      },
+      {
+       "id": "c13",
+       "tipo": "desafio",
+       "titulo": "Desafio da unidade 3",
+       "m": [
+        "mat",
+        "fis"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só questões da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Unidade 4 · Ondas, calor e gramática",
+     "cor": "#ff9600",
+     "etapas": [
+      {
+       "id": "c14",
+       "tipo": "licao",
+       "titulo": "Ondas e acústica de prova",
+       "m": "fis",
+       "t": [
+        "Ondas, MHS e acústica"
+       ],
+       "n": 5,
+       "dica": "MHS, ondas estacionárias, tubos sonoros e Doppler.",
+       "livro": null
+      },
+      {
+       "id": "c15",
+       "tipo": "licao",
+       "titulo": "Termologia de prova",
+       "m": "fis",
+       "t": [
+        "Termometria, calorimetria e dilatação",
+        "Gases ideais e termodinâmica",
+        "Estática e hidrostática"
+       ],
+       "n": 5,
+       "dica": "Calorimetria, gases, ciclos e hidrostática.",
+       "livro": null
+      },
+      {
+       "id": "c16",
+       "tipo": "licao",
+       "titulo": "Gramática em inglês de prova",
+       "m": "ing",
+       "t": [
+        "Gramática e vocabulário em inglês"
+       ],
+       "n": 5,
+       "dica": "Tempos verbais, modais, condicionais, preposições e vocabulário.",
+       "livro": null
+      },
+      {
+       "id": "c17",
+       "tipo": "licao",
+       "titulo": "Interpretação e semântica",
+       "m": "por",
+       "t": [
+        "Interpretação e compreensão de textos",
+        "Semântica: sentido das palavras no contexto"
+       ],
+       "n": 5,
+       "dica": "Sentido de palavras e expressões no texto, inferências e intenção do autor.",
+       "livro": null
+      },
+      {
+       "id": "c18",
+       "tipo": "desafio",
+       "titulo": "Desafio da unidade 4",
+       "m": [
+        "fis",
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só questões da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Unidade 5 · Cálculo e o 2º dia",
+     "cor": "#ff4b4b",
+     "etapas": [
+      {
+       "id": "c19",
+       "tipo": "licao",
+       "titulo": "Limites, derivadas e integrais",
+       "m": "mat",
+       "t": [
+        "Cálculo: limites e continuidade",
+        "Cálculo: derivadas e aplicações",
+        "Cálculo: integrais e aplicações",
+        "Vetores e geometria analítica no espaço"
+       ],
+       "n": 5,
+       "dica": "O edital da EFOMM inclui limites, derivadas, integrais e cálculo vetorial. Caem pouco, mas valem os mesmos 5 pontos: veja o básico de cada um.",
+       "livro": null
+      },
+      {
+       "id": "c20",
+       "tipo": "licao",
+       "titulo": "Complexos e polinômios de prova",
+       "m": "mat",
+       "t": [
+        "Números complexos",
+        "Polinômios e equações algébricas",
+        "Análise combinatória",
+        "Probabilidade",
+        "Estatística: média, moda, mediana e dispersão"
+       ],
+       "n": 5,
+       "dica": "Os assuntos menores que completam a prova.",
+       "livro": null
+      },
+      {
+       "id": "cp1",
+       "tipo": "tarefa",
+       "titulo": "Prova oficial: 2º dia cronometrado",
+       "ic": "⏱️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Os aprovados repetem: provas anteriores no tempo oficial são o melhor termômetro. Faça um 2º dia inteiro (Matemática e Física, 4 horas) na aba Simulados, sem sair da tela.",
+       "itens": [
+        "Abra Simulados e escolha uma prova da EFOMM (2º dia).",
+        "Faça no tempo oficial (4 horas), sem consulta.",
+        "Os erros vão sozinhos para o caderno de erros.",
+        "Meta: pelo menos 10 acertos em Matemática e 10 em Física."
+       ],
+       "acao": "simulados"
+      },
+      {
+       "id": "c21",
+       "tipo": "simulado",
+       "titulo": "Simulado do 2º dia",
+       "m": [
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis"
+       ],
+       "t": [],
+       "n": 20,
+       "dica": "No formato do 2º dia: Matemática e Física (na prova real, 20 + 20 questões em 4 horas)."
+      }
+     ]
+    },
+    {
+     "titulo": "Unidade 6 · Os dois dias",
+     "cor": "#2b70c9",
+     "etapas": [
+      {
+       "id": "c22",
+       "tipo": "simulado",
+       "titulo": "Simulado do 1º dia",
+       "m": [
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing"
+       ],
+       "t": [],
+       "n": 20,
+       "dica": "No formato do 1º dia: Português e Inglês (na prova real, 20 + 20 questões e a redação, em 4 horas). Escreva também a redação."
+      },
+      {
+       "id": "cp2",
+       "tipo": "tarefa",
+       "titulo": "Prova oficial: 1º dia cronometrado",
+       "ic": "⏱️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Faça um 1º dia completo (Português, Inglês e redação em 4 horas) na aba Simulados.",
+       "itens": [
+        "Abra Simulados e escolha uma prova da EFOMM (1º dia).",
+        "Reserve 1 hora para a redação.",
+        "Meta: 10 acertos ou mais em cada língua."
+       ],
+       "acao": "simulados"
+      },
+      {
+       "id": "cr2",
+       "tipo": "tarefa",
+       "titulo": "Redação 6: depois do 1º dia",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Logo depois do simulado do 1º dia, escreva a redação (cansado, como na prova).",
+        "Corrija e conte as linhas."
+       ]
+      },
+      {
+       "id": "c23",
+       "tipo": "licao",
+       "titulo": "Revisão do caderno de erros",
+       "m": [
+        "mat",
+        "fis"
+       ],
+       "t": [
+        "Funções: domínio, imagem e gráficos",
+        "Geometria plana: ângulos, semelhança, polígonos e áreas",
+        "Leis de Newton e aplicações",
+        "Eletrodinâmica: corrente, resistores e circuitos"
+       ],
+       "n": 5,
+       "dica": "Volte às questões que você errou e refaça sem olhar a resolução. Os preparatórios recomendam separar os erros por assunto.",
+       "livro": null
+      },
+      {
+       "id": "c24",
+       "tipo": "trofeu",
+       "titulo": "Base consolidada!",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Você chegou ao fim desta trilha. Toque para receber seu troféu!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "nome": "Reta final",
+   "icone": "🏁",
+   "sub": "6 semanas antes da prova: o que mais cai (funções, geometria, eletricidade, dinâmica, interpretação), provas oficiais completas, redação semanal, teste físico nos índices e o checklist do dia.",
+   "unidades": [
+    {
+     "titulo": "Semana 1 · O que mais cai (Matemática)",
+     "cor": "#ff4b4b",
+     "etapas": [
+      {
+       "id": "f1",
+       "tipo": "licao",
+       "titulo": "Funções",
+       "m": "mat",
+       "t": [
+        "Funções: domínio, imagem e gráficos",
+        "Função afim e função quadrática",
+        "Função exponencial e logaritmos"
+       ],
+       "n": 5,
+       "dica": "Assunto nº 1 da Matemática da EFOMM.",
+       "livro": null
+      },
+      {
+       "id": "f2",
+       "tipo": "licao",
+       "titulo": "Geometria plana e trigonometria",
+       "m": "mat",
+       "t": [
+        "Geometria plana: ângulos, semelhança, polígonos e áreas",
+        "Trigonometria no triângulo retângulo e no ciclo trigonométrico"
+       ],
+       "n": 5,
+       "dica": "2º assunto que mais cai.",
+       "livro": null
+      },
+      {
+       "id": "f3",
+       "tipo": "licao",
+       "titulo": "Matrizes e geometria analítica",
+       "m": "mat",
+       "t": [
+        "Matrizes, determinantes e sistemas lineares",
+        "Geometria analítica: ponto, reta, circunferência e cônicas"
+       ],
+       "n": 5,
+       "dica": "Álgebra linear e analítica completam o pódio.",
+       "livro": null
+      },
+      {
+       "id": "f4",
+       "tipo": "desafio",
+       "titulo": "Desafio da semana 1",
+       "m": [
+        "mat"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só Matemática da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Semana 2 · O que mais cai (Física)",
+     "cor": "#ff9600",
+     "etapas": [
+      {
+       "id": "f5",
+       "tipo": "licao",
+       "titulo": "Eletricidade",
+       "m": "fis",
+       "t": [
+        "Eletrostática: carga, campo e potencial",
+        "Eletrodinâmica: corrente, resistores e circuitos",
+        "Magnetismo e indução eletromagnética"
+       ],
+       "n": 5,
+       "dica": "Assunto nº 1 da Física da EFOMM.",
+       "livro": null
+      },
+      {
+       "id": "f6",
+       "tipo": "licao",
+       "titulo": "Dinâmica",
+       "m": "fis",
+       "t": [
+        "Leis de Newton e aplicações",
+        "Trabalho, energia e potência",
+        "Impulso, quantidade de movimento e colisões"
+       ],
+       "n": 5,
+       "dica": "Em alta nas provas recentes.",
+       "livro": null
+      },
+      {
+       "id": "f7",
+       "tipo": "licao",
+       "titulo": "Ondas e termologia",
+       "m": "fis",
+       "t": [
+        "Ondas, MHS e acústica",
+        "Termometria, calorimetria e dilatação",
+        "Gases ideais e termodinâmica"
+       ],
+       "n": 5,
+       "dica": "3º e 4º assuntos da Física.",
+       "livro": null
+      },
+      {
+       "id": "f8",
+       "tipo": "desafio",
+       "titulo": "Desafio da semana 2",
+       "m": [
+        "fis"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Só Física da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Semana 3 · Línguas",
+     "cor": "#ce82ff",
+     "etapas": [
+      {
+       "id": "f9",
+       "tipo": "licao",
+       "titulo": "Interpretação em inglês",
+       "m": "ing",
+       "t": [
+        "Interpretação de textos em inglês"
+       ],
+       "n": 5,
+       "dica": "O que mais cai em Inglês.",
+       "livro": null
+      },
+      {
+       "id": "f10",
+       "tipo": "licao",
+       "titulo": "Verbos e vocabulário",
+       "m": "ing",
+       "t": [
+        "Gramática e vocabulário em inglês"
+       ],
+       "n": 5,
+       "dica": "Tempos verbais, modais e vocabulário em contexto.",
+       "livro": null
+      },
+      {
+       "id": "f11",
+       "tipo": "licao",
+       "titulo": "Interpretação de textos",
+       "m": "por",
+       "t": [
+        "Interpretação e compreensão de textos"
+       ],
+       "n": 5,
+       "dica": "Quase metade da prova de Português.",
+       "livro": null
+      },
+      {
+       "id": "f12",
+       "tipo": "licao",
+       "titulo": "Sintaxe e morfologia",
+       "m": "por",
+       "t": [
+        "Sintaxe do período simples e composto",
+        "Classes de palavras",
+        "Semântica: sentido das palavras no contexto"
+       ],
+       "n": 5,
+       "dica": "Gramática sempre dentro do texto.",
+       "livro": null
+      },
+      {
+       "id": "fr1",
+       "tipo": "tarefa",
+       "titulo": "Redação da reta final",
+       "ic": "✍️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Redação vale 100 pontos: estrutura (conteúdo, coesão e coerência) até 50 e expressão (clareza, vocabulário e correção) até 50. De 20 a 30 linhas: cada linha a menos ou a mais tira 5 pontos. Fugir do tema zera e elimina.",
+       "itens": [
+        "Uma redação por semana até a prova, sempre em até 1 hora.",
+        "Releia as correções antigas: os mesmos erros tendem a voltar."
+       ]
+      },
+      {
+       "id": "f13",
+       "tipo": "desafio",
+       "titulo": "Desafio da semana 3",
+       "m": [
+        "ing",
+        "por"
+       ],
+       "t": [],
+       "n": 8,
+       "dica": "Português e Inglês da EFOMM."
+      }
+     ]
+    },
+    {
+     "titulo": "Semana 4 · Completar a prova",
+     "cor": "#1cb0f6",
+     "etapas": [
+      {
+       "id": "f14",
+       "tipo": "licao",
+       "titulo": "Espacial, progressões e probabilidade",
+       "m": "mat",
+       "t": [
+        "Geometria espacial: prismas, pirâmides, cilindros, cones e esferas",
+        "Progressões aritméticas e geométricas",
+        "Probabilidade",
+        "Análise combinatória"
+       ],
+       "n": 5,
+       "dica": "Os assuntos que fecham a prova de Matemática.",
+       "livro": null
+      },
+      {
+       "id": "f15",
+       "tipo": "licao",
+       "titulo": "Cinemática e hidrostática",
+       "m": "fis",
+       "t": [
+        "Cinemática: movimentos uniforme, variado e circular",
+        "Estática e hidrostática"
+       ],
+       "n": 5,
+       "dica": "Os assuntos que fecham a prova de Física.",
+       "livro": null
+      },
+      {
+       "id": "ft1",
+       "tipo": "tarefa",
+       "titulo": "Teste físico: confira os índices",
+       "ic": "🏊",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "TSF eliminatório (edital PS EFOMM/2026): homens, 2.300 m de corrida em até 12 min e 50 m de natação em até 1 min 30 s; mulheres, 1.900 m em até 12 min e 50 m em até 1 min 45 s (livre, peito, borboleta ou costas). Quem não atinge o índice tem só mais uma chance, em até 2 dias.",
+       "itens": [
+        "Corra 12 minutos e nade 50 m cronometrados.",
+        "Se estiver dentro do índice, mantenha 3 treinos por semana; se não, priorize a prova em que está mais longe.",
+        "Lembre: quem não atinge o índice tem só mais uma tentativa."
+       ]
+      },
+      {
+       "id": "f16",
+       "tipo": "simulado",
+       "titulo": "Simulado do 2º dia",
+       "m": [
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis"
+       ],
+       "t": [],
+       "n": 20,
+       "dica": "Matemática e Física da EFOMM no tempo de prova."
+      }
+     ]
+    },
+    {
+     "titulo": "Semana 5 · Simulados",
+     "cor": "#58cc02",
+     "etapas": [
+      {
+       "id": "f17",
+       "tipo": "simulado",
+       "titulo": "Simulado do 1º dia",
+       "m": [
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing"
+       ],
+       "t": [],
+       "n": 20,
+       "dica": "Português e Inglês da EFOMM. Escreva a redação junto."
+      },
+      {
+       "id": "fp1",
+       "tipo": "tarefa",
+       "titulo": "Prova oficial completa",
+       "ic": "⏱️",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Faça uma prova oficial inteira da EFOMM, os dois dias, em fins de semana seguidos, como no concurso.",
+       "itens": [
+        "Abra Simulados e escolha a prova mais recente da EFOMM.",
+        "Faça cada dia em 4 horas.",
+        "Confira se passou de 50 pontos (10 acertos) em cada matéria."
+       ],
+       "acao": "simulados"
+      },
+      {
+       "id": "f18",
+       "tipo": "simulado",
+       "titulo": "Simulado do 2º dia (2)",
+       "m": [
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis"
+       ],
+       "t": [],
+       "n": 20,
+       "dica": "Mais um 2º dia para fixar o ritmo."
+      }
+     ]
+    },
+    {
+     "titulo": "Semana 6 · Pronto para a EFOMM",
+     "cor": "#2b70c9",
+     "etapas": [
+      {
+       "id": "f19",
+       "tipo": "simulado",
+       "titulo": "Simulado completo",
+       "m": [
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "mat",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "fis",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "por",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing",
+        "ing"
+       ],
+       "t": [],
+       "n": 32,
+       "dica": "Cada prova objetiva tem 20 questões de 5 pontos: quem faz menos de 50 pontos (10 acertos) em qualquer uma delas é eliminado."
+      },
+      {
+       "id": "fv1",
+       "tipo": "tarefa",
+       "titulo": "Véspera e dia da prova",
+       "ic": "🎒",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Cada questão vale 5 pontos: não trave numa difícil. São 40 questões em 4 horas por dia, cerca de 5 minutos por questão (no 1º dia, reserve 1 hora para a redação).",
+       "itens": [
+        "Durma bem nas duas noites; nada de conteúdo novo na véspera.",
+        "O portão fecha às 9h (horário de Brasília): chegue cedo, com documento original com foto e caneta azul ou preta.",
+        "Faça primeiro as que você sabe, marque as difíceis e volte depois.",
+        "Garanta 10 acertos em cada matéria antes de caçar as mais difíceis.",
+        "Redação sem nome ou assinatura, de 20 a 30 linhas."
+       ]
+      },
+      {
+       "id": "f20",
+       "tipo": "trofeu",
+       "titulo": "Pronto para a EFOMM!",
+       "m": [],
+       "t": [],
+       "n": 0,
+       "dica": "Você chegou ao fim desta trilha. Toque para receber seu troféu!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
