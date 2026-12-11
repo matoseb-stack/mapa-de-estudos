@@ -3401,7 +3401,7 @@ function tempoNosGrupos(doc,mudou){
   if(!GRUPOS_LIGADOS||!FBM())return;const ids=Object.keys(FBC.meus||{}).filter(g=>FBC.meus[g]);if(!ids.length)return;
   if(!mudou&&Date.now()-(S.rankGrupoEm||0)<5*60000)return;S.rankGrupoEm=Date.now();
   const dias={};Object.keys(doc.dias||{}).sort().slice(-31).forEach(k=>dias[k]=doc.dias[k]);
-  const rank={dias,total:doc.total,hojeData:doc.hojeData,hojeMin:doc.hojeMin,ult:doc.ult||0,agora:doc.agora||null,atualizado:Date.now()};
+  const rank={dias,total:doc.total,hojeData:doc.hojeData,hojeMin:doc.hojeMin,ult:Array.isArray(doc.ult)?doc.ult.slice(-20):[],agora:doc.agora||null,atualizado:Date.now()};
   ids.slice(0,30).forEach(g=>S.db.collection("grupos").doc(g).collection("membros").doc(S.uid).set({rank},{merge:true}).catch(()=>{}))}
 function ouvirRankingMembros(docs){
   if(!SO_CONVERSA||!FBM())return;const r={...S.soc.ranking};
