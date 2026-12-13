@@ -962,3 +962,36 @@ a.btn{text-decoration:none}
 @keyframes fchSobeP{from{opacity:0;transform:translate(var(--tx),40px)}to{opacity:1;transform:translateX(var(--tx))}}
 @keyframes fchSurge{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.intro-go{animation:none}}
+
+/* ===== Papiro: tema claro no azul da pantera, com degradê (o tema escuro segue preto e branco) ===== */
+:root{
+  --bg:#f3f6ff;--surface:#ffffff;--sunken:#e9efff;--fg:#0e1a3f;--muted:#5c6c97;--line:#dbe3fa;--line-2:#c4d0f2;--hover:#eef3ff;--ring:rgba(33,80,214,.22);
+  --inv-bg:#2150d6;--inv-fg:#ffffff;--brand-soft:#e4ecff;--brand-dark:#173a9e;
+  --grad:linear-gradient(135deg,#4a7bff 0%,#2150d6 52%,#16348f 100%);
+  --sh-primary:0 10px 24px -12px rgba(33,80,214,.7);
+  --side-bg:linear-gradient(180deg,#ffffff,#f0f5ff);
+  --page-grad:radial-gradient(1100px 620px at 88% -8%,rgba(74,123,255,.20),transparent 62%),radial-gradient(900px 560px at -8% 4%,rgba(33,80,214,.12),transparent 58%),linear-gradient(180deg,#f6f8ff,#eef3ff 70%,#f6f8ff)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}}
+:root[data-theme="dark"]{--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}
+body{background-color:var(--bg);background-image:var(--page-grad);background-attachment:fixed}
+.btn.primary{background:var(--grad);border-color:transparent;box-shadow:var(--sh-primary)}
+.btn.primary:hover{filter:brightness(1.07);opacity:1}
+.logo{background:var(--grad)!important}
+.prog i{background:var(--grad)}
+.mini-pomo{background:var(--grad)}
+.side,.topbar-m{background:var(--side-bg)}
+.nav a.on{background:var(--brand-soft);color:var(--inv-bg)}
+.nav a.on svg{color:var(--inv-bg)}
+.ini-timer{background:linear-gradient(180deg,var(--surface),var(--brand-soft))}
+.it-rel{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.ini-timer.rodando{border-color:var(--inv-bg)}
+.stat,.card{box-shadow:0 1px 2px rgba(14,26,63,.04)}
+/* login enxuto: só o cartão, sobre o degradê azul */
+.auth-limpo{min-height:100svh;display:grid;grid-template-columns:1fr;place-items:center;background:radial-gradient(120% 90% at 72% 8%,#4a78ff 0%,#2150d6 42%,#0f2468 100%);color:#fff;padding:24px 16px}
+.auth-limpo .auth-r,.auth-limpo .auth-hero,.auth-limpo .auth-tema{display:none!important}
+.auth-limpo .auth-l{margin:0;max-width:440px;width:100%;padding:0;gap:16px;align-items:stretch}
+.auth-limpo .brand{color:#fff;justify-content:center}.auth-limpo .brand .logo{background:#fff!important}.auth-limpo .brand .logo .logo-p{color:#2150d6}
+.auth-limpo #au-voltar{color:#fff;opacity:.85}
+.auth-limpo .auth-form{max-width:none!important;background:var(--surface);color:var(--fg);border-radius:22px;box-shadow:0 30px 80px -30px rgba(5,12,40,.7)}
+@media (max-width:640px){.auth-limpo{align-content:center}}
+@media (max-width:860px){.auth-limpo .auth-l>.brand{order:0;padding:0}.auth-limpo .auth-l{order:0}}

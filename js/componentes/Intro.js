@@ -35,7 +35,7 @@
       <div class="intro-topo"><span>papiro</span><button type="button" class="intro-pular">Pular</button></div>
       <div class="intro-meio"><button type="button" class="intro-go">Começar</button><p>Toque para entrar</p></div>
       <div class="intro-flash"></div>
-      <div class="intro-frase"><h2>Conquiste sua<br>aprovação agora.</h2><p>Questões oficiais · Raio-x das provas · Plano semanal</p></div>`;
+      <div class="intro-frase"><h2>Sua aprovação<br>começa aqui.</h2><p>Pesquise provas · Raio-x · Questões oficiais · Plano semanal</p></div>`;
     raiz.appendChild(ov);
 
     const cv = ov.querySelector("canvas"), cx = cv.getContext("2d");
@@ -43,10 +43,12 @@
     const ajusta = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = ov.clientWidth; H = ov.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     ajusta(); window.addEventListener("resize", ajusta);
 
-    // folhas de papiro (retângulos creme com linhas) espalhadas num túnel; o centro fica livre
-    const N = W < 700 ? 70 : 120, FAR = 70, folhas = [], poeira = [];
-    const nova = (z) => { const a = Math.random() * TAU, r = 1.3 + Math.pow(Math.random(), 0.7) * 6; return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.62, z, rot: (Math.random() - 0.5) * 1.6, vr: (Math.random() - 0.5) * 0.25, w: 0.9 + Math.random() * 0.5, h: 1.2 + Math.random() * 0.6, t: Math.random() }; };
-    for (let i = 0; i < N; i++) folhas.push(nova(Math.random() * FAR));
+    // cartões com os recursos do app passando em volta da câmera; o centro fica livre
+    const ROT = ["Pesquisar provas", "Raio-x do que mais cai", "Provas antigas", "Banco de questões", "Simulados", "Plano semanal", "Cronômetro", "Revisão 1·7·30 dias", "ENEM", "ITA", "IME", "EFOMM", "Escola Naval", "PISM", "PAS", "Colégio Naval", "EsPCEx", "Caderno de erros"];
+    const COR = ["#8fb2ff", "#ffd36a", "#7ae0b0", "#ff9fb0", "#c3a7ff"];
+    const N = W < 700 ? 46 : 78, FAR = 70, folhas = [], poeira = [];
+    const nova = (z, i) => { const a = Math.random() * TAU, r = 1.5 + Math.pow(Math.random(), 0.7) * 6.2; return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.6, z, rot: (Math.random() - 0.5) * 0.35, vr: (Math.random() - 0.5) * 0.06, w: 2.5, h: 0.62, txt: ROT[i % ROT.length], cor: COR[i % COR.length], forte: i % ROT.length < 4 }; };
+    for (let i = 0; i < N; i++) folhas.push(nova(Math.random() * FAR, i));
     for (let i = 0; i < 160; i++) poeira.push({ x: (Math.random() - 0.5) * 16, y: (Math.random() - 0.5) * 10, z: Math.random() * FAR, s: 0.4 + Math.random() * 1.2 });
 
     let cam = 0, vel = 1.1, t0 = performance.now(), arrancou = 0, raf = 0, fase = "espera", luz = 0, somFecha = () => { };
@@ -74,18 +76,20 @@
         const k = f / z, sx = W / 2 + p.x * k, sy = H * 0.46 + p.y * k; if (sx < -5 || sx > W + 5 || sy < -5 || sy > H + 5) continue;
         cx.globalAlpha = clamp(1 - z / FAR, 0.05, 0.8) * 0.8; const r = Math.max(0.6, p.s * k * 0.02); cx.fillRect(sx, sy, r, r * (1 + vel * 0.12));
       }
-      // folhas, das mais longe para as mais perto
+      // cartões, dos mais longe para os mais perto
       const ord = folhas.map(o => { let z = o.z - cam; z = ((z % FAR) + FAR) % FAR; return [z, o]; }).sort((a, b) => b[0] - a[0]);
       for (const [z, o] of ord) {
-        if (z < 0.5) continue;
+        if (z < 0.6) continue;
         o.rot += o.vr * dt;
         const k = f / z, sx = W / 2 + o.x * k, sy = H * 0.46 + o.y * k, w = o.w * k, h = o.h * k;
         if (sx < -w || sx > W + w || sy < -h || sy > H + h) continue;
-        const fog = clamp(1 - z / FAR, 0, 1);
-        cx.save(); cx.translate(sx, sy); cx.rotate(o.rot); cx.globalAlpha = Math.pow(fog, 0.8) * 0.95;
-        const grad = cx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); grad.addColorStop(0, "#f7ecd0"); grad.addColorStop(1, "#d9c391");
-        cx.fillStyle = grad; cx.beginPath(); cx.roundRect ? cx.roundRect(-w / 2, -h / 2, w, h, w * 0.06) : cx.rect(-w / 2, -h / 2, w, h); cx.fill();
-        cx.fillStyle = "rgba(60,40,10,.28)"; for (let i = 0; i < 5; i++) cx.fillRect(-w * 0.36, -h * 0.34 + i * h * 0.15, w * (0.72 - (i % 3) * 0.12), Math.max(1, h * 0.025));
+        const fog = clamp(1 - z / FAR, 0, 1), al = Math.pow(fog, 0.85);
+        cx.save(); cx.translate(sx, sy); cx.rotate(o.rot);
+        cx.globalAlpha = al; cx.fillStyle = o.forte ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.12)";
+        cx.strokeStyle = "rgba(255,255,255,.55)"; cx.lineWidth = Math.max(1, h * 0.04);
+        cx.beginPath(); cx.roundRect ? cx.roundRect(-w / 2, -h / 2, w, h, h * 0.5) : cx.rect(-w / 2, -h / 2, w, h); cx.fill(); cx.stroke();
+        cx.fillStyle = o.cor; cx.beginPath(); cx.arc(-w / 2 + h * 0.5, 0, h * 0.14, 0, TAU); cx.fill();
+        const px = h * 0.36; if (px >= 5) { cx.fillStyle = "#fff"; cx.font = `700 ${px}px Geist, system-ui, sans-serif`; cx.textBaseline = "middle"; cx.fillText(o.txt, -w / 2 + h * 0.8, 0); }
         cx.restore();
       }
       cx.globalAlpha = 1;

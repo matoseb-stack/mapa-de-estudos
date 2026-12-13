@@ -1118,7 +1118,7 @@ h3 .on-dot{margin-right:4px}
 :root{--brand-soft:var(--sunken);--brand-dark:var(--inv-bg);--f-num:var(--f-body)}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=8.1">
+<link rel="stylesheet" href="css/componentes.css?v=8.2">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1130,7 +1130,7 @@ h3 .on-dot{margin-right:4px}
 <script src="js/componentes/IdiomasView.js?v=5.0"></script>
 <script src="js/componentes/Simulados.js?v=1.4"></script>
 <script src="js/componentes/Provas.js?v=1.5"></script>
-<script src="js/componentes/Intro.js?v=1.0"></script>
+<script src="js/componentes/Intro.js?v=1.1"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=5.9"></script>
 <script src="js/componentes/Pro.js?v=5.1"></script>
@@ -1527,7 +1527,8 @@ var PRECO_ACESSO_TXT="R$ 10,00";
 /* Fachada (só no navegador): downloads dos apps com os diferenciais passando atrás. Os apps e quem pediu para entrar vão direto ao login. */
 const DIFERENCIAIS=["Mais de 11 mil questões oficiais","Raio-x do que mais cai em cada prova","Provas antigas com gabarito","Simulados com cronômetro","Plano semanal automático","Pomodoro e cronômetro","Revisão em 1, 7 e 30 dias","ENEM · PISM · PAS","EsPCEx · EFOMM · Escola Naval","Caderno de erros","Estatísticas de estudo","Funciona no celular e no computador"];
 function souAppInstalado(){return /LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||window.LogicAndroid)}
-function fachadaAtiva(erro){return STANDALONE&&!souAppInstalado()&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
+function provavelLogado(){try{for(let i=0;i<localStorage.length;i++){if(String(localStorage.key(i)).indexOf("firebase:authUser:")===0)return true}}catch(e){}return false}
+function fachadaAtiva(erro){return STANDALONE&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
 function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;document.body.classList.remove("menu-aberto");
   const REL="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/";
   const txt=DIFERENCIAIS.join("  —  ").toUpperCase()+"  —  ";
@@ -1536,29 +1537,31 @@ function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;
   const ICO_WIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v6.700H3V5.500zm8.500-1.100L21 3v8.200h-9.500V4.400zM3 12.800h7.500v6.700L3 18.500v-5.700zm8.500 0H21V21l-9.500-1.300v-6.900z"/></svg>';
   $("#root").innerHTML=`<main class="fch">
     <header class="fch-topo"><span class="fch-marca"><img src="icones/icone-192.png?v=5" alt="" width="30" height="30">papiro</span>
-      <nav><a href="amostra">10 questões grátis</a><button type="button" id="fch-entrar">Entrar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav></header>
+      <nav><button type="button" id="fch-entrar">Entrar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav></header>
     <h1 class="fch-gigante" aria-label="Papiro"><span aria-hidden="true">PAPIRO</span></h1>
     <img class="fch-pantera" src="img/papiro-pantera.webp" alt="Pantera de óculos escrevendo num caderno, mascote do Papiro" width="661" height="585" fetchpriority="high">
     <div class="fch-fitas" aria-hidden="true">${fita(false)}${fita(true)}</div>
-    <div class="fch-acoes">
-      <a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>
-      <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a>
+    <div class="fch-acoes">${souAppInstalado()?`<button type="button" class="fch-pill" id="fch-entrar2"><span>Entrar</span></button><button type="button" class="fch-pill" id="fch-criar"><span>Criar conta</span></button>`:`<a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>
+      <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a>`}
     </div>
-    <footer class="fch-rodape"><span>${BANCO_MKT} questões oficiais · raio-x das provas · plano semanal</span><nav><a href="${REL}LogicAcademy-Portatil.exe" download>Windows portátil</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav></footer>
+    <footer class="fch-rodape"><span>${BANCO_MKT} questões oficiais · raio-x das provas · plano semanal</span><nav><a href="amostra">10 questões grátis</a>${souAppInstalado()?"":`<a href="${REL}LogicAcademy-Portatil.exe" download>Windows portátil</a>`}<a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav></footer>
   </main>`;
   $("#fch-entrar").onclick=()=>{S.verLogin=true;renderLogin()};
+  const e2=$("#fch-entrar2");if(e2)e2.onclick=()=>{S.verLogin=true;renderLogin()};const cr=$("#fch-criar");if(cr)cr.onclick=()=>{S.verLogin=true;S.authTab="criar";renderLogin()};
+  ["questoes/catalogo-provas.json","provas/indice.json"].forEach(u=>{try{fetch(u,{priority:"low"}).catch(()=>{})}catch(e){}});   // o app já vai se preparando por trás da abertura
   if(window.LAComp&&LAComp.Intro&&!S.introVista&&!LAComp.Intro.jaViu()){S.introVista=true;const fc=$("#root .fch");fc.classList.add("fch-espera");LAComp.Intro.tocar($("#root"),()=>{fc.classList.remove("fch-espera");fc.classList.add("fch-entrou")})}
   fetch("versao.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(v=>{const a=$("#fch-v-and"),w=$("#fch-v-win");if(a&&v.android)a.textContent="APK · v"+v.android;if(w&&v.windows)w.textContent="EXE · v"+v.windows}).catch(()=>{});
 }
-function renderLogin(erro){if(fachadaAtiva(erro)){if(!S.authPronto){document.body.classList.remove("menu-aberto");$("#root").innerHTML='<main class="fch fch-carregando"><div class="row muted"><span class="spinner"></span>Carregando…</div></main>';return}renderFachada();return}renderLoginForm(erro)}
+function renderLogin(erro){if(fachadaAtiva(erro)){if(!S.authPronto&&(provavelLogado()||(window.LAComp&&LAComp.Intro&&LAComp.Intro.jaViu()))){document.body.classList.remove("menu-aberto");$("#root").innerHTML='<main class="fch fch-carregando"><div class="row muted"><span class="spinner"></span>Carregando…</div></main>';return}renderFachada();return}renderLoginForm(erro)}
 function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
   // vindo da amostra grátis (?criar=1): abre direto na aba de cadastro
   if(S.authTab==null&&/[?&]criar=1\b/.test(location.search))S.authTab="criar";
   const ok=S.caps&&S.userCap&&S.db;
   $("#root").innerHTML=`
-  <div class="auth">
+  <div class="auth auth-limpo">
     <section class="auth-l">
       <div class="brand"><span class="logo">${LOGO}</span>Papiro</div>
+      ${STANDALONE?`<button class="btn ghost sm" type="button" id="au-voltar" style="align-self:flex-start">← Voltar</button>`:""}
       <div class="stack sm auth-hero">
         <h1>Sua aprovação começa aqui.</h1>
         <p class="muted" style="font-size:1.02rem;max-width:50ch">${BANCO_MKT} questões oficiais com gabarito, o raio-x do que mais cai em cada prova, simulados, plano semanal automático e cronômetro para estudar com foco.</p>
@@ -1601,6 +1604,7 @@ function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
         .map(([f,t])=>`<a href="guias/${f}.html">${t}</a>`).join("")}</div>
     </aside>
   </div>`;
+  const av=$("#au-voltar");if(av)av.onclick=()=>{S.verLogin=false;S.authTab=null;renderLogin()};
   if(STANDALONE)ligarLoginEmail();
   else $("#btnNuvem").onclick=()=>entrar("nuvem");
   // celular: "Criar conta" no topo abre a aba de cadastro e rola até o formulário (os benefícios vêm antes dele)
