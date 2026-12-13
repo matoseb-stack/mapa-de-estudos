@@ -16,8 +16,8 @@ EXAMES = [
     ("pism3", "pism", ("mo", "III"), "PISM 3"), ("pas1", "pas", ("et", 1), "PAS 1"), ("pas2", "pas", ("et", 2), "PAS 2"),
     ("pas3", "pas", ("et", 3), "PAS 3"), ("espcex", "espcex", None, "EsPCEx"), ("esa", "esa", None, "ESA"), ("eear", "eear", None, "EEAR"),
     ("afa", "afa", None, "AFA"), ("epcar", "epcar", None, "EPCAR"), ("en", "en", None, "Escola Naval"), ("efomm", "efomm", None, "EFOMM"),
-    ("cn", "cn", None, "Colégio Naval"), ("encceja", "encceja", None, "Encceja")]
-OFICIAL = {"enem": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"}
+    ("cn", "cn", None, "Colégio Naval"), ("ita", "ita", None, "ITA"), ("ime", "ime", None, "IME"), ("encceja", "encceja", None, "Encceja")]
+OFICIAL = {"ita": "https://vestibular.ita.br/provas.htm", "ime": "https://eumilitar.com/concursos/ime/provas-anteriores/", "enem": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"}
 catalogo = {p["id"]: p for p in json.load(open(os.path.join(R, "questoes", "catalogo-provas.json")))["provas"]}
 banco = collections.defaultdict(list)
 for f in glob.glob(os.path.join(R, "questoes", "*-*.json")):
