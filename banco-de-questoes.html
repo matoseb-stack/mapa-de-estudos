@@ -47,7 +47,7 @@
 <script>fetch("questoes/resumo.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const f=n=>n.toLocaleString("pt-BR"),b=document.querySelector("#rs-tab tbody");
 b.innerHTML=d.provas.map(x=>`<tr><td>${x.nome}</td><td>${x.inst}</td><td>${x.de===x.ate?x.de:x.de+" a "+x.ate}</td><td>${f(x.n)}</td></tr>`).join("")+`<tr class="tot"><td><b>Total</b></td><td></td><td></td><td><b>${f(d.total)}</b></td></tr>`;
 document.querySelectorAll("[data-rs=total]").forEach(e=>e.textContent=f(d.total));const dt=document.getElementById("rs-data");if(dt)dt.textContent="atualizados em "+d.atualizado.split("-").reverse().join("/")}).catch(()=>{})</script>
-<footer class="rodape"><div class="w"><p><b>Papiro</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, revisões e grupos de estudo.</p>
+<footer class="rodape"><div class="w"><p><b>Papiro</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, revisões e simulados.</p>
 <p><a href="sobre.html">Sobre</a> · <a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p>
 <p class="peq">© 2026 Papiro. As questões de provas pertencem às respectivas instituições (INEP, UFJF, Cebraspe/UnB, Exército Brasileiro, Força Aérea Brasileira e Marinha do Brasil) e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
 </body></html>

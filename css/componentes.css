@@ -878,3 +878,4 @@ html,body{overflow-x:clip}
 .pr-anos-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .rx-barra{display:block;height:10px;border-radius:999px;background:var(--sunken);overflow:hidden}.rx-barra span{display:block;height:100%;border-radius:999px}
 .qb-chip{border:2px solid var(--line);border-radius:999px;font-weight:800}.qb-chip.on{border-color:var(--inv-bg);background:var(--brand-soft);color:var(--inv-bg)}
+a.btn{text-decoration:none}
