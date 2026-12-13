@@ -889,7 +889,7 @@ a.btn{text-decoration:none}
 .fch-topo a,.fch-topo button{color:#fff;text-decoration:none;opacity:.85;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0}
 .fch-topo a:hover,.fch-topo button:hover{opacity:1}
 .fch-gigante{position:absolute;z-index:1;left:0;right:0;top:clamp(70px,11svh,130px);margin:0;text-align:center;font-weight:800;font-size:min(25vw,52svh);line-height:.8;letter-spacing:-.05em;color:#fff;white-space:nowrap}
-.fch-pantera{position:absolute;z-index:3;left:50%;bottom:max(24svh,150px);width:min(64vw,54svh*1.13,560px);height:auto;transform:translateX(-46%);-webkit-mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%);mask-composite:intersect;pointer-events:none}
+.fch-pantera{position:absolute;z-index:3;left:50%;bottom:max(24svh,150px);width:min(64vw,54svh*1.13,560px);height:auto;--tx:-46%;transform:translateX(var(--tx));-webkit-mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%);mask-composite:intersect;pointer-events:none}
 .fch-fitas{position:absolute;z-index:2;left:0;right:0;bottom:max(7svh,52px);display:flex;flex-direction:column;gap:6px;pointer-events:none;opacity:.9}
 .fch-fita{display:flex;width:max-content;animation:fchFita 80s linear infinite}
 .fch-fita.rev{animation-direction:reverse;animation-duration:95s}
@@ -903,7 +903,7 @@ a.btn{text-decoration:none}
 .fch-rodape nav{display:flex;gap:16px;flex-wrap:wrap}.fch-rodape a{color:inherit;text-decoration:none}.fch-rodape a:hover{color:#fff;text-decoration:underline}
 @media (max-width:640px){
   .fch-gigante{top:clamp(80px,13svh,120px);font-size:26vw}
-  .fch-pantera{width:min(88vw,46svh*1.13);bottom:max(30svh,250px);transform:translateX(-44%)}
+  .fch-pantera{width:min(88vw,46svh*1.13);bottom:max(30svh,250px);--tx:-44%}
   .fch-acoes{flex-direction:column;align-items:stretch;bottom:max(11svh,92px)}
   .fch-pill{justify-content:center;padding:14px 18px}.fch-pill em{display:none}
   .fch-fitas{bottom:max(8svh,66px)}
@@ -936,3 +936,33 @@ body{font-weight:500}
   #main{padding-bottom:110px}
   .mini-pomo{display:none}
 }
+
+/* ===== Papiro: abertura "Conquiste sua aprovação agora" ===== */
+.intro{position:fixed;inset:0;z-index:200;background:#050b26;color:#fff;font-family:"Geist",var(--f-body);overflow:hidden;opacity:1;transition:opacity .8s ease}
+.intro.sai{opacity:0;pointer-events:none}
+.intro-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-topo{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(18px,4vw,56px);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.intro-pular{background:none;border:0;color:#fff;opacity:.6;font:500 .85rem "Geist Mono",ui-monospace,monospace;cursor:pointer;padding:6px 0}.intro-pular:hover{opacity:1}
+.intro-meio{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .35s,transform .6s}
+.intro.voando .intro-meio{opacity:0;transform:translateY(-50%) scale(1.25);pointer-events:none}
+.intro-go{border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;padding:16px 44px;font:700 1rem "Geist",sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;animation:introPulsa 2.4s ease-in-out infinite;transition:background .2s,color .2s}
+.intro-go:hover{background:#fff;color:#14308a}
+.intro-meio p{margin:0;font:500 .74rem "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+@keyframes introPulsa{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.intro-flash{position:absolute;inset:0;z-index:4;background:#2150d6;opacity:0;pointer-events:none;transition:opacity .38s ease-in}
+.intro.flash .intro-flash{opacity:1}
+.intro-frase{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;opacity:0;pointer-events:none}
+.intro-frase h2{margin:0;font:800 clamp(2.4rem,9vw,6.4rem)/.95 "Geist",sans-serif;letter-spacing:-.045em;color:#fff;text-shadow:0 0 40px rgba(255,255,255,.55)}
+.intro-frase p{margin:0;font:500 clamp(.7rem,1.6vw,.9rem) "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.intro.frase .intro-frase{opacity:1;animation:introFrase 1.5s cubic-bezier(.2,.7,.2,1) both}
+.intro.frase .intro-frase h2{animation:introH2 1.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes introFrase{from{opacity:0}to{opacity:1}}
+@keyframes introH2{from{filter:blur(22px);letter-spacing:.12em;opacity:0}60%{opacity:1}to{filter:blur(0);letter-spacing:-.045em;opacity:1}}
+.fch-espera .fch-gigante,.fch-espera .fch-pantera,.fch-espera .fch-acoes,.fch-espera .fch-fitas,.fch-espera .fch-topo,.fch-espera .fch-rodape{opacity:0}
+.fch-entrou .fch-gigante{animation:fchSobe 1s cubic-bezier(.2,.7,.2,1) both}
+.fch-entrou .fch-pantera{animation:fchSobeP 1.1s .12s cubic-bezier(.2,.7,.2,1) both}
+.fch-entrou .fch-fitas,.fch-entrou .fch-acoes,.fch-entrou .fch-topo,.fch-entrou .fch-rodape{animation:fchSurge .9s .45s ease-out both}
+@keyframes fchSobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fchSobeP{from{opacity:0;transform:translate(var(--tx),40px)}to{opacity:1;transform:translateX(var(--tx))}}
+@keyframes fchSurge{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro-go{animation:none}}

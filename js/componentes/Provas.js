@@ -238,8 +238,10 @@
 
   function render(cont, app) {
     APP = app; CONT = cont;
-    if (window.__provaAbrir) { const a = window.__provaAbrir; window.__provaAbrir = null; ST.aberta = a.id; ST.aba = a.aba || "resumo"; }
+    if (window.__provaAbrir) { const a = window.__provaAbrir; window.__provaAbrir = null; ST.aberta = a.id; ST.aba = a.aba || "resumo"; ST.chegou = true; }
+    if (!ST.fora && !ST.chegou) ST.aberta = null;   // tocar em "Provas" estando numa prova volta à lista
+    ST.fora = false; ST.chegou = false;
     if (ST.aberta) abrir(ST.aberta, ST.aba); else lista();
   }
-  (window.LAComp = window.LAComp || {}).Provas = { render, sair() { ST.tok++; } };
+  (window.LAComp = window.LAComp || {}).Provas = { render, sair() { ST.tok++; ST.fora = true; } };
 })();
