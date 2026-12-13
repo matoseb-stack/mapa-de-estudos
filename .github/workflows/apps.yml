@@ -69,7 +69,8 @@ jobs:
           cp icones-oficial/*.png "$W/icones/"
           cp questoes/*.json "$W/questoes/"
           mkdir -p "$W/biblioteca"
-          for d in missoes/*/; do n=$(basename "$d"); mkdir -p "$W/missoes/$n"; cp "$d"*.json "$d"*.webp "$W/missoes/$n/"; done
+          mkdir -p "$W/provas"; cp provas/indice.json "$W/provas/"
+          for d in provas/*/; do n=$(basename "$d"); mkdir -p "$W/provas/$n"; cp "$d"*.json "$W/provas/$n/"; done
           cp biblioteca/indice.json "$W/biblioteca/"
           for f in firebase-app-compat.js firebase-auth-compat.js firebase-firestore-compat.js; do
             curl -sSfL -o "$W/vendor/firebasejs/10.12.2/$f" "https://www.gstatic.com/firebasejs/10.12.2/$f"

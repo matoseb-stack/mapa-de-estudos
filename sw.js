@@ -1,4 +1,4 @@
-// Logic Academy: notificações (pomodoro, lembretes) e funcionamento sem internet.
+// Papiro: notificações (pomodoro, lembretes) e funcionamento sem internet.
 // - Site (página e código): com internet pega sempre a versão nova (espera até 4 s); sem internet usa a cópia guardada.
 //   Arquivos com versão no endereço (?v=…) e as bibliotecas externas (Firebase, leitor de PDF, fontes) ficam guardados.
 // - Dados pesados (questões, simulados, imagens das questões e figuras do ENEM): usa a cópia guardada na hora;

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amostra grátis: 10 questões do ENEM com correção | Logic Academy</title>
-<meta name="description" content="Resolva 10 questões oficiais do ENEM de graça, sem cadastro, com correção na hora. Matérias e níveis variados, tirados do banco de questões do Logic Academy.">
+<title>Amostra grátis: 10 questões do ENEM com correção | Papiro</title>
+<meta name="description" content="Resolva 10 questões oficiais do ENEM de graça, sem cadastro, com correção na hora. Matérias e níveis variados, tirados do banco de questões do Papiro.">
 <link rel="canonical" href="https://logicacademy.web.app/amostra">
-<meta property="og:title" content="10 questões do ENEM grátis, com correção na hora"><meta property="og:description" content="Sem cadastro: resolva 10 questões oficiais do ENEM e veja seu resultado por área."><meta property="og:type" content="website"><meta property="og:site_name" content="Logic Academy">
-<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3">
+<meta property="og:title" content="10 questões do ENEM grátis, com correção na hora"><meta property="og:description" content="Sem cadastro: resolva 10 questões oficiais do ENEM e veja seu resultado por área."><meta property="og:type" content="website"><meta property="og:site_name" content="Papiro">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=5">
 <link rel="stylesheet" href="site.css">
 <style>
 .am-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
@@ -29,7 +29,7 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8981341829843809" crossorigin="anonymous"></script>
 </head><body>
-<header class="topo"><div class="w"><a class="marca" href="./"><img src="icones/favicon-32.png?v=3" alt="" width="28" height="28">Logic Academy</a><nav><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="amostra" aria-current=page>Amostra grátis</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav><a class="cta" href="./">Abrir o app</a></div></header>
+<header class="topo"><div class="w"><a class="marca" href="./"><img src="icones/icone-192.png?v=5" alt="" width="30" height="30">Papiro</a><nav><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="amostra" aria-current=page>Amostra grátis</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav><a class="cta" href="./">Abrir o app</a></div></header>
 <main class="w conteudo">
 <h1>10 questões do ENEM, grátis e sem cadastro</h1>
 <p class="lead">Questões oficiais do ENEM, sorteadas do nosso banco com matérias e níveis variados. Responda, veja na hora se acertou e, no fim, o seu resultado por área.</p>
@@ -37,9 +37,9 @@
 <noscript><p>Ative o JavaScript para resolver as questões.</p></noscript>
 <p class="peq">Questões do ENEM (INEP), com o gabarito oficial. A dificuldade vem do parâmetro da Teoria de Resposta ao Item divulgado nos microdados do INEP.</p>
 </main>
-<footer class="rodape"><div class="w"><p><b>Logic Academy</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, simulados e revisões.</p>
+<footer class="rodape"><div class="w"><p><b>Papiro</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, simulados e revisões.</p>
 <p><a href="sobre.html">Sobre</a> · <a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p>
-<p class="peq">© 2026 Logic Academy. As questões do ENEM pertencem ao INEP e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
+<p class="peq">© 2026 Papiro. As questões do ENEM pertencem ao INEP e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
 <script>
 (function(){
   "use strict";
@@ -75,7 +75,7 @@
       ${Object.entries(areas).map(([n,[a,t]])=>`<div class="am-area"><span>${esc(n)}</span><b>${a} de ${t}</b></div>`).join("")}
       <div class="am-acoes" style="margin-top:12px"><button class="am-btn sec" type="button" id="am-de-novo">Fazer outras 10</button></div></div>
       <div class="am-card am-cta"><h2 style="margin-top:0">Continue de onde parou</h2>
-      <p>No Logic Academy você tem o banco completo com <b data-rs="mkt">10 mil</b> questões oficiais, o caderno de erros com as que você errou, simulados com cronômetro, plano semanal automático e pomodoro.</p>
+      <p>No Papiro você tem o banco completo com <b data-rs="mkt">10 mil</b> questões oficiais, o caderno de erros com as que você errou, simulados com cronômetro, plano semanal automático e pomodoro.</p>
       <div class="am-acoes"><a class="am-btn" href="./?criar=1" style="text-decoration:none">Criar minha conta</a><a href="banco-de-questoes.html">Conhecer o banco</a></div></div>`;
     document.getElementById("am-de-novo").onclick=iniciar;el.scrollIntoView({block:"start"});
     fetch("questoes/resumo.json").then(r=>r.ok?r.json():null).then(d=>{if(d)document.querySelectorAll("[data-rs=mkt]").forEach(e=>e.textContent=d.marketing)}).catch(()=>{});

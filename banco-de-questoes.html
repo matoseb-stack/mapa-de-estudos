@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Banco de questões oficiais com gabarito | Logic Academy</title>
+<title>Banco de questões oficiais com gabarito | Papiro</title>
 <meta name="description" content="Mais de 11 mil questões oficiais com gabarito: ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR. Filtros por matéria, assunto e ano, caderno de erros e resolução comentada.">
 <link rel="canonical" href="https://logicacademy.web.app/banco-de-questoes.html">
-<meta property="og:title" content="Banco de questões oficiais com gabarito"><meta property="og:description" content="Mais de 11 mil questões oficiais com gabarito: ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR. Filtros por matéria, assunto e ano, caderno de erros e resolução comentada."><meta property="og:type" content="article"><meta property="og:site_name" content="Logic Academy">
-<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3">
+<meta property="og:title" content="Banco de questões oficiais com gabarito"><meta property="og:description" content="Mais de 11 mil questões oficiais com gabarito: ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR. Filtros por matéria, assunto e ano, caderno de erros e resolução comentada."><meta property="og:type" content="article"><meta property="og:site_name" content="Papiro">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=5">
 <link rel="stylesheet" href="site.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8981341829843809" crossorigin="anonymous"></script>
 </head><body>
-<header class="topo"><div class="w"><a class="marca" href=""><img src="icones/favicon-32.png?v=3" alt="" width="28" height="28">Logic Academy</a><nav><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html" aria-current=page>Banco de questões</a><a href="amostra">Amostra grátis</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav><a class="cta" href="">Abrir o app</a></div></header>
+<header class="topo"><div class="w"><a class="marca" href=""><img src="icones/icone-192.png?v=5" alt="" width="30" height="30">Papiro</a><nav><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html" aria-current=page>Banco de questões</a><a href="amostra">Amostra grátis</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav><a class="cta" href="">Abrir o app</a></div></header>
 <main class="w conteudo">
 
 <h1>Banco de questões oficiais com gabarito</h1>
-<p class="lead">O Logic Academy reúne <b><!--resumo:total-->11.226<!--/resumo:total--> questões</b> de provas oficiais (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR<!--/resumo:provas-->), todas com o gabarito publicado pela própria instituição. Você resolve no celular ou no computador, vê na hora se acertou e as erradas vão para um caderno de erros.</p>
+<p class="lead">O Papiro reúne <b><!--resumo:total-->11.226<!--/resumo:total--> questões</b> de provas oficiais (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR<!--/resumo:provas-->), todas com o gabarito publicado pela própria instituição. Você resolve no celular ou no computador, vê na hora se acertou e as erradas vão para um caderno de erros.</p>
 <p class="peq">Números contados direto do banco (<span id="rs-data">atualizados a cada prova nova</span>).</p>
 <table class="tab" id="rs-tab"><thead><tr><th>Prova</th><th>Instituição</th><th>Anos</th><th>Questões</th></tr></thead><tbody><!--resumo:tabela-->
 <tr><td>ENEM</td><td>INEP</td><td>2009 a 2025</td><td>3.068</td></tr>
@@ -47,7 +47,7 @@
 <script>fetch("questoes/resumo.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const f=n=>n.toLocaleString("pt-BR"),b=document.querySelector("#rs-tab tbody");
 b.innerHTML=d.provas.map(x=>`<tr><td>${x.nome}</td><td>${x.inst}</td><td>${x.de===x.ate?x.de:x.de+" a "+x.ate}</td><td>${f(x.n)}</td></tr>`).join("")+`<tr class="tot"><td><b>Total</b></td><td></td><td></td><td><b>${f(d.total)}</b></td></tr>`;
 document.querySelectorAll("[data-rs=total]").forEach(e=>e.textContent=f(d.total));const dt=document.getElementById("rs-data");if(dt)dt.textContent="atualizados em "+d.atualizado.split("-").reverse().join("/")}).catch(()=>{})</script>
-<footer class="rodape"><div class="w"><p><b>Logic Academy</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, revisões e grupos de estudo.</p>
+<footer class="rodape"><div class="w"><p><b>Papiro</b> — organizador de estudos: plano semanal, pomodoro, banco de questões oficiais, revisões e grupos de estudo.</p>
 <p><a href="sobre.html">Sobre</a> · <a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p>
-<p class="peq">© 2026 Logic Academy. As questões de provas pertencem às respectivas instituições (INEP, UFJF, Cebraspe/UnB, Exército Brasileiro, Força Aérea Brasileira e Marinha do Brasil) e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
+<p class="peq">© 2026 Papiro. As questões de provas pertencem às respectivas instituições (INEP, UFJF, Cebraspe/UnB, Exército Brasileiro, Força Aérea Brasileira e Marinha do Brasil) e são reproduzidas para fins educacionais, com indicação da fonte.</p></div></footer>
 </body></html>

@@ -295,5 +295,5 @@ Responda SOMENTE com JSON: {"notas":[{"q":1,"itens":[{"p":"a","nota":2.5,"coment
     if (!confirm("Se você sair agora, o simulado será zerado. Sair mesmo?")) return false;
     zerar("Você saiu do simulado antes de entregar, e ele foi zerado."); return true;
   }
-  (window.LAComp = window.LAComp || {}).Simulados = { render, emProva: () => !!ST.prova, sairPermitido, _estado: () => ST };
+  (window.LAComp = window.LAComp || {}).Simulados = { render, emProva: () => !!ST.prova, sairPermitido, filtrar: p => { ST.filtro = p || ""; }, _estado: () => ST };
 })();

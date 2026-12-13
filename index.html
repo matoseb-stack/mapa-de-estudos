@@ -1,12 +1,12 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="16x16" href="icones/favicon-16.png?v=3"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=3"><meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-title" content="Logic Academy"><meta name="application-name" content="Logic Academy"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="Logic Academy — organizador de estudos e banco de questões oficiais"><meta property="og:description" content="Logic Academy: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><meta property="og:type" content="website"><meta name="description" content="Logic Academy: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#fafafa}img{max-width:100%}[hidden]{display:none!important}/* ===== acesso pago: tela de entrada e de assinatura ===== */
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=5"><link rel="icon" type="image/png" sizes="16x16" href="icones/favicon-16.png?v=5"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png?v=5"><meta name="theme-color" content="#2150d6"><meta name="apple-mobile-web-app-title" content="Papiro"><meta name="application-name" content="Papiro"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:title" content="Papiro — organizador de estudos e banco de questões oficiais"><meta property="og:description" content="Papiro: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><meta property="og:type" content="website"><meta name="description" content="Papiro: organizador de estudos com mais de 11 mil questões oficiais com gabarito (ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR), plano semanal, pomodoro, simulados, revisões e estatísticas."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#fafafa}img{max-width:100%}[hidden]{display:none!important}/* ===== acesso pago: tela de entrada e de assinatura ===== */
 .acesso-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:14px;background:var(--sunken);border:1px solid var(--line);max-width:50ch}
 .acesso-tag b{font-size:1.35rem;color:var(--accent)}.acesso-tag span{font-size:.86rem;color:var(--muted)}
 .acesso-preco{display:flex;align-items:baseline;gap:6px}.acesso-cupom{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;margin:0}.acesso-cupom input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;text-transform:lowercase}.acesso-cupom p:empty{display:none}.acesso-preco b{font-size:2.6rem;line-height:1;letter-spacing:-1px}.acesso-preco span{color:var(--muted);font-weight:600}
-</style><title>Logic Academy — organizador de estudos e banco de questões oficiais</title>
+</style><title>Papiro — organizador de estudos e banco de questões oficiais</title>
 <link rel="canonical" href="https://logicacademy.web.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
 <meta name="google-adsense-account" content="ca-pub-8981341829843809">
 <style>
 /* Layout: app de produtividade — barra lateral fixa à esquerda com a navegação, área principal com cartões discretos; monocromático preto/branco */
@@ -784,37 +784,6 @@ button.nav-sec[aria-expanded="false"] .i{transform:none}
   html.menu-aberto{overflow:hidden}
 }
 
-/* ===== Neon: cor viva nas bordas, com uma luz que corre devagar ===== */
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes neon-gira{to{--ang:360deg}}
-@keyframes neon-pulsa{0%,100%{opacity:.55}50%{opacity:1}}
-:root[data-neon]{--neon-txt:color-mix(in srgb,var(--neon) 62%,var(--fg));--neon-soft:color-mix(in srgb,var(--neon) 22%,transparent);--neon-glow:0 0 0 1px color-mix(in srgb,var(--neon) 30%,transparent),0 0 18px -4px color-mix(in srgb,var(--neon) 55%,transparent)}
-:root[data-neon] .card,:root[data-neon] .stat{position:relative;border-color:color-mix(in srgb,var(--neon) 28%,var(--line));box-shadow:0 0 22px -10px color-mix(in srgb,var(--neon) 70%,transparent),var(--shadow)}
-:root[data-neon] .card::after,:root[data-neon] .stat::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:conic-gradient(from var(--ang),transparent 0 62%,var(--neon) 74%,var(--neon2) 80%,transparent 90% 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  animation:neon-gira 9s linear infinite;filter:drop-shadow(0 0 3px var(--neon))}
-:root[data-neon] .card:nth-child(2n)::after,:root[data-neon] .stat:nth-child(2n)::after{animation-duration:11s;animation-delay:-4s}
-:root[data-neon] .card:nth-child(3n)::after,:root[data-neon] .stat:nth-child(3n)::after{animation-duration:13s;animation-delay:-7s}
-:root[data-neon][data-neon-mov="off"] .card::after,:root[data-neon][data-neon-mov="off"] .stat::after{animation:none;background:linear-gradient(135deg,var(--neon),transparent 35% 65%,var(--neon2))}
-:root[data-neon] .modal.card::after,:root[data-neon] .card.flat::after{display:none}
-:root[data-neon] .side{border-right-color:color-mix(in srgb,var(--neon) 45%,var(--line));box-shadow:1px 0 18px -8px var(--neon)}
-:root[data-neon] .nav a.on{background:var(--neon-soft);box-shadow:inset 3px 0 0 var(--neon),0 0 14px -6px var(--neon);color:var(--fg)}
-:root[data-neon] .nav a.on svg{color:var(--neon);filter:drop-shadow(0 0 4px var(--neon))}
-:root[data-neon] .btn.primary{box-shadow:0 0 16px -3px color-mix(in srgb,var(--neon) 75%,transparent)}
-:root[data-neon] .btn.primary:hover{box-shadow:0 0 24px -2px var(--neon);opacity:1}
-:root[data-neon] .prog i{background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 0 10px var(--neon)}
-:root[data-neon] .brand .logo{background:linear-gradient(135deg,var(--neon),var(--neon2));color:#06060a;box-shadow:0 0 14px -2px var(--neon)}
-:root[data-neon] .page-h h1{background:linear-gradient(90deg,var(--fg) 35%,var(--neon-txt));-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-neon] .tabbar .on .i{color:var(--neon);filter:drop-shadow(0 0 4px var(--neon))}
-:root[data-neon] .topbar-m{border-bottom-color:color-mix(in srgb,var(--neon) 40%,var(--line))}
-:root[data-neon] .ring .fgc{filter:drop-shadow(0 0 4px var(--neon))}
-:root[data-neon] .tabs button.on{border-bottom-color:var(--neon);text-shadow:0 0 12px color-mix(in srgb,var(--neon) 60%,transparent)}
-.neons{display:flex;flex-wrap:wrap;gap:10px}
-.neon-op{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 8px 8px;width:86px;cursor:pointer;font:inherit;font-size:.78rem;color:var(--fg)}
-.neon-op i{width:38px;height:38px;border-radius:50%;display:block;background:var(--c);box-shadow:0 0 14px var(--c),0 0 4px var(--c)}
-.neon-op.off i{background:var(--sunken);box-shadow:none;border:1px dashed var(--line-2)}
-.neon-op.on{border-color:var(--c,var(--fg));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--fg)) 25%,transparent)}
 
 /* ===== Cartão Hoje ===== */
 .hoje-card{display:flex;flex-direction:column;gap:14px;overflow:hidden}
@@ -1144,26 +1113,87 @@ h3 .on-dot{margin-right:4px}
 .chamada-box{text-align:center;align-items:center;width:min(340px,100%)}
 .chamada-av{animation:hoje-pulso 1.6s ease-out infinite;border-radius:50%}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
+
+/* ===== Papiro: visual claro e limpo (sem neon) — cartões com borda firme, botões "de apertar", azul da marca ===== */
+:root{
+  --bg:#f6f8fc; --surface:#ffffff; --sunken:#eef2fa; --fg:#1b2437; --muted:#64708a; --line:#e2e8f3; --line-2:#cdd6e6;
+  --inv-bg:#2150d6; --inv-fg:#ffffff; --hover:#f0f4fc; --ring:rgba(33,80,214,.2); --danger:#e0334a; --ok:#18a957;
+  --shadow:none; --brand-dark:#1a3fa8; --brand-soft:#e8eefc;
+  --f-body:"Nunito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Nunito",ui-sans-serif,system-ui,sans-serif;
+  --r:18px; --r-sm:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1424; --surface:#161e33; --sunken:#1c2640; --fg:#eef2fb; --muted:#9aa7c4; --line:#27324f; --line-2:#36446a;
+  --inv-bg:#3d6dff; --inv-fg:#ffffff; --hover:#1d2846; --ring:rgba(120,155,255,.28); --danger:#ff6b81; --ok:#3fd283;
+  --shadow:none; --brand-dark:#2a52c9; --brand-soft:#1b2a52}}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161e33; --sunken:#1c2640; --fg:#eef2fb; --muted:#9aa7c4; --line:#27324f; --line-2:#36446a;
+  --inv-bg:#3d6dff; --inv-fg:#ffffff; --hover:#1d2846; --ring:rgba(120,155,255,.28); --danger:#ff6b81; --ok:#3fd283;
+  --shadow:none; --brand-dark:#2a52c9; --brand-soft:#1b2a52}
+body{font-size:15px;font-weight:500}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
+h1{font-size:1.7rem}
+.eyebrow{font-weight:800;letter-spacing:.06em}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--inv-bg) 55%,transparent);outline-offset:2px}
+/* marca */
+.logo{width:34px;height:34px;border-radius:10px;background:none!important;overflow:hidden;box-shadow:none!important}
+.logo img{width:100%;height:100%;display:block}
+.brand{font-weight:900;font-size:1.2rem;letter-spacing:-.02em}
+.auth-r .logo{background:none}
+/* botões "de apertar" */
+.btn{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;font-weight:800;padding:9px 16px;box-shadow:none;background:var(--surface);transition:transform .08s,border-color .12s,background .12s}
+.btn:hover{background:var(--hover)}
+.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+.btn.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--brand-dark)}
+.btn.primary:hover{background:var(--inv-bg);filter:brightness(1.06);opacity:1}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:active:not(:disabled){transform:none}
+.btn.sm{padding:5px 12px;border-bottom-width:3px;font-size:.84rem}
+.btn.icon{padding:8px}
+input[type=text],input[type=password],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 13px}
+input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;box-shadow:0 0 0 3px var(--ring)}
+/* cartões */
+.card,.stat,.day,.mat-acc{border:2px solid var(--line);border-radius:var(--r);box-shadow:none;background:var(--surface)}
+.modal.card{border-radius:22px}
+.pill{border-radius:999px;font-weight:800}
+/* menu lateral e barra de baixo */
+.side{background:var(--surface);border-right:2px solid var(--line);padding:16px 12px}
+.nav-sec{font-weight:800;letter-spacing:.07em}
+.nav a{border-radius:14px;font-weight:800;padding:9px 12px;border:2px solid transparent}
+.nav a.on{background:var(--brand-soft);color:var(--inv-bg);border-color:color-mix(in srgb,var(--inv-bg) 35%,transparent)}
+.nav a.on svg{color:var(--inv-bg)}
+.mini-pomo{background:var(--inv-bg);border-radius:14px}
+.tabbar{border-top:2px solid var(--line);background:var(--surface)}
+.tabbar .on,.tabbar a.on,.tabbar button.on{color:var(--inv-bg)}
+.topbar-m{background:var(--surface);border-bottom:2px solid var(--line)}
+.tabs button{font-weight:800}
+.tabs button.on{border-bottom:3px solid var(--inv-bg);color:var(--inv-bg)}
+/* barras e anéis */
+.prog{height:12px;border-radius:999px;background:var(--sunken)}
+.prog i{border-radius:999px;background:var(--inv-bg)}
+.ring .fgc{stroke:var(--inv-bg)}
+.page-h h1{background:none;-webkit-text-fill-color:currentColor}
+::selection{background:color-mix(in srgb,var(--inv-bg) 25%,transparent)}
+
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=6.8">
+<link rel="stylesheet" href="css/componentes.css?v=7.0">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
 <script src="js/idiomas/conteudoFrances.js?v=2.9"></script>
 <script src="js/componentes/PatchNotesModal.js?v=2.4"></script>
-<script src="js/componentes/FloatingTimer.js?v=3.6"></script>
-<script src="js/componentes/ExercicioIdioma.js?v=3.0"></script>
+<script src="js/componentes/FloatingTimer.js?v=5.6"></script>
+<script src="js/componentes/ExercicioIdioma.js?v=5.0"></script>
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
-<script src="js/componentes/IdiomasView.js?v=3.0"></script>
+<script src="js/componentes/IdiomasView.js?v=5.0"></script>
 <script src="js/componentes/Simulados.js?v=1.4"></script>
-<script src="js/componentes/Missoes.js?v=1.9"></script>
-<script src="js/componentes/Trilha.js?v=2.0"></script>
+<script src="js/componentes/Provas.js?v=1.1"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
-<script src="js/componentes/Estante.js?v=3.9"></script>
-<script src="js/componentes/Pro.js?v=3.1"></script>
+<script src="js/componentes/Estante.js?v=5.9"></script>
+<script src="js/componentes/Pro.js?v=5.1"></script>
 </head><body>
-<noscript><div style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h1>Logic Academy</h1><p>Organizador de estudos: plano semanal automático, pomodoro, banco com <!--resumo:marketing-->mais de 11 mil<!--/resumo:marketing--> questões oficiais com gabarito (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR<!--/resumo:provas-->), simulados, revisões programadas e flashcards. Ative o JavaScript para usar o app.</p><p><a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p></div></noscript><div id="root"></div>
+<noscript><div style="max-width:760px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif"><h1>Papiro</h1><p>Organizador de estudos: plano semanal automático, pomodoro, banco com <!--resumo:marketing-->mais de 11 mil<!--/resumo:marketing--> questões oficiais com gabarito (<!--resumo:provas-->ENEM, PAS, PISM, ENCCEJA, EsPCEx, EFOMM, Escola Naval, EPCAR, AFA, Colégio Naval, ESA e EEAR<!--/resumo:provas-->), simulados, revisões programadas e flashcards. Ative o JavaScript para usar o app.</p><p><a href="guias/">Guias de estudo</a> · <a href="banco-de-questoes.html">Banco de questões</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a> · <a href="contato.html">Contato</a></p></div></noscript><div id="root"></div>
 
 <script>
 (function(){
@@ -1400,7 +1430,7 @@ const I={
 Object.assign(I,{flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',biblio:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.3-1 3.2 14.8-3.3 1z"/>'});
 const ico=(n,cls)=>`<svg class="i ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const DIF_NOMES=["Muito fácil","Fácil","Média","Difícil","Muito difícil"],DOM_NOMES=["Não sei nada","Sei pouco","Razoável","Sei bem","Domino"];
-const LOGO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14h10"/><path d="M12 5h5v5"/></svg>`;
+const LOGO=`<img src="icones/icone-192.png?v=5" alt="" width="32" height="32" decoding="async">`;
 
 /* ================= Estado ================= */
 const STANDALONE=!(window.claude&&window.claude.use);
@@ -1559,10 +1589,10 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
   $("#root").innerHTML=`
   <div class="auth">
     <section class="auth-l">
-      <div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div>
+      <div class="brand"><span class="logo">${LOGO}</span>Papiro</div>
       <div class="stack sm auth-hero">
         <h1>Sua aprovação começa aqui.</h1>
-        <p class="muted" style="font-size:1.02rem;max-width:50ch">Missões ENEM, PISM 1, Escola Naval e EFOMM com trilha do ano inteiro, ${BANCO_MKT} questões oficiais com gabarito, simulados, plano semanal automático e pomodoro.</p>
+        <p class="muted" style="font-size:1.02rem;max-width:50ch">${BANCO_MKT} questões oficiais com gabarito, o raio-x do que mais cai em cada prova, simulados, plano semanal automático e cronômetro para estudar com foco.</p>
         <div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>
         <div class="row" style="gap:8px;flex-wrap:wrap">${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}${APP_LOCAL?"":`<a class="btn" href="amostra">Testar 10 questões grátis</a>`}</div>
       </div>
@@ -1588,14 +1618,14 @@ function renderLogin(erro){document.body.classList.remove("menu-aberto");
     </section>
     <aside class="auth-r">
       <div class="brand"><span class="logo">${LOGO}</span></div>
-      ${[["target","Missões ENEM, PISM 1, Escola Naval e EFOMM","Trilha do ano inteiro e da reta final, raio-x do que mais cai e banco só com questões da prova."],
+      ${[["target","Raio-x das provas","Pesquise ENEM, EFOMM, Escola Naval, PISM e outras: o que mais cai, provas antigas e insights."],
          ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares (Escola Naval, AFA, EPCAR, EEAR, ESA, Colégio Naval e EFOMM), com gabarito oficial e resolução comentada."],
          ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade, a prioridade e o tempo livre de cada dia."],
          ["timer","Pomodoro, revisões e estatísticas","Cada sessão concluída entra no seu histórico e nas suas estatísticas."],
-         ["book","Inglês, Francês e Biblioteca","Cursos do A1 ao C2, e-books por matéria com sumário inteligente e estante virtual."]]
+         ["book","Biblioteca e flashcards","E-books por matéria com sumário inteligente e cartões de revisão."]]
         .map(([i,t,d])=>`<div class="feat"><span>${ico(i)}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
       <div class="auth-prints"><b>Veja o app por dentro</b><div class="auth-prints-l">${PRINTS_APP.map(([a,t])=>`<figure><img src="img/print-${a}.webp" alt="Tela do app: ${t}" loading="lazy" width="540" height="1169"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
-      ${DEPOIMENTOS.length?`<div class="auth-depo"><b>Quem estuda com o Logic Academy</b>${DEPOIMENTOS.map(d=>`<blockquote><p>“${esc(d.texto)}”</p><cite>${esc(d.nome)}${d.info?` · ${esc(d.info)}`:""}</cite></blockquote>`).join("")}</div>`:""}
+      ${DEPOIMENTOS.length?`<div class="auth-depo"><b>Quem estuda com o Papiro</b>${DEPOIMENTOS.map(d=>`<blockquote><p>“${esc(d.texto)}”</p><cite>${esc(d.nome)}${d.info?` · ${esc(d.info)}`:""}</cite></blockquote>`).join("")}</div>`:""}
       ${GARANTIA_TXT?`<p class="auth-garantia">${ico("check")} ${esc(GARANTIA_TXT)}</p>`:""}
       <nav class="auth-links" aria-label="Páginas do site"><a href="amostra">10 questões grátis</a><a href="guias/">Guias de estudo</a><a href="banco-de-questoes.html">Banco de questões</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav>
       <div class="auth-guias"><b>Guias de estudo</b>${[["como-estudar-para-o-enem","Como estudar para o ENEM"],["competencias-da-redacao-do-enem","As 5 competências da redação"],["cronograma-de-estudos","Como montar um cronograma"],["como-se-preparar-para-o-delf-e-dalf","DELF e DALF: como se preparar"],["como-se-preparar-para-o-cambridge-b2-first","Cambridge B2 First"],["estudo-ativo-e-tecnica-feynman","Estudo ativo e técnica Feynman"]]
@@ -1616,7 +1646,7 @@ const A_ICON=`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor
    (Várias abas no mesmo navegador contam como o mesmo aparelho. O administrador pode usar vários.) */
 function idDoAparelho(){let id="";try{id=localStorage.getItem("la_aparelho")||""}catch(e){}if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem("la_aparelho",id)}catch(e){}}return id}
 function descAparelho(){const u=navigator.userAgent;const so=/Android/.test(u)?"Android":/iPhone|iPad/.test(u)?"iPhone/iPad":/Windows/.test(u)?"Windows":/Mac/.test(u)?"Mac":/Linux/.test(u)?"Linux":"aparelho";
-  const nav=/LogicAcademyApp/.test(u)?"app Logic Academy":/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":/Firefox\//.test(u)?"Firefox":"navegador";return nav+" no "+so}
+  const nav=/LogicAcademyApp/.test(u)?"app Papiro":/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":/Firefox\//.test(u)?"Firefox":"navegador";return nav+" no "+so}
 function iniciarSessaoUnica(){
   if(!FBM()||ehAdmin())return;const eu=idDoAparelho(),ref=meuDoc("sessao");
   ref.set({id:eu,aparelho:descAparelho(),em:firebase.firestore.FieldValue.serverTimestamp()}).catch(e=>console.warn("sessão",e&&e.code));
@@ -1629,10 +1659,10 @@ async function entrar(modo){
     const id=await S.userCap.id();
     if(!id){renderLogin("Não encontramos uma conta conectada. Entre no claude.ai e abra a página de novo, ou continue como visitante.");return}
     S.mode="nuvem";S.uid=id;try{nomeConta=(await S.userCap.me()).name||S.nomeCadastro||""}catch(e){}
-  }else{if(ACESSO_PAGO&&!S.sample){renderLogin("Para usar o Logic Academy, entre com sua conta.");return}S.mode="local";S.uid="local"}
+  }else{if(ACESSO_PAGO&&!S.sample){renderLogin("Para usar o Papiro, entre com sua conta.");return}S.mode="local";S.uid="local"}
   $("#root").innerHTML=`<div class="wizard"><div class="row muted"><span class="spinner"></span>Carregando seus dados…</div></div>`;await catalogoPronto;
   try{[S.perfil,S.plano,S.edital,S.pomoLog,S.revisoes,S.conq]=await Promise.all(["perfil","plano","edital","pomo","revisoes","conquistas"].map(ler));if(!S.revisoes||!Array.isArray(S.revisoes.itens))S.revisoes={itens:[]}}
-  catch(e){S.mode=null;renderLogin(e&&e.code==="sem-internet"?"Sem internet e ainda sem cópia dos seus dados neste aparelho. Abra o Logic Academy uma vez com internet; depois ele funciona sem internet.":"Não foi possível ler seus dados ("+(e&&e.code||"erro")+").");return}
+  catch(e){S.mode=null;renderLogin(e&&e.code==="sem-internet"?"Sem internet e ainda sem cópia dos seus dados neste aparelho. Abra o Papiro uma vez com internet; depois ele funciona sem internet.":"Não foi possível ler seus dados ("+(e&&e.code||"erro")+").");return}
   S.pomoLog=garantirTotais(S.pomoLog&&S.pomoLog.dias?S.pomoLog:{dias:{},sessoes:0});carregarCrono();virarSemana();verificarConquistas(true);if(S.edital&&!Array.isArray(S.edital.materias))S.edital=null;try{atualizarEditalCatalogo()}catch(e){}
   if(S.perfil&&S.perfil.ui)aplicarUI(S.perfil.ui);else if(S.perfil&&S.perfil.tema)aplicarTema(S.perfil.tema);
   if(S.perfil&&S.perfil.pomo)Object.assign(P.dur,S.perfil.pomo);else if(S.perfil)Object.assign(P.dur,{foco:+S.perfil.bloco||50,curta:+S.perfil.pausa||10});P.restante=pomoTotal();carregarPomo();
@@ -1743,7 +1773,7 @@ function renderWizard(){
   const ed=!!S.editar,podeSalvar=d.materias.length>0&&DIAS.some(x=>(+d.horas[x.k]||0)>0);
   $("#root").innerHTML=`
     <div class="wizard stack">
-      <div class="row" style="justify-content:space-between"><div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div>
+      <div class="row" style="justify-content:space-between"><div class="brand"><span class="logo">${LOGO}</span>Papiro</div>
         <button class="btn ghost sm" type="button" data-theme-lbl>${temaBtnHtml()}</button></div>
       ${ed?`<div class="seg ed-abas" role="tablist"><button type="button" data-edpasso="1" class="${st===1?"on":""}">1. Matérias</button><button type="button" data-edpasso="2" class="${st===2?"on":""}">2. Horas da semana</button></div>
       <div><span class="eyebrow">Editar meus estudos</span><h1 style="margin-top:4px">${st===1?"Suas matérias":"Horas da semana"}</h1></div>`:`
@@ -2191,8 +2221,8 @@ function tickPomo(){
   const c=$("#pomo-c");if(c){const L=2*Math.PI*46;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*(1-r/pomoTotal())}
   const pb=$("#pomo-play");if(pb)pb.innerHTML=P.rodando?ico("pause")+"Pausar":ico("play")+(P.restante<pomoTotal()?"Continuar":"Iniciar");
   const mini=$("#mini-pomo");if(mini){mini.hidden=!(P.rodando||P.restante<pomoTotal());mini.innerHTML=`${ico(P.rodando?"timer":"pause")}<div style="min-width:0"><b>${mm}:${ss}</b><div style="font-size:.74rem;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${MODOS[P.modo]}${P.materia?" · "+esc(P.materia):""}</div></div>`}
-  document.title=P.rodando?`${mm}:${ss} · ${MODOS[P.modo]} — Logic Academy`:"Logic Academy";
-  atualizarFlutuante();
+  document.title=P.rodando?`${mm}:${ss} · ${MODOS[P.modo]} — Papiro`:"Papiro";
+  atualizarFlutuante();if(typeof atualizarCartaoTimer==="function")atualizarCartaoTimer();
 }
 function concluirFase(){
   clearInterval(P.tick);P.rodando=false;const eraFoco=P.modo==="foco";
@@ -2254,7 +2284,7 @@ function somPreparar(){try{criarSons();if(!ALARME.destravado&&!ALARME.tocando){c
     if(pr&&pr.then)pr.then(()=>{if(!ALARME.tocando){a.pause();a.currentTime=0}a.muted=false;ALARME.destravado=true}).catch(()=>{a.muted=false});else{a.pause();a.muted=false;ALARME.destravado=true}}}catch(e){}}
 function agendarAlarme(){ // mantém o app acordado enquanto o pomodoro corre
   try{criarSons();const m=ALARME.mudo;if(m.paused){const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{})}
-    if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:`${MODOS[P.modo]} em andamento`,artist:"Logic Academy · pomodoro"})}}catch(e){}}
+    if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:`${MODOS[P.modo]} em andamento`,artist:"Papiro · pomodoro"})}}catch(e){}}
 function cancelarAlarmeAgendado(){try{if(ALARME.mudo&&!ALARME.mudo.paused)ALARME.mudo.pause()}catch(e){}}
 function tocarSomAlarme(arquivo){
   if(arquivo){try{const a=ALARME.extra=ALARME.extra||new Audio();a.src=arquivo;a.loop=true;a.volume=1;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>tocarSomAlarme());return}catch(e){}}
@@ -2275,14 +2305,14 @@ function tocarAlarme(titulo,texto,arquivo){
     <button class="btn primary alarme-parar" type="button" id="alarme-parar">${ico("pause")}Parar alarme</button>
     <p class="small muted" style="margin:0">Sem som? Aumente o volume de <b>mídia</b> do aparelho.</p></div>`;
   document.body.appendChild(el);const b=el.querySelector("#alarme-parar");b.onclick=pararAlarme;setTimeout(()=>b.focus(),50);
-  document.title="⏰ "+titulo+" — Logic Academy";
+  document.title="⏰ "+titulo+" — Papiro";
 }
 function pararAlarme(){
   try{if(ALARME.el){ALARME.el.pause();ALARME.el.currentTime=0}}catch(e){}
   try{if(ALARME.extra){ALARME.extra.pause();ALARME.extra.currentTime=0}}catch(e){}
   (ALARME.wa||[]).forEach(o=>{try{o.stop()}catch(e){}});ALARME.wa=[];
   ALARME.tocando=false;clearInterval(ALARME.vib);clearTimeout(ALARME.fimAuto);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
-  document.querySelectorAll(".alarme").forEach(x=>x.remove());if(!P.rodando&&!C.rodando)document.title="Logic Academy";
+  document.querySelectorAll(".alarme").forEach(x=>x.remove());if(!P.rodando&&!C.rodando)document.title="Papiro";
 }
 function testarSom(){somPreparar();if(ALARME.tocando){pararAlarme();return}tocarSomAlarme();ALARME.tocando=true;clearTimeout(ALARME.fimAuto);ALARME.fimAuto=setTimeout(pararAlarme,3200);toast("Tocando o alarme por 3 segundos. Se não ouvir, aumente o volume de mídia.")}
 addEventListener("beforeunload",e=>{if(S.mode==="local"&&S.plano){e.preventDefault();e.returnValue=""}});
@@ -2314,7 +2344,7 @@ function finalizarCrono(){const ms=cronoMs();const min=ms/60000;
   C.bloco=null;C.blocoMin=0;zerarCrono();modalSessao(min,mat);if(S.view==="cronometro")renderCronometro()}
 function tickCrono(){
   checarPresenca();const ms=cronoMs(),txt=fmtRelogio(ms);
-  const t=$("#crono-t");if(t)t.textContent=txt;
+  const t=$("#crono-t");if(t)t.textContent=txt;if(typeof atualizarCartaoTimer==="function")atualizarCartaoTimer();
   const b=$("#crono-play");if(b)b.innerHTML=C.rodando?ico("pause")+"Pausar":ico("play")+(ms>0?"Continuar":"Começar");
   const f=$("#crono-fim");if(f)f.disabled=ms<1000;const z=$("#crono-zerar");if(z)z.disabled=ms<1000||C.rodando;
   const st=$("#crono-st");if(st)st.textContent=C.rodando?"Contando…":ms>0?"Pausado":"Pronto para começar";
@@ -2459,9 +2489,9 @@ const appSim={base:IMG_BASE,esc:x=>esc(x),ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac
   /* simulado ↔ banco: as objetivas respondidas entram no banco (última resposta, caderno de erros, estatísticas) de uma vez só */
   registrarVarios:async lista=>{await qbDoc();const q=qbEstado();q.silencio=true;let n=0;try{lista.forEach(([x,k])=>{qbRegistrar(x,k);n++})}finally{q.silencio=false}return n},
   resolucao:x=>({exp:x.exp||"",rv:x.rv||"",url:qbBuscaResolucao(x)}),verVideo:x=>qbVideo(x),
-  irCaderno:p=>abrirCadernoErros(p||""),irBanco:f=>appMissao.irBanco(f),
+  irCaderno:p=>abrirCadernoErros(p||""),irBanco:f=>appProvas.irBanco(f),
   pendentes:async p=>{await qbDoc();return qbMetricas(p||"").pendentes}};
-const appMissao={base:IMG_BASE,esc:x=>esc(x),md:t=>qbMd(t),ler:k=>ler(k),gravar:(k,v)=>gravar(k,v),
+const appProvas={base:IMG_BASE,esc:x=>esc(x),md:t=>qbMd(t),ler:k=>ler(k),gravar:(k,v)=>gravar(k,v),
   /* trilha ↔ banco de questões: as respostas da trilha entram no banco (caderno de erros, estatísticas) e o histórico do banco ordena o treino */
   resolucao:x=>({exp:x.exp||"",rv:x.rv||"",url:qbBuscaResolucao(x)}),verVideo:x=>qbVideo(x),
   registrar:(x,k)=>{qbDoc().then(()=>qbRegistrar(x,k)).catch(e=>console.warn("registrar resposta",e))},historico:()=>qbDoc().then(d=>d.r||{}),
@@ -2469,9 +2499,9 @@ const appMissao={base:IMG_BASE,esc:x=>esc(x),md:t=>qbMd(t),ler:k=>ler(k),gravar:
   desempenho:async(prova,filtro)=>{await qbDoc();const q=qbEstado(),d=q.doc,out={};await Promise.all(QB_AREAS.map(([a])=>qbCarregar(a,[prova]).catch(()=>[])));
     QB_AREAS.forEach(([a])=>(q.arq[prova+"-"+a]||[]).forEach(x=>{if(filtro&&!filtro(x))return;const o=out[x.m+"|"+x.t]=out[x.m+"|"+x.t]||{f:0,c:0,p:0},r=d.r[x.id];if(r){o.f++;if(r[1])o.c++}if(qbPendente(d,x.id))o.p++}));return out},
   irCaderno:p=>abrirCadernoErros(p||""),
-  irLivro:(id,p)=>{window.__bibAbrir={id,p};go("biblioteca")},irSimulados:()=>go("simulados"),missaoAtiva:prog=>{MSY.prog=prog;const a=prog&&prog._ativa;if(a&&MIS_INFO[a.m]&&!MSY.trilhas[a.m])missaoSyncCarregar()},etapaConcluida:info=>etapaConcluidaNaTrilha(info),ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac)=>pageHead(t,sub,ac),toast:m=>toast(m),
-  irBanco:f=>{const q=qbEstado();if(S.rolagem)delete S.rolagem.questoes;Object.assign(q.f,{prova:"",area:"",m:"",t:"",ano:"",sit:"",busca:"",edital:false,nivel:0,mo:""},f);if(f.m)q.f.area={mat:"matematica",fis:"natureza",qui:"natureza",bio:"natureza",his:"humanas",geo:"humanas",fil:"humanas",soc:"humanas",por:"linguagens",lit:"linguagens",art:"linguagens",edf:"linguagens",tic:"linguagens",ing:"linguagens",esp:"linguagens"}[f.m]||"";q.tudo=!f.m&&!f.t&&!f.ano;q.sel=null;q.lim=QB_POR_PAGINA;go("questoes")}};
-function renderMissoes(){if(!window.LAComp||!LAComp.Missoes){$("#main").innerHTML=`<div class="page">${pageHead("Missões")}<div class="card"><p>Não foi possível carregar. Atualize a página.</p></div></div>`;return}LAComp.Missoes.render($("#main"),appMissao)}
+  irSimulados:()=>go("simulados"),ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac)=>pageHead(t,sub,ac),toast:m=>toast(m),
+  irBanco:f=>{const q=qbEstado();if(S.rolagem)delete S.rolagem.questoes;Object.assign(q.f,{prova:"",area:"",m:"",t:"",ano:"",sit:"",busca:"",edital:false,nivel:0,mo:"",et:""},f);if(f.m)q.f.area={mat:"matematica",fis:"natureza",qui:"natureza",bio:"natureza",his:"humanas",geo:"humanas",fil:"humanas",soc:"humanas",por:"linguagens",lit:"linguagens",art:"linguagens",edf:"linguagens",tic:"linguagens",ing:"linguagens",esp:"linguagens"}[f.m]||"";q.tudo=!f.m&&!f.t&&!f.ano;q.sel=null;q.lim=QB_POR_PAGINA;go("questoes")}};
+function renderProvas(){if(!window.LAComp||!LAComp.Provas){$("#main").innerHTML=`<div class="page">${pageHead("Provas")}<div class="card"><p>Não foi possível carregar. Atualize a página.</p></div></div>`;return}LAComp.Provas.render($("#main"),appProvas)}
 function renderBiblioteca(){if(!window.LAComp||!LAComp.Biblioteca){$("#main").innerHTML=`<div class="page">${pageHead("Biblioteca")}<div class="card"><p>Não foi possível carregar. Atualize a página.</p></div></div>`;return}LAComp.Biblioteca.render($("#main"),{base:IMG_BASE,app:EH_APP,abrirFora:u=>abrirFora(u),ico:(n,c)=>ico(n,c),esc:x=>esc(x),pageHead:(t,sub,ac)=>pageHead(t,sub,ac)})}
 function renderSimulados(){
   if(!window.LAComp||!LAComp.Simulados){$("#main").innerHTML=`<div class="page">${pageHead("Simulados")}<div class="card"><p>Não foi possível carregar os simulados. Atualize a página.</p></div></div>`;return}
@@ -2486,9 +2516,9 @@ function renderIdiomas(){
   if(!V||!window.FirebaseServiceMock||!window.LA_INGLES){$("#main").innerHTML=`<div class="page">${pageHead("Idiomas")}<div class="card"><p>Não foi possível carregar a aba de idiomas. Atualize a página.</p></div></div>`;return}
   V.render($("#main"),appIdiomas);
 }
-/* ================= Logic Academy Pro ================= */
+/* ================= Papiro Pro ================= */
 // assinaturas/{uid} só é gravada pelo servidor (functions/index.js, depois do pagamento aprovado no Mercado Pago)
-// administrador do Logic Academy (as regras do Firestore conferem o mesmo e-mail, verificado)
+// administrador do Papiro (as regras do Firestore conferem o mesmo e-mail, verificado)
 const ADMIN_EMAIL="gustavodematospk@gmail.com";
 const ehAdmin=()=>{try{const u=FB&&FB.auth&&FB.auth.currentUser;return !!(FBM()&&u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN_EMAIL)}catch(e){return false}};
 const assinaturaAtiva=()=>!!(S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now());
@@ -2497,7 +2527,7 @@ const testeAte=()=>S.teste&&S.teste.inicio?tsMs(S.teste.inicio)+3*864e5:0;
 // o Pro foi desligado pelo dono: tudo liberado para todos (para religar, troque para true)
 const PRO_LIGADO=false;
 const ehPro=()=>!PRO_LIGADO||ehAdmin()||assinaturaAtiva()||testeAte()>Date.now();
-/* ===== Acesso pago: para usar o Logic Academy é preciso a assinatura mensal (R$ 10,00, Pix pelo WhatsApp, liberada no painel de administração).
+/* ===== Acesso pago: para usar o Papiro é preciso a assinatura mensal (R$ 10,00, Pix pelo WhatsApp, liberada no painel de administração).
    Não pagam: o dono (ADMIN_EMAIL) e as contas de ISENTOS. Quem ainda tem Pro ou teste em vigor continua até a data. */
 // número do banco para os textos (gerado por ferramentas/resumo.py a partir de questoes/resumo.json; nunca arredonda para cima)
 const BANCO_MKT="mais de 11 mil";
@@ -2530,11 +2560,11 @@ function renderAssinar(){
   const nome=(S.pub&&S.pub.nome)||(S.perfil&&S.perfil.nome)||"";
   $("#root").innerHTML=`<div class="auth acesso">
     <section class="auth-l">
-      <div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div>
+      <div class="brand"><span class="logo">${LOGO}</span>Papiro</div>
       <div class="stack sm">
         <span class="pill solid" style="align-self:flex-start">Assinatura</span>
         <h1>${venceu?`${nome?esc(nome)+", sua":"Sua"} assinatura venceu`:`${nome?esc(nome)+", falta":"Falta"} só um passo`}</h1>
-        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":"Para usar o Logic Academy, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta."}</p>
+        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":"Para usar o Papiro, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta."}</p>
       </div>
       <div class="card stack acesso-card" style="max-width:440px">
         <div class="acesso-preco"><b>${PRECO_ACESSO}</b><span>/mês</span></div>
@@ -2586,11 +2616,11 @@ async function tentarCupom(cod){
   if(bt)bt.disabled=true;msg("Conferindo o cupom…");
   try{await resgatarCupom(cod);guardarCupomPendente("");msg("Cupom aceito! Liberando seu acesso…");toast("Cupom aceito! Bons estudos. 🎉")}
   catch(e){guardarCupomPendente("");msg(e.message,true);if(bt)bt.disabled=false}}
-const BENEFICIOS_ACESSO=[["target","Missões ENEM, PISM 1, Escola Naval e EFOMM","Trilha do ano inteiro, raio-x do que mais cai e banco só com questões da prova."],
+const BENEFICIOS_ACESSO=[["target","Raio-x das provas","Pesquise a sua prova: o que mais cai, provas antigas e insights, com questões só dela."],
   ["qbank",`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões oficiais`,"ENEM, PISM, PAS, EsPCEx e concursos militares, todas com gabarito oficial e resolução comentada."],
   ["spark","Plano semanal automático","Distribui suas horas por matéria conforme a dificuldade e o tempo livre de cada dia."],
   ["timer","Pomodoro, revisões e estatísticas","Cada sessão entra no seu histórico; o app lembra o que revisar."],
-  ["book","Inglês, Francês e Biblioteca","Cursos completos do A1 ao C2 e e-books por matéria com sumário inteligente."],
+  ["book","Biblioteca e flashcards","E-books por matéria com sumário inteligente e cartões de revisão."],
   ["list","Simulados com cronômetro","Provas oficiais completas do ENEM, da Escola Naval, da EFOMM e do PISM, com resumo no fim e os erros direto no caderno."]];
 const podeTestar=()=>FBM()&&!!S.uid&&S.testeOk===true&&!S.teste&&!(S.pro&&S.pro.ate);
 const TERMOS_TESTE="v1";
@@ -2606,7 +2636,7 @@ function iniciarAssinatura(){
     renderSideUser();LAComp.Pro.anuncios(appPro);if(S.view==="pro")renderPro();if(PRO_LIGADO&&ehPro())linkGrupoWhatsApp().catch(()=>{});verificarAcesso()},e=>{console.warn("teste",e&&e.code);S.testeOk=true}));
   S.unsub.push(S.db.collection("assinaturas").doc(S.uid).onSnapshot(d=>{const antes=eraPro();S.pro=d.exists?d.data():null;
     S.assinCache=!!d.metadata.fromCache&&!d.exists;if(d.exists&&S.pro.ate)try{localStorage.setItem(chaveAcesso(),String(tsMs(S.pro.ate)))}catch(e){}
-    if(!antes&&ehPro()&&S.aguardandoPro){S.aguardandoPro=false;toast("Pagamento aprovado! Seu Logic Academy Pro está ativo. 🎉")}
+    if(!antes&&ehPro()&&S.aguardandoPro){S.aguardandoPro=false;toast("Pagamento aprovado! Seu Papiro Pro está ativo. 🎉")}
     renderSideUser();LAComp.Pro.anuncios(appPro);if(S.view==="pro")renderPro();
     if(ehPro()&&!antes)document.querySelectorAll(".pro-modal").forEach(x=>x.remove());S.assinOk=true;verificarAcesso()},e=>{console.warn("assinatura",e&&e.code);S.assinOk=true;S.assinCache=true;verificarAcesso()}))}
 // pergunta à mentoria no plano grátis: soma 1 no contador do dia (as regras do Firestore recusam a 4ª)
@@ -2642,7 +2672,7 @@ async function linkGrupoWhatsApp(){
 function linkPedidoWhatsApp(plano){
   const n=String(S.numeroPagamento||"").replace(/\D/g,"");if(n.length<12)return null;
   const nome=(S.pub&&S.pub.nome)||(S.perfil&&S.perfil.nome)||"",email=contaEmail();
-  const msg=`Olá! Quero assinar o Logic Academy: plano mensal (${PRECO_ACESSO}).\nNome: ${nome}\nE-mail: ${email}\nCódigo da conta: ${S.uid}`;
+  const msg=`Olá! Quero assinar o Papiro: plano mensal (${PRECO_ACESSO}).\nNome: ${nome}\nE-mail: ${email}\nCódigo da conta: ${S.uid}`;
   return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`}
 async function registrarPedido(plano){
   await S.db.collection("pedidos").doc(S.uid).set({plano,status:"pendente",em:firebase.firestore.FieldValue.serverTimestamp(),
@@ -2654,7 +2684,7 @@ const appPro={esc:x=>esc(x),ico:(n,c)=>ico(n,c),pageHead:(t,sub,ac)=>pageHead(t,
 function renderPro(){LAComp.Pro.render($("#main"),appPro)}
 // volta do Mercado Pago (?pro=ok|pendente|erro)
 (function(){try{const q=new URLSearchParams(location.search),r=q.get("pro");if(!r)return;
-  setTimeout(()=>toast(r==="ok"?"Pagamento recebido! O Pro é liberado em instantes.":r==="pendente"?"Pagamento pendente: o Pro é liberado assim que ele for aprovado.":"O pagamento não foi concluído. Você pode tentar de novo na tela Logic Academy Pro."),1800);
+  setTimeout(()=>toast(r==="ok"?"Pagamento recebido! O Pro é liberado em instantes.":r==="pendente"?"Pagamento pendente: o Pro é liberado assim que ele for aprovado.":"O pagamento não foi concluído. Você pode tentar de novo na tela Papiro Pro."),1800);
   if(r!=="erro")S.aguardandoPro=true;q.delete("pro");q.delete("collection_id");q.delete("collection_status");q.delete("payment_id");q.delete("status");q.delete("external_reference");q.delete("payment_type");q.delete("merchant_order_id");q.delete("preference_id");q.delete("site_id");q.delete("processing_mode");q.delete("merchant_account_id");
   history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(e){}})();
 window.LA_ADS={cliente:"ca-pub-8981341829843809",slots:{inicio:"",estatisticas:""}}; // ids dos blocos de anúncio criados no AdSense
@@ -2769,108 +2799,14 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="3.56";
-window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Logic Academy",itens:[
-  {t:"Questões revisadas 🔎",d:"Revisamos o banco inteiro atrás de questões que citam um texto que não aparecia na tela. Os textos que faltavam agora aparecem junto da questão, textos de Português que estavam por engano em questões de Exatas e Ciências saíram, matérias trocadas foram corrigidas e as poucas questões cujo texto não existe mais ficaram de fora."},
-  {t:"Missão EFOMM 🚢",d:"Nova missão para a Marinha Mercante, com três trilhas (Base sólida, Consolidação EFOMM e Reta final), videoaulas em cada lição, raio-x do que mais cai, insights do edital e o Nivelamento Logic. O banco da EFOMM passou de 178 para 609 questões oficiais, com as provas completas de 2021 a 2026, que também viraram simulados com cronômetro."},
-  {t:"Grupos de estudo de volta 👥",d:"Em Comunidade › Grupos, crie o seu grupo público (qualquer aluno encontra e entra) ou privado (só entra quem tem a senha). Cada grupo tem chat, voz, arquivos e o ranking só da turma. O criador e os administradores apagam mensagens e removem membros, e qualquer membro pode denunciar uma mensagem."},
-  {t:"Cupom de entrada 🎟️",d:"Ganhou um cupom? Digite na hora de criar a conta ou na tela de assinatura e o acesso é liberado na hora, sem precisar pagar."},
-  {t:"Base sólida de verdade nas trilhas 🧱",d:"Nas guias de base (Base sólida da Escola Naval e Guia do ano do ENEM e do PISM), o treino de cada lição agora começa do fundamento: questões oficiais da ENCCEJA, depois de provas mais acessíveis (EPCAR, Colégio Naval, ESA, EEAR, ENEM fácil) e uma de ponte. As questões difíceis da sua prova ficam para a Consolidação e a Reta final (no ENEM e no PISM, a última questão de cada lição já é da prova)."},
-  {t:"Nivelamento Logic 🧭",d:"Opcional, no topo da trilha: 4 questões em cada uma das matérias que mais pesam na sua prova, da mais fácil até uma da prova. No fim você vê o seu nível em cada matéria e pode pular as lições de base que já domina."},
-  {t:"+540 questões da ENCCEJA no banco 📚",d:"Provas oficiais do INEP de 2018, 2019, 2020 e 2022 (Ensino Médio nas 4 áreas e Matemática do Fundamental), com o gabarito oficial. Ótimas para revisar a base: filtre por “ENCCEJA” no banco."},
-  {t:"A semana anda no ritmo da trilha 🔁",d:"Agora a sua semana só passa para o próximo assunto quando você conclui a lição na trilha (60% de acerto no treino). Até lá, os outros blocos da matéria viram revisão e reforço da mesma lição, com os botões “Revisar na trilha” e “Treinar no banco”. Se você ficar alguns dias sem avançar, a semana avisa e leva você direto à lição. Sem missão, o aviso lembra a prova que você escolheu e mostra o bloco de hoje para recomeçar."},
-  {t:"Sua semana ligada à missão 🎯",d:"A missão que você está fazendo agora aparece dentro da sua semana: embaixo de cada bloco de Matemática, Física, Inglês ou Português vem a próxima lição da trilha, com o botão “Fazer na trilha”. Quando você conclui a lição, o bloco do dia é marcado sozinho e o app agenda 3 revisões (amanhã, em 7 e em 30 dias), que aparecem nos dias certos da semana com o botão “Revisar”."},
-  {t:"Teste grátis: 10 questões do ENEM 🎁",d:"Na página inicial, o botão “Testar 10 questões grátis” abre uma amostra sem cadastro: 10 questões oficiais do ENEM de várias matérias e níveis, com correção na hora. Mande para quem ainda não conhece o Logic Academy."},
-  {t:"Melhor no celular 📱",d:"A tela de entrada mostra primeiro o que o app faz e prints reais das telas, com o botão “Criar conta” no topo. Nas páginas do site, o menu cabe numa linha só. No banco, o cartão do caderno de erros não aperta mais o texto."},
-  {t:"Missão Escola Naval mais forte ⚓",d:"O banco da Escola Naval dobrou: agora são 548 questões oficiais, com os dois dias completos de 2017, 2018, 2019, 2020, 2021, 2025 e 2026, todas com o gabarito da cor certa do caderno. Os simulados da aba Simulados também ganharam essas provas inteiras."},
-  {t:"Trilha da EN com dicas de quem passou 🧭",d:"A trilha foi refeita com as dicas de professores, preparatórios e aprovados: redação a cada 2 semanas (nota abaixo de 50 elimina), treino do TAF com os índices do edital, provas oficiais cronometradas, Dinâmica e Geometria analítica, e cada lição diz quanto o assunto pesa na prova. No fim, um checklist do dia da prova. Seu progresso foi mantido."},
-  {t:"Tempo por cima dos apps, novo visual 💊",d:"No app de Android, o tempo por cima dos outros apps virou uma cápsula: anel de progresso, ponto que pulsa enquanto conta, tema claro ou escuro como o do celular. Toque para abrir os botões: pausar, +1 min, modo fantasma (fica transparente), som e esconder. Ela gruda na borda mais próxima e nunca sai da tela. Quando o pomodoro zera, a cápsula pisca em laranja e dá um bipe curto (dá para silenciar)."},
-  {t:"+1 min e modo fantasma no quadro do tempo",d:"O quadro do tempo dentro do app também ganhou o botão +1 min no pomodoro e o modo fantasma, que deixa o quadro transparente até você tocar nele."},
-  {t:"Pomodoro por cima de qualquer app ⏱️",d:"No app de Android (celular e tablet), o tempo do pomodoro e do cronômetro agora fica por cima de qualquer outro app quando você sai do Logic Academy. Dá para arrastar, pausar e continuar, minimizar numa bolinha só com o tempo e esconder. Tocar no tempo volta para o relógio. Na primeira vez, o Android pede a permissão “Sobrepor a outros apps”; o botão de janela no quadro do tempo liga e desliga."},
-  {t:"Simulados do ENEM e da Escola Naval 📝",d:"Agora dá para fazer, com cronômetro, as provas oficiais do ENEM 2024 e 2025 (você escolhe inglês ou espanhol) e da Escola Naval de 2017 a 2026, além do PISM 1. Os erros do simulado vão direto para o Caderno de Erros, e no fim aparece um resumo: acertos, tempo por questão, onde você mais perdeu pontos e o próximo passo."},
-  {t:"Revisão inteligente nas Missões 🎯",d:"Nova aba que junta o que mais cai na prova (raio-x) com o que você mais erra no banco e mostra, em ordem, os assuntos que mais rendem pontos se você revisar agora."},
-  {t:"Números que batem 🔢",d:"Banco, Caderno de Erros e Estatísticas agora contam do mesmo jeito: resolvidas, certas, para corrigir e corrigidas. Botão “Corrigir pendentes agora” no banco e nas estatísticas, já na prova que você está estudando."},
-  {t:"Sem perder o lugar",d:"Abrir o menu, trocar de tela e voltar não leva mais você de volta ao topo nem apaga os filtros. Na trilha, a barra de progresso fica fixa e parada ao rolar. Na triagem, antes de incluir ou substituir a semana você vê quantos blocos entram e quantos saem."},
-  {t:"Melhor no celular e no tablet 📱",d:"As videoaulas da trilha agora rolam normalmente dentro da etapa, e a página de trás fica parada (antes ela rolava sem fim). A Biblioteca cabe na tela do celular, o raio-x e o banco especializado das missões ficaram mais curtos (uma matéria por vez) e a barra do leitor de livros não some mais atrás do topo."},
-  {t:"Resolução comentada em todas as questões 🎓",d:"Depois de responder, aparece a caixa “Resolução comentada”: em centenas de questões já há a resolução em vídeo de um professor para assistir dentro do app; nas demais, um botão abre as resoluções daquela questão no YouTube. E as provas de 2025 e 2026 da Escola Naval ganharam explicação escrita, passo a passo."},
-  {t:"Resolução também na trilha",d:"No treino das Missões, depois de verificar a resposta, dá para ver a explicação ou a resolução em vídeo antes de seguir."},
-  {t:"Videoaulas em cada etapa da trilha ▶️",d:"Nas Missões, cada lição agora tem “Videoaulas recomendadas”: aulas reais de canais especialistas (Universo Narrado, Ferretto, Noslen, Boaro, Química do Monstro e outros), escolhidas pelo assunto e pela prova. Dá para assistir dentro do app e marcar como assistida."},
-  {t:"Trilha e banco de questões conversam",d:"O que você responde na trilha entra no banco de questões, no caderno de erros e nas estatísticas. E o treino da trilha mostra primeiro as questões que você ainda não fez no banco."},
-  {t:"Banco de questões revisado 🔍",d:"Conferimos as mais de 10 mil questões: tiramos cópias repetidas e questões com imagem ou texto faltando, corrigimos textos de apoio trocados e fórmulas (expoentes como 10⁻³ e letras gregas). O filtro de nível agora só aparece nas provas que têm nível."},
-  {t:"Só o que ajuda a estudar ✂️",d:"Tiramos do app o que mais distraía do que ajudava: desafios com XP, molduras e títulos, a aba de idiomas, a estante de anotações e as opções de amigos e ranking do perfil. Ficaram a sua semana, o banco de questões oficiais, as missões, o pomodoro e as ferramentas de prova (simulados, edital, flashcards e biblioteca)."},
-  {t:"Mais simples e direto ao ponto 🎯",d:"O menu agora mostra primeiro o que importa: Início, Minha semana, Banco de questões, Missões e Pomodoro. O resto (simulados, edital, flashcards, biblioteca, idiomas, estatísticas e desafios) fica em Mais ferramentas. Na barra de baixo, Desafios deu lugar a Missões."},
-  {t:"Mais leve e mais seguro",d:"O leitor de PDF só é baixado quando você envia um edital, então o app abre mais rápido. As mensagens diretas saíram do app, para proteger os estudantes mais novos. Quando a IA não está disponível, o app não promete IA: o botão vira “Montar minha semana”."},
-  {t:"Banco com mais de 10 mil questões 📚",d:"Entraram 1.185 questões oficiais de seis concursos militares, cada uma com a imagem da prova e o gabarito oficial: EFOMM (Marinha Mercante, 178), Colégio Naval (225), AFA (292), EPCAR (312), EEAR (84) e ESA (94). Elas já aparecem no filtro de provas do banco, separadas por matéria e assunto. Questões anuladas ficaram de fora."},
-  {t:"Missão Escola Naval ⚓",d:"Nova missão para a Escola Naval (CPAEN), com três trilhas. Base sólida: 12 semanas de ensino médio que sustentam a prova. Consolidação EN: Cálculo, vetores e geometria no espaço, Física de prova e simulados dos dois dias. Reta final: 6 semanas. Tem também o raio-x das provas oficiais de 2017 a 2026, as provas antigas e o banco com 273 questões oficiais e gabarito."},
-  {t:"Aba Insights nas missões 💡",d:"Cada missão ganhou uma aba com o que o edital mais recente, as provas e os preparatórios mostram, com as fontes. No PISM 1 está o formato novo da Resolução 340/2026 (40 objetivas e 16 discursivas, sem língua estrangeira). No ENEM, o aviso do INEP de que a matriz só muda em 2028 e os testlets de 2027. Na Escola Naval, o corte de 50% por matéria, o peso do Cálculo e as regras da redação e do teste físico."},
-  {t:"Widget novo no Android 🔥",d:"O widget da tela inicial ficou com cara de jogo: chama da sequência (acesa quando você já estudou hoje), as bolinhas da semana, barra da meta do dia, uma frase que muda conforme o seu dia e o botão ESTUDAR, que abre direto o próximo bloco. O fundo fica laranja quando a sequência está em risco e verde quando a meta é batida. Tem três tamanhos: segure o widget e estique para ver a versão grande."},
-  {t:"Logic Academy por assinatura",d:"Para usar o Logic Academy agora é preciso a assinatura de R$ 10,00 por mês (Pix pelo WhatsApp, sem renovação automática). Com ela, tudo fica liberado: Missões, banco de questões, plano semanal, idiomas, Biblioteca e comunidade, sem anúncios. A Mentoria com IA saiu do app. Para renovar, vá em Configurações."},
-  {t:"Missão ENEM 🎯 e ENEM 2024 e 2025 no banco",d:"Nova Missão ENEM, com foto, música tema e a mesma fórmula da Missão PISM 1: uma trilha própria pela Matriz de Referência do ENEM (Guia do ano de fevereiro a novembro e Reta final de 6 semanas, começando pelo que mais cai), o raio-x de 17 edições por área, matéria e assunto, as provas antigas e o banco especializado. O banco de questões ganhou as provas do ENEM 2024 e 2025 (caderno azul, com gabarito oficial) e 4 questões antigas que faltavam."},
-  {t:"Trilha da Missão PISM 1 🗺️",d:"Na Missão PISM 1 tem uma trilha para seguir etapa por etapa: o Guia do ano (de fevereiro a novembro, pelo programa oficial) e a Reta final (6 semanas, começando pelo que mais cai). Cada etapa tem o que estudar, atalho para a página do livro e um treino com questões reais do PISM 1. Concluiu? Estrelas, XP, ofensiva de dias seguidos e comemoração!"},
-  {t:"Livros da Biblioteca nos apps 📖",d:"No app de Android e no programa de Windows, os livros da Biblioteca abrem no navegador do aparelho (com sua permissão), já na página do assunto que você tocou."},
-  {t:"Atualização do app mais segura 🔄",d:"Antes de instalar, o app confere se a versão nova pode entrar por cima. Se não puder (app instalado de um arquivo antigo), ele já deixa o app novo na pasta Downloads e guia a troca com um botão para desinstalar o antigo. Em Configurações aparece qual versão do app você tem."},
-  {t:"Biblioteca com 13 livros e sumário inteligente 📚",d:"Os livros didáticos públicos do Paraná para o ensino médio, um por matéria: Matemática, Português e Literatura, Física, Química, Biologia, História, Geografia, Filosofia, Sociologia, Espanhol, Inglês, Arte e Educação Física. Cada capítulo ganhou o nome do assunto que ensina e os subtópicos principais; toque e o livro abre direto na página. A busca também acha assuntos de dentro dos livros."},
-  {t:"Missões e Biblioteca 🎯📚",d:"Nova aba Missões com a Missão PISM 1: foto da UFJF, música tema, raio-x do que mais e do que menos cai (geral e por matéria), provas antigas de 2009 a 2026 e um banco só com as 738 questões do Módulo I, em ordem do que mais cai. Nova aba Biblioteca com prateleiras por matéria para os e-books. O banco também ganhou as provas de 2009 e 2012."},
-  {t:"PISM 1 desde 2010 no banco 📚",d:"Entraram 298 questões do PISM Módulo I das provas de 2010, 2011, 2013, 2014, 2015, 2022, 2024 e do 1º dia de 2026, com gabarito oficial da UFJF, o texto de apoio junto e o assunto de cada uma. Filtre por prova PISM e escolha o ano."},
-  {t:"App se atualiza sozinho 🔄",d:"No Android, “Atualizar agora” baixa e instala a versão nova por cima, dentro do próprio app: sem abrir o navegador e sem deixar arquivo no aparelho. O app de testes virou um app separado (Logic Academy (testes)), para nunca atrapalhar a atualização do oficial."},
-  {t:"Concursos e ENEM com tópicos mais detalhados 🎯",d:"Banco do Brasil com Informática (15 questões) e Vendas e Negociação (15) como no edital da Cesgranrio; Polícia Federal com a Informática de dados (banco de dados, Python, R, aprendizado de máquina); PRF com a Física do edital; ENEM com a Matemática do jeito que a prova cobra."},
-  {t:"Editais conferidos com os oficiais 📋",d:"As provas militares do catálogo agora seguem o conteúdo programático oficial: Escola Naval e EFOMM com Cálculo (limites, derivadas e integrais), vetores e matemática financeira; Colégio Naval com o programa completo de Ciências e Estudos Sociais; ITA, IME, AFA, EEAR, EPCAR e ESA com listas detalhadas. Quem já tinha escolhido a prova recebe os tópicos novos sem perder o que já marcou como estudado."},
-  {t:"App pede para atualizar ao abrir 📲",d:"Quando sai uma versão nova do app, ele mostra uma janela logo ao entrar com o botão para baixar e instalar por cima."},
-  {t:"App de Android com o site dentro 📲",d:"O app agora traz o site inteiro, o banco de questões e os simulados dentro dele: abre rápido, funciona sem internet e usa a mesma conta e os mesmos dados da nuvem. Os lembretes e o widget são do próprio celular, e o app avisa no alto quando houver versão nova."},
-  {t:"Apps com widget e notificações 📲",d:"No Android, o app ganhou um widget para a tela inicial (sequência e próximo bloco) e notificações que chegam mesmo com o app fechado. No Windows, um mini widget por cima das janelas e lembretes o dia todo. E o site e os apps avisam quando há uma versão nova para atualizar."},
-  {t:"Sem internet, já entra logado 📴",d:"Sem internet, o Logic Academy abre direto na sua conta com os dados guardados no aparelho. Em Configurações › Usar sem internet dá para baixar o banco de questões, as imagens e os simulados."},
-  {t:"Funciona sem internet 📴",d:"O site e seus dados ficam guardados no aparelho: dá para estudar sem internet e tudo sincroniza com a nuvem quando a conexão voltar. Nos apps, o banco de questões e as imagens são baixados aos poucos, só no Wi-Fi."},
-  {t:"Apps para Android e Windows 📲",d:"Baixe em Configurações › Aplicativos. Neles, a chamada e a tela compartilhada continuam com o app fechado, e o banco de questões fica guardado no aparelho."},
-  {t:"Uma conta, um aparelho 🔐",d:"Cada conta fica aberta em um aparelho por vez. Se você entrar em outro aparelho, o anterior sai sozinho com um aviso."},
-  {t:"Banco de questões mais rápido ⚡",d:"Agora o banco só baixa as questões do que você escolher (área, matéria, tópico ou prova), e elas ficam guardadas no aparelho, então tudo abre bem mais rápido. E o botão “Abrir caderno” agora leva direto às suas questões, com um botão para voltar ao banco."},
-  {t:"Lembretes de estudo 🔔",d:"Agora o Logic Academy avisa do próximo bloco, quando um bloco atrasa, quanto falta para a meta, quando sua sequência está em risco e sugere “mais um bloco?”. O ícone do app mostra quantos blocos faltam hoje, e segurando o ícone aparecem atalhos para o pomodoro, a semana e mais. Ajuste em Configurações."},
-  {t:"Questões sem enunciado ganham um ✏️",d:"Se a foto tem só uma conta, equação ou reação, a IA escreve um enunciado simples (“Fatore:”, “Resolva:”, “Quanto é:”, “Complete a reação:”), resolve para achar o gabarito e coloca a questão no assunto certo do banco."},
-  {t:"Importar por foto ficou melhor 📷",d:"A IA recorta cada questão da foto e a imagem fica na própria questão (o texto é digitado quando é simples). Questão sem alternativas vira múltipla escolha: a IA resolve e cria a resposta certa entre outras erradas. E ela descobre a matéria e o assunto mesmo quando não há enunciado."},
-  {t:"Novas questões no banco 📚",d:"Chegaram questões de Produtos notáveis e fatoração de concursos (EsPCEx, FAETEC, FGV, Colégio Naval e AFA), com nível, gabarito e explicação. Filtre por “Outras provas (PDF)” ou pelo assunto."},
-  {t:"Matérias da sua semana no cronômetro ⏱️",d:"No cronômetro e no pomodoro, a lista “Estudando agora” mostra só as matérias que estão na sua semana."},
-  {t:"Simulados com figuras 🖼️",d:"As questões dos simulados agora podem ter gráficos, esquemas, mapas e obras de arte, como na prova real, sempre com a fonte. Toque na figura para ampliar."},
-  {t:"Questões importadas mais organizadas 🗂️",d:"Ao importar uma questão por foto, a IA analisa o que a questão cobra e escolhe a matéria e o assunto pela lista oficial do banco. Assim ela aparece certinha nos filtros de matéria e tópico."},
-  {t:"Nova aba: Simulados 📝",d:"O primeiro é o PISM 1: 2 dias, cada um com 20 objetivas e 8 discursivas e 4 horas de prova, no formato e no nível das últimas provas do Módulo I, com questões modificadas das provas anteriores. Tem cronômetro e não dá para sair da aba: se sair, o simulado zera. No fim, as objetivas são corrigidas na hora e as discursivas pela IA."},
-  {t:"Banco de questões alimentado por todos 🤝",d:"As questões que os estudantes importam por foto também entram no Banco de questões para todo mundo (só o texto, sem foto e sem nome), em “Enviadas pelos estudantes”, e continuam lá mesmo se a pessoa apagar do caderno dela. Antes de entrar, a IA confere se a questão já não está no banco, para não repetir."},
-  {t:"Importe suas questões por foto 📷",d:"No Banco de questões, toque em Importar questão e tire uma foto: a IA digita a questão, você confere e ela entra no seu Caderno de questões como resolvida (Banco de questões · Questão nº). Pode mandar quantas fotos quiser, e a foto fica guardada junto com a questão na sua conta (não ocupa espaço no aparelho). Se errou, ela vai para o caderno de erros."},
-  {t:"Até 20 horas por dia ⏱️",d:"Ao montar a semana, cada dia agora vai até 20 horas de estudo. A meta diária também vai até 20 horas."},
-  {t:"Edital lido em segundo plano 🔎",d:"Ao enviar o arquivo, a IA já começa sozinha: primeiro uma triagem rápida (os tópicos aparecem em segundos) e depois a leitura com calma, por partes, que vai ajustando os tópicos e os resumos. Pode ir para o Início ou qualquer outra tela: tudo continua de onde parou."},
-  {t:"Tudo liberado 🎉",d:"O Logic Academy Pro saiu: todos os recursos estão liberados para todo mundo, sem plano e sem limite de perguntas à IA."},
-  {t:"Janelinha do tempo no tablet ⏱️",d:"Com o cronômetro ou o pomodoro rodando, a janelinha com os minutos fica no canto da tela quando você vai para a tela inicial. Se você voltar ao site e ela tiver sumido, o primeiro toque já abre de novo."},
-  {t:"A IA voltou ✨",d:"Mentoria, dicas, leitura de editais e montagem da semana funcionam de novo."},
-  {t:"Tudo na Minha estante 📚",d:"As notas compartilhadas agora ficam na aba 👥 Compartilhadas da Minha estante, junto com os seus arquivos."},
-  {t:"Quadradinho do tempo por cima ⏱️",d:"Ao começar o cronômetro ou o pomodoro, o tempo abre numa janelinha por cima de tudo. Ela continua contando quando você minimiza o navegador ou sai do app, e dá para aumentar ou diminuir."},
-  {t:"Editais e FOAs mais bem lidos 🔎",d:"A IA agora encontra os tópicos centrais e as sequências didáticas e escreve, para cada um, o que vai ser cobrado: **Tópico** (conteúdos, habilidades e exigências). Dá para copiar tudo nesse formato."},
-  {t:"Tempo por cima no iPhone ⏱️",d:"Com o cronômetro ou o pomodoro ligado, toque no botão da janela por cima no quadro do tempo antes de sair do Safari: o tempo continua correndo numa janelinha por cima dos outros apps."},
-  {t:"Notas compartilhadas ao vivo ⚡",d:"Quem está com a nota aberta se conecta direto (o aparelho do autor é a central): você vê o traço do colega enquanto ele escreve, quase sem atraso."},
-  {t:"O app avisa que está aberto 🔔",d:"Fechou o quadro do tempo ou saiu do app? A notificação mostra os minutos estudados, quanto falta no pomodoro ou que a ligação continua ativa."},
-  {t:"Ligação firme em segundo plano 📞",d:"Trocar de app, de aba ou bloquear a tela não derruba mais a chamada no celular, no tablet e no PC."},
-  {t:"Janela por cima também no celular 📱",d:"O tempo e a ligação podem ficar numa janelinha por cima de outros apps no Android e no tablet."},
-  {t:"Notas compartilhadas 👥",d:"Nova aba no menu: crie cadernos para escrever junto com colegas e veja tudo o que cada um escreve na hora. Os convites chegam nas Mensagens e a pessoa escolhe se aceita."},
-  {t:"Compartilhe a tela em qualquer aparelho 📱",d:"Na chamada, toque em compartilhar tela: no celular e no tablet você mostra a tela do Logic Academy, um arquivo da estante ou a câmera de trás; no computador, a tela inteira."},
-  {t:"Escolher pessoas ficou mais fácil 🔎",d:"Quem conversa com você aparece primeiro; é só tocar para marcar uma ou várias pessoas."},
-  {t:"Tempo sempre à vista ⏱️",d:"Com o pomodoro ou o cronômetro ligado, um quadro mostra o tempo por cima de qualquer tela (dá para arrastar). Fechou? Fica uma faixinha no alto. Também dá para abrir uma janela por cima de outros apps e ligar a notificação 🔔 com os minutos."},
-  {t:"Compartilhe seus arquivos 🔗",d:"Na estante, toque em ⋯ › Compartilhar: envie uma cópia pelo WhatsApp ou e-mail, mande para alguém do Logic Academy ou crie um arquivo conjunto em que vocês escrevem juntos e veem as mudanças na hora."},
-  {t:"Dê aulas na chamada 📡",d:"Numa chamada de vídeo, abra um arquivo da estante e toque em Transmitir: todo mundo vê a página e o que você escreve. No computador também dá para mostrar a tela inteira."},
-  {t:"Início de volta, mais bonito 🏠",d:"Suas estatísticas e o plano de hoje voltaram, com um botão novo para começar a estudar."},
-  {t:"Arquivos em tela cheia 🖥️",d:"A folha ocupa a tela toda e as ferramentas ficam numa barra lateral que você esconde e mostra quando quiser. Dá para usar a tela cheia do aparelho e trocar a barra de lado."},
-  {t:"18 canetas ✒️",d:"Esferográfica, gel, caneta fina, tinteiro, caligrafia, pincel, grafites HB, 2B e 6B, lapiseira, lápis de cor, marca-textos (normal, neon, pastel e fino), marcador, giz de cera e aquarela."},
-  {t:"Favoritas e paleta completa 🎨",d:"Salve suas canetas preferidas com cor e espessura: elas ficam na barra lateral. Escolha qualquer cor numa paleta com 60 tons ou no seletor livre."},
-  {t:"Zoom sem piscar 🔍",d:"Aproximar e afastar não recarrega mais a página. A borracha agora também apaga só um pedaço do traço."},
-  {t:"Início mais limpo 🏠",d:"A tela inicial mostra só o próximo bloco do seu plano e o botão para começar a estudar."},
-  {t:"Escreva como num tablet ✍️",d:"Nos arquivos e cadernos da estante, a caneta escreve e o dedo rola a página; dois dedos dão zoom. Tocando de novo na ferramenta, você escolhe espessura e cor. Sem caneta? Ligue “Escrever com o dedo” no menu ⋮."},
-  {t:"Folhas do caderno 📓",d:"Crie e apague folhas pela lixeira de cada folha ou pelo menu ⋮."},
-  {t:"Estante só no seu aparelho 📱",d:"Os arquivos agora ficam guardados só no aparelho, e cabem arquivos de até 200 MB. Para levar a outro aparelho, use ⋯ › “Baixar com anotações” e envie o .laest lá."},
-  {t:"Triagem com a sua prova 🎯",d:"Escolha ENEM, vestibulares, escolas militares, OAB e carreiras do Direito, concursos, idiomas ou o seu curso: a IA monta a semana com as matérias e os tópicos que a prova cobra."},
-  {t:"Conversas mais leves 💬",d:"As mensagens somem em 7 dias. Arquivos de até 100 MB ficam no aparelho de quem recebe e saem do site assim que são baixados."},
-  {t:"Mais privacidade 🔒",d:"Seu tempo de estudo, seu nível e suas conquistas agora ficam visíveis só para você. Grupos, chat global, voz global, amigos e ranking saíram do site; as mensagens privadas entre duas pessoas continuam em Conversas."},
-  {t:"Dica da IA nos exercícios 💡",d:"Travou numa questão de idioma? Toque em “Dica da IA”: ela explica o que você está estudando, o caminho até a resposta e o porquê, sem entregar a resposta. Depois de responder, “Entender com a IA” explica o acerto ou o erro."},
-  {t:"Chegou o curso de Francês 🇫🇷",d:"360 aulas do A1 ao C2 no formato das provas DELF e DALF: Compréhension des écrits, Compréhension de l'oral, Production écrite e Production orale, com um simulado da prova no fim de cada trilha."},
-  {t:"Nivelamento de Francês",d:"Um teste que sobe de nível conforme você acerta, para o curso começar no ponto certo."},
-  {t:"Correção no padrão DELF/DALF",d:"Suas produções escritas e orais em francês são corrigidas pela IA com os critérios da prova, apontando acentos, gênero e os erros mais comuns de brasileiros."},
-  {t:"Troque de idioma quando quiser",d:"Na aba Idiomas, use as abas Inglês e Francês. Nível, meta e progresso ficam guardados em cada idioma."},
-  {t:"Acento conta",d:"Nas questões de escrever, a resposta sem acento é aceita, mas o app avisa a forma certa, porque na prova o acento conta."},
-  {t:"Pro com Inglês e Francês",d:"O Logic Academy Pro (R$ 5,00/mês ou R$ 49,90/ano) libera as 720 aulas dos dois idiomas, a mentoria sem limite e tira os anúncios. Dá para testar 3 dias grátis."}]};
+const APP_VERSAO="4.0";
+window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Papiro",itens:[
+  {t:"Agora é Papiro 🐆",d:"O Logic Academy virou Papiro, com uma pantera estudiosa de mascote. É o mesmo site, com a sua conta, seu plano e seu progresso de sempre."},
+  {t:"Visual novo, mais limpo ✨",d:"Cores claras, cantos arredondados, letras mais fáceis de ler e nada de neon. Fica melhor no celular e no computador."},
+  {t:"Cronômetro no topo do Início ⏱️",d:"Escolha pomodoro ou cronômetro, a matéria e comece a estudar sem sair da tela inicial."},
+  {t:"Nova aba Provas 🔎",d:"Pesquise ENEM, EFOMM, Escola Naval, PISM, EsPCEx e outras provas: o que mais cai, provas antigas, insights do edital e as questões de cada uma. Dá para buscar por ano (ENEM 2019) e por assunto (logaritmos)."},
+  {t:"O que saiu",d:"Para o Papiro ficar mais simples, saíram as trilhas das Missões e os grupos de estudo. O raio-x, os insights e as provas antigas das Missões estão na aba Provas."}
+]};
 function mostrarNovidades(){
   const PN=window.LAComp&&LAComp.PatchNotesModal;if(!PN||!$("#shell"))return;
   // conta nova (ainda não viu o convite do tutorial): não precisa de "o que mudou"
@@ -3223,7 +3159,7 @@ function ligarCartoesGrupo(){
 function denunciarMensagem(g,m){document.querySelectorAll(".modal-bg").forEach(x=>x.remove());const bg=document.createElement("div");bg.className="modal-bg";
   bg.innerHTML=`<form class="card stack modal" role="dialog" aria-modal="true"><h3>Denunciar mensagem</h3><p class="small muted" style="margin:0">De ${esc(nomeDe(m.autor))}: “${esc(String(m.texto||"(arquivo)").slice(0,200))}”</p>
     <div class="field"><label for="dn-mot">O que aconteceu?</label><select id="dn-mot"><option>Ofensa, xingamento ou bullying</option><option>Conteúdo impróprio ou adulto</option><option>Assédio ou pedido de dados pessoais</option><option>Golpe, spam ou propaganda</option><option>Outro motivo</option></select></div>
-    <p class="small muted" style="margin:0">A equipe do Logic Academy vê a denúncia e pode apagar a mensagem ou o grupo. Quem foi denunciado não fica sabendo quem denunciou.</p>
+    <p class="small muted" style="margin:0">A equipe do Papiro vê a denúncia e pode apagar a mensagem ou o grupo. Quem foi denunciado não fica sabendo quem denunciou.</p>
     <div class="row" style="justify-content:flex-end"><button class="btn ghost" type="button" id="dn-x">Cancelar</button><button class="btn primary" type="submit">Enviar denúncia</button></div></form>`;
   document.body.appendChild(bg);const fim=()=>bg.remove();bg.querySelector("#dn-x").onclick=fim;bg.addEventListener("click",e=>{if(e.target===bg)fim()});
   bg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector("[type=submit]");b.disabled=true;
@@ -3263,7 +3199,7 @@ function renderBuscarGruposFB(){
   const gs=Object.values(FBC.grupos).filter(g=>(!b||qbNorm(g.nome+" "+(g.desc||"")+" "+(g.bio||"")+" "+nomeDe(g.dono)).includes(b))&&(!filtro||(filtro==="aberto"?!g.temSenha:filtro==="senha"?g.temSenha:!FBC.meus[g.id])))
     .sort((x,y)=>(!!FBC.meus[x.id]-!!FBC.meus[y.id])||(y.criadoEm||0)-(x.criadoEm||0));
   $("#main").innerHTML=`<div class="page">
-    ${pageHead("Buscar grupos",`${Object.keys(FBC.grupos).length} grupos no Logic Academy. Encontre um grupo da sua prova, escola ou matéria.`,`<button class="btn" type="button" data-link="grupos">${ico("users")}Meus grupos</button>`)}
+    ${pageHead("Buscar grupos",`${Object.keys(FBC.grupos).length} grupos no Papiro. Encontre um grupo da sua prova, escola ou matéria.`,`<button class="btn" type="button" data-link="grupos">${ico("users")}Meus grupos</button>`)}
     <div class="card stack sm" style="margin-bottom:16px">
       <div class="qb-busca">${ico("search")}<input id="gb-busca" type="search" placeholder="Nome do grupo, prova, escola ou criador" value="${esc(FBC.busca||"")}" aria-label="Buscar grupos"></div>
       <div class="qb-chips">${[["","Todos"],["fora","Que não participo"],["aberto","Públicos"],["senha","Privados"]].map(([k,n])=>`<button type="button" class="qb-chip ${filtro===k?"on":""}" data-gfiltro="${k}">${n}</button>`).join("")}</div>
@@ -3913,7 +3849,7 @@ function qbLista(){
   const q=qbEstado(),f=q.f,doc=q.doc||{r:{},s:{},e:{}};if(!qbEscolheu(f))return [];
   const areas=f.area?[f.area]:QB_AREAS.map(a=>a[0]);let l=qbMinhas().concat(qbComunidade()).filter(x=>!f.area||x.area===f.area);areas.forEach(a=>{if(q.dados[a])l=l.concat(q.dados[a])});
   const ed=f.edital?qbTopicosEdital():null,b=qbNorm(f.busca).trim();
-  return l.filter(x=>(!f.prova||qbProva(x)===f.prova)&&(!f.nivel||x.d===f.nivel)&&(!f.m||x.m===f.m)&&(!f.mo||x.mo===f.mo)&&(!f.t||x.t===f.t)&&(!f.ano||x.ano===+f.ano)&&(!ed||ed.has(qbNorm(x.t)))
+  return l.filter(x=>(!f.prova||qbProva(x)===f.prova)&&(!f.nivel||x.d===f.nivel)&&(!f.m||x.m===f.m)&&(!f.mo||x.mo===f.mo)&&(!f.et||x.et===+f.et)&&(!f.t||x.t===f.t)&&(!f.ano||x.ano===+f.ano)&&(!ed||ed.has(qbNorm(x.t)))
     &&(!f.sit||x.id===q.sel||(f.sit==="nao"&&!doc.r[x.id])||(f.sit==="erradas"&&qbPendente(doc,x.id))||(f.sit==="corrigidas"&&qbCorrigida(doc,x.id))||(f.sit==="certas"&&doc.r[x.id]&&doc.r[x.id][1])||(f.sit==="salvas"&&doc.s[x.id]))
     &&(!b||qbNorm(x.c+" "+x.i+" "+(x.b||"")+" "+x.a.map(a=>a[0]).join(" ")+" "+x.t+" "+(x.p||"enem")).includes(b)||String(x.ano)===b))}
 const qbRotulo=x=>x.p==="outras"?`${x.banca||"Concurso"}${x.ano?" "+x.ano:""}${x.adapt?" (adaptada)":""}`:x.p==="minhas"||x.p==="comunidade"?"Banco de questões":x.p==="espcex"?`EsPCEx ${x.ano}`:x.p==="en"?`Escola Naval ${x.ano}`:x.p==="efomm"?`EFOMM ${x.ano}`:x.p==="afa"?`AFA ${x.ano}`:x.p==="epcar"?`EPCAR ${x.ano}`:x.p==="eear"?`EEAR ${x.ano}`:x.p==="esa"?`ESA ${x.ano}`:x.p==="encceja"?`ENCCEJA ${x.ano} · ${x.nv==="EF"?"Fundamental":"Médio"}`:x.p==="cn"?`Colégio Naval ${x.ano}`:x.p==="pism"?`PISM ${x.ano} · Módulo ${x.mo}`:x.p==="pas"?`PAS ${x.ano} · ${x.et}ª etapa`:`ENEM ${x.ano}`;
@@ -3965,7 +3901,8 @@ function qbTela(){
         ${S.edital?`<label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" class="tg" id="qb-ed" ${f.edital?"checked":""}><span>Só tópicos da minha prova (${esc(S.edital.nome||"edital")})</span></label>`:`<span class="small muted">Escaneie um edital para filtrar pelos tópicos da sua prova.</span>`}
         ${filtrosAtivos?`<button class="btn ghost sm" type="button" id="qb-limpar">Limpar filtros</button>`:""}
       </div>
-      ${f.mo?`<div class="row small qb-mo" style="gap:8px;align-items:center"><span class="qb-chip on">🎯 Só PISM Módulo ${esc(f.mo)} (Missão PISM 1)</span><button class="btn ghost sm" type="button" id="qb-mo-x">Ver todos os módulos</button></div>`:""}
+      ${f.mo?`<div class="row small qb-mo" style="gap:8px;align-items:center"><span class="qb-chip on">🎯 Só PISM Módulo ${esc(f.mo)}</span><button class="btn ghost sm" type="button" id="qb-mo-x">Ver todos os módulos</button></div>`:""}
+      ${f.et?`<div class="row small qb-mo" style="gap:8px;align-items:center"><span class="qb-chip on">🎯 Só PAS etapa ${esc(f.et)}</span><button class="btn ghost sm" type="button" id="qb-et-x">Ver todas as etapas</button></div>`:""}
     </div>
     <div class="qb-cols">
       <section class="qb-lista" aria-label="Lista de questões">
@@ -4016,7 +3953,7 @@ function qbDetalhe(x,lista){
       const cls=[sel===k?"on":"",resp&&k===x.r?"certa":"",resp&&sel===k&&k!==x.r?"errada":"",corte[k]?"cortada":""].join(" ");
       return `<div class="qb-alt ${cls}"><button type="button" class="qb-alt-b" role="radio" aria-checked="${sel===k}" data-qalt="${k}" ${resp?"disabled":""}><span class="qb-l">${L}</span><span class="qb-at">${img?`<img src="${esc(img)}" alt="Alternativa ${L}" loading="lazy">`:""}${t?qbMd(t):""}</span></button>
         ${resp?"":`<button type="button" class="btn icon ghost sm qb-cut" data-qcut="${k}" title="Riscar alternativa ${L}" aria-label="Riscar alternativa ${L}" ${x.ce?"hidden":""}>${ico("cut")}</button>`}</div>`}).join("")}</div>
-    ${resp?`<div class="qb-resultado ${sel===x.r?"ok":"no"}">${sel===x.r?"<b>Você acertou!</b>":`<b>Resposta correta: ${qbLNome(x,x.r)}</b>${sel!=null?` · você marcou ${qbLNome(x,sel)}.`:"."}`} <span class="small">${x.gf==="resolvido"?"Gabarito resolvido pelo Logic Academy (a prova não trazia gabarito).":QB_FONTE_GAB[qbProva(x)]}</span>${x.exp?`<div class="qb-exp small"><b>Explicação:</b> ${qbMd(x.exp)}</div>`:""}${qbResolucaoHtml(x)}
+    ${resp?`<div class="qb-resultado ${sel===x.r?"ok":"no"}">${sel===x.r?"<b>Você acertou!</b>":`<b>Resposta correta: ${qbLNome(x,x.r)}</b>${sel!=null?` · você marcou ${qbLNome(x,sel)}.`:"."}`} <span class="small">${x.gf==="resolvido"?"Gabarito resolvido pelo Papiro (a prova não trazia gabarito).":QB_FONTE_GAB[qbProva(x)]}</span>${x.exp?`<div class="qb-exp small"><b>Explicação:</b> ${qbMd(x.exp)}</div>`:""}${qbResolucaoHtml(x)}
       ${sel!==x.r?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" type="button" id="qb-corrigir">${ico("repeat")}Tentar de novo</button></div>`:""}</div>`:""}
     <div class="row qb-acoes">
       <button class="btn sm ghost" type="button" id="qb-ant" ${i<=0?"disabled":""}>${ico("back")}Anterior</button>
@@ -4060,8 +3997,8 @@ function qbLigar(lista){
   $$(".qb-escolha [data-qarea]").forEach(b=>b.onclick=()=>{f.area=b.dataset.qarea;q.lim=QB_POR_PAGINA;q.sel=null;renderQuestoes()});
   $("#qb-sit").onchange=e=>{f.sit=e.target.value;q.lim=QB_POR_PAGINA;qbAtualizar()};
   const ed=$("#qb-ed");if(ed)ed.onchange=()=>{f.edital=ed.checked;q.lim=QB_POR_PAGINA;qbAtualizar()};
-  const mx=$("#qb-mo-x");if(mx)mx.onclick=()=>{f.mo="";q.lim=QB_POR_PAGINA;renderQuestoes()};
-  const lp=$("#qb-limpar");if(lp)lp.onclick=()=>{Object.assign(f,{prova:"",area:"",m:"",t:"",ano:"",sit:"",busca:"",edital:false,nivel:0,mo:""});q.tudo=false;q.lim=QB_POR_PAGINA;renderQuestoes()};
+  const mx=$("#qb-mo-x");if(mx)mx.onclick=()=>{f.mo="";q.lim=QB_POR_PAGINA;renderQuestoes()};const ex=$("#qb-et-x");if(ex)ex.onclick=()=>{f.et="";q.lim=QB_POR_PAGINA;renderQuestoes()};
+  const lp=$("#qb-limpar");if(lp)lp.onclick=()=>{Object.assign(f,{prova:"",area:"",m:"",t:"",ano:"",sit:"",busca:"",edital:false,nivel:0,mo:"",et:""});q.tudo=false;q.lim=QB_POR_PAGINA;renderQuestoes()};
   $$("[data-qnivel]").forEach(b=>b.onclick=()=>{f.nivel=+b.dataset.qnivel;q.lim=QB_POR_PAGINA;qbAtualizar()});
   const mais=$("#qb-mais");if(mais)mais.onclick=()=>{q.lim+=QB_POR_PAGINA;const y=scrollY;qbTela();scrollTo(0,y)};
   $$("[data-qsel]").forEach(b=>b.onclick=()=>qbAbrir(b.dataset.qsel));
@@ -4327,7 +4264,7 @@ function qbImportarRevisar(bg,qs){
 async function abrirCadernoErros(prova){const q=qbEstado();if(S.rolagem)delete S.rolagem.questoes;await qbDoc();
   if(typeof prova!=="string"){const pp=qbPendentesPorProva();prova=q.f.prova&&pp[q.f.prova]?q.f.prova:""}
   if(prova==="minhas"||prova==="comunidade"||!QB_NOME_CURTO[prova])prova=prova==="minhas"?"minhas":"";
-  Object.assign(q.f,{prova,area:"",m:"",t:"",ano:"",sit:"erradas",busca:"",edital:false,nivel:0,mo:""});q.sel=null;q.lim=QB_POR_PAGINA;
+  Object.assign(q.f,{prova,area:"",m:"",t:"",ano:"",sit:"erradas",busca:"",edital:false,nivel:0,mo:"",et:""});q.sel=null;q.lim=QB_POR_PAGINA;
   go("questoes");await qbDoc();await Promise.all(QB_AREAS.map(([a])=>qbCarregar(a).catch(()=>{})));if(S.view!=="questoes")return;
   const l=qbLista();if(l.length)qbAbrir(l[0].id);else qbTela()}
 function qbExplicarIA(x,marcada){
@@ -4409,7 +4346,7 @@ async function renderMentoria(){
         <span class="logo" style="width:56px;height:56px;border-radius:14px">${ico("mentor")}</span>
         <span class="pill">Em breve</span>
         ${STANDALONE&&window.MAPA_FIREBASE_CONFIG&&S.mode!=="nuvem"?`<h2>Entre com sua conta para usar a mentoria</h2><p class="muted" style="max-width:56ch">A mentoria com IA conversa com você usando seus dados salvos na nuvem.</p><button class="btn primary" type="button" id="mt-entrar">Sair e entrar com a conta</button>`:`<h2>Esta aba receberá atualizações futuras</h2>`}
-        <p class="muted" style="max-width:56ch">A mentoria vai conversar com você sobre seus estudos usando seus dados do Logic Academy: horas por matéria, desempenho no banco de questões, tópicos da prova e o plano da semana. Ela indicará o que revisar, como ajustar a rotina e quais questões praticar.</p>
+        <p class="muted" style="max-width:56ch">A mentoria vai conversar com você sobre seus estudos usando seus dados do Papiro: horas por matéria, desempenho no banco de questões, tópicos da prova e o plano da semana. Ela indicará o que revisar, como ajustar a rotina e quais questões praticar.</p>
         <div class="sugs" style="justify-content:center">${["Diagnóstico da semana","O que revisar hoje","Plano para a reta final","Análise dos erros","Dicas de método"].map(x=>`<span class="pill">${x}</span>`).join("")}</div>
         <button class="btn" type="button" data-link="questoes">${ico("qbank")}Praticar no banco de questões</button>
       </div></div>`;
@@ -4450,7 +4387,7 @@ function mtFormatar(t){ // markdown simples das respostas: negrito, itálico, t�
 async function mentorEnviar(t){
   const m=S.mentor;if(m.ocupado)return;
   if(!(await usarCotaIA())){LAComp.Pro.paywall(appPro,"mentoria");const i=$("#mt-in");if(i)i.value=t;return}m.msgs.push({r:"user",t});m.ocupado=true;renderMentoria();
-  const sistema=`Você é a mentora de estudos do Logic Academy, um site brasileiro de organização de estudos. Responda em português do Brasil, de forma direta, acolhedora e prática, em no máximo 220 palavras, com listas curtas quando ajudar. Baseie-se nos dados do estudante abaixo; quando faltar informação, diga o que ele pode registrar no site. Pode sugerir abas do site: Minha semana, Pomodoro, Cronômetro, Banco de questões, Tópicos da prova, Desafios, Estatísticas. Não invente datas de provas nem conteúdo de editais.\n\nDADOS DO ESTUDANTE (hoje é ${new Date().toLocaleDateString("pt-BR")}):\n${contextoMentoria()}`;
+  const sistema=`Você é a mentora de estudos do Papiro, um site brasileiro de organização de estudos. Responda em português do Brasil, de forma direta, acolhedora e prática, em no máximo 220 palavras, com listas curtas quando ajudar. Baseie-se nos dados do estudante abaixo; quando faltar informação, diga o que ele pode registrar no site. Pode sugerir abas do site: Minha semana, Pomodoro, Cronômetro, Banco de questões, Tópicos da prova, Desafios, Estatísticas. Não invente datas de provas nem conteúdo de editais.\n\nDADOS DO ESTUDANTE (hoje é ${new Date().toLocaleDateString("pt-BR")}):\n${contextoMentoria()}`;
   const hist=m.msgs.slice(-12).map(x=>({role:x.r==="user"?"user":"assistant",content:x.t}));while(hist.length&&hist[0].role!=="user")hist.shift();
   hist[0]={...hist[0],content:sistema+"\n\nPERGUNTA:\n"+hist[0].content};
   try{
@@ -4591,7 +4528,7 @@ async function vozCamera(){if(!V.canal)return;if(V.vtipo==="cam"){vozDefinirVide
   catch(e){toast(e&&e.name==="NotAllowedError"?"Libere a câmera para o site (no cadeado ao lado do endereço).":"Não foi possível ligar a câmera.")}}
 // compartilhar a tela em qualquer aparelho:
 // - computador (e celulares que deixam): a tela inteira, pelo próprio navegador;
-// - celular e tablet: a tela do Logic Academy (o que a pessoa vê no app vira vídeo), um arquivo da estante ou a câmera de trás
+// - celular e tablet: a tela do Papiro (o que a pessoa vê no app vira vídeo), um arquivo da estante ou a câmera de trás
 async function vozTela(){if(!V.canal)return;if(V.vtipo==="tela"){vozDefinirVideo(null);return}
   const movel=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
   if(!movel&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){
@@ -4604,18 +4541,18 @@ function vozEscolherTela(movel){
   const temTudo=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
   bg.innerHTML=`<div class="card stack modal" role="dialog" aria-modal="true" aria-labelledby="vt-t" style="width:min(460px,100%)"><h3 id="vt-t" style="margin:0">O que você quer mostrar?</h3>
     <div class="opts opts-col">
-      <button type="button" class="opt" data-vt="site"><b>📱 A tela do Logic Academy</b><span>Quem está na chamada vê o que você vê no app: questões, plano, estante… Funciona em celular, tablet e computador.</span></button>
+      <button type="button" class="opt" data-vt="site"><b>📱 A tela do Papiro</b><span>Quem está na chamada vê o que você vê no app: questões, plano, estante… Funciona em celular, tablet e computador.</span></button>
       <button type="button" class="opt" data-vt="arquivo"><b>📑 Um arquivo da estante</b><span>Melhor qualidade para dar aula: a página e tudo o que você escrever com a caneta.</span></button>
       <button type="button" class="opt" data-vt="traseira"><b>📷 A câmera de trás</b><span>Para mostrar um caderno, livro, papel ou lousa.</span></button>
       ${temTudo?`<button type="button" class="opt" data-vt="tudo"><b>🖥️ A tela inteira do aparelho</b><span>${movel?"Alguns celulares e tablets não deixam; se não der, use uma das opções acima.":"Qualquer janela ou a tela inteira."}</span></button>`:""}
     </div>
-    ${movel&&!temTudo?`<p class="small muted" style="margin:0">Os navegadores de celular e tablet não deixam um site gravar outros apps. Por isso o Logic Academy transmite a própria tela dele.</p>`:""}
+    ${movel&&!temTudo?`<p class="small muted" style="margin:0">Os navegadores de celular e tablet não deixam um site gravar outros apps. Por isso o Papiro transmite a própria tela dele.</p>`:""}
     <div class="row" style="justify-content:flex-end"><button class="btn ghost" type="button" data-vt="x">Cancelar</button></div></div>`;
   document.body.appendChild(bg);
   bg.addEventListener("click",async e=>{const b=e.target.closest("[data-vt]");if(e.target!==bg&&!b)return;bg.remove();const x=b&&b.dataset.vt;
     if(x==="site")vozTelaSite();else if(x==="arquivo")vozMostrarArquivo();else if(x==="traseira")vozCameraTraseira();
     else if(x==="tudo"){try{const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:10}},audio:false});const t=st.getVideoTracks()[0];t.contentHint="detail";t.onended=()=>{if(V.video===t)vozDefinirVideo(null)};vozDefinirVideo(t,"tela")}
-      catch(er){if(!er||er.name!=="NotAllowedError")toast("Este aparelho não deixou mostrar a tela inteira. Use “A tela do Logic Academy”.")}}})}
+      catch(er){if(!er||er.name!=="NotAllowedError")toast("Este aparelho não deixou mostrar a tela inteira. Use “A tela do Papiro”.")}}})}
 async function vozCameraTraseira(){
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:15}}});const t=st.getVideoTracks()[0];t.contentHint="detail";t.onended=()=>{if(V.video===t)vozDefinirVideo(null)};vozDefinirVideo(t,"cam")}
   catch(e){toast(e&&e.name==="NotAllowedError"?"Libere a câmera para o site (no cadeado ao lado do endereço).":"Não foi possível ligar a câmera de trás.")}}
@@ -4631,7 +4568,7 @@ async function vozTelaSite(){
   const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
   const st=cv.captureStream?cv.captureStream(4):null,t=st&&st.getVideoTracks()[0];
   if(!t){toast("Este navegador não consegue transmitir a tela do site.");return}
-  t._site=true;t.contentHint="detail";vozDefinirVideo(t,"tela");toast("Transmitindo a tela do Logic Academy. Para parar, toque de novo em compartilhar tela.");
+  t._site=true;t.contentHint="detail";vozDefinirVideo(t,"tela");toast("Transmitindo a tela do Papiro. Para parar, toque de novo em compartilhar tela.");
   const fora=el=>el.id==="voz-palco"||el.id==="mini-voz"||el.id==="voz-flut"||(el.classList&&(el.classList.contains("ft2")||el.classList.contains("ft2-pill")||el.classList.contains("toast")));
   while(t.readyState==="live"&&V.video===t){const t0=Date.now();
     try{
@@ -4678,7 +4615,7 @@ async function vozAbrirPip(auto){
   if("documentPictureInPicture" in window){
     try{if(V.pip&&!V.pip.closed)return;
       const w=await documentPictureInPicture.requestWindow({width:360,height:300});V.pip=w;
-      // leva o visual do site junto (estilos, tema e cor neon)
+      // leva o visual do site junto (estilos e tema)
       [...document.querySelectorAll('style,link[rel="stylesheet"]')].forEach(n=>w.document.head.appendChild(n.cloneNode(true)));
       [...document.documentElement.attributes].forEach(a=>w.document.documentElement.setAttribute(a.name,a.value));
       w.document.body.className="pip-corpo";w.document.title=V.titulo||"Chamada";
@@ -4694,14 +4631,14 @@ async function vozAbrirPip(auto){
 }
 function vozFecharPip(){if(V.pip&&!V.pip.closed)V.pip.close();V.pip=null;if(document.pictureInPictureElement)document.exitPictureInPicture().catch(()=>{})}
 // Chrome abre a janela flutuante sozinho ao trocar de aba quando o site está usando câmera ou microfone
-function vozMidiaSessao(){try{if(!("mediaSession" in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:V.titulo||"Chamada",artist:"Logic Academy"});navigator.mediaSession.playbackState="playing";
+function vozMidiaSessao(){try{if(!("mediaSession" in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:V.titulo||"Chamada",artist:"Papiro"});navigator.mediaSession.playbackState="playing";
   navigator.mediaSession.setActionHandler("enterpictureinpicture",()=>vozAbrirPip(true))}catch(e){}
   try{navigator.mediaSession.setActionHandler("togglemicrophone",()=>vozMudo());navigator.mediaSession.setActionHandler("hangup",()=>vozSair())}catch(e){}}
 // ---- "Você ainda está estudando?": a cada 1 hora na chamada; sem resposta em 5 minutos, a pessoa sai ----
 const VOZ_PERGUNTA=60*60000,VOZ_PRAZO=5*60000;
 function vozConferirAtividade(){if(!V.canal)return;const agora=Date.now();
   if(V.pergunta){if(agora>=V.pergunta){V.pergunta=0;vozFecharAviso();vozSair(true);toast("Você saiu da chamada porque não respondeu se ainda estava estudando.");
-      try{if(window.Notification&&Notification.permission==="granted")new Notification("Logic Academy",{body:"A chamada foi encerrada por inatividade."})}catch(e){}}
+      try{if(window.Notification&&Notification.permission==="granted")new Notification("Papiro",{body:"A chamada foi encerrada por inatividade."})}catch(e){}}
     else vozMostrarAviso();return}
   if(agora-(V.confirmado||agora)>=VOZ_PERGUNTA){V.pergunta=agora+VOZ_PRAZO;vozMostrarAviso(true);
     try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Você ainda está estudando?",{body:"Volte ao site e confirme, ou a chamada termina em 5 minutos.",tag:"la-ativo"})}catch(e){}}}
@@ -4819,7 +4756,7 @@ function chamadaMostrar(d){
   const AC=window.AudioContext||window.webkitAudioContext;
   const tocar=()=>{try{const c=CH.ctx=CH.ctx||new AC(),t=c.currentTime;[0,.25].forEach(o=>{const os=c.createOscillator(),g=c.createGain();os.frequency.value=o?660:880;g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.2,t+o+.03);g.gain.exponentialRampToValueAtTime(.0001,t+o+.22);os.connect(g);g.connect(c.destination);os.start(t+o);os.stop(t+o+.25)})}catch(e){}};
   tocar();CH.toque=setInterval(tocar,1600);
-  if("Notification" in window&&Notification.permission==="granted"&&document.visibilityState!=="visible")try{new Notification("Chamada de vídeo",{body:`${d.nome} está te chamando no Logic Academy`,tag:"chamada"})}catch(e){}
+  if("Notification" in window&&Notification.permission==="granted"&&document.visibilityState!=="visible")try{new Notification("Chamada de vídeo",{body:`${d.nome} está te chamando no Papiro`,tag:"chamada"})}catch(e){}
   setTimeout(()=>{if(CH.rec===d)chamadaFechar()},Math.max(5000,60000-(Date.now()-d.em)));
 }
 function chamadaFechar(){clearInterval(CH.toque);CH.toque=null;CH.rec=null;const m=$("#chamada-in");if(m)m.remove()}
@@ -4980,7 +4917,7 @@ const TUT_PASSOS=[
   {v:"semana",c:"estudos",e:"🗓️",t:"Minha semana",x:"Seu plano de estudos, dia a dia, montado a partir das suas matérias e horários. Arraste o cartão para os lados para ver os outros dias.",d:"Marque um bloco como feito e veja o progresso subir.",a:".dia-card, .week"},
   {v:"questoes",c:"estudos",e:"❓",t:"Banco de questões",x:`${BANCO_MKT[0].toUpperCase()+BANCO_MKT.slice(1)} questões reais com gabarito oficial: ENEM, PISM, PAS e provas militares (Escola Naval, EsPCEx, AFA, EFOMM e outras). Depois de responder, veja a resolução comentada.`,d:"Errou? A questão vai para o <b>caderno de erros</b> e você pode refazer até acertar.",a:".qb-filtros"},
   {v:"estante",c:"estudos",e:"🗂️",t:"Minha estante",x:"Seus arquivos de estudo organizados em categorias que você cria (Matemática, Geografia…). Abra um PDF ou uma foto e escreva por cima com caneta, marca-texto e borracha.",d:"Crie um caderno em branco pautado ou quadriculado para fazer resumos à mão.",a:".est-cats"},
-  {v:"missoes",c:"estudos",e:"🎯",t:"Missões",x:"Uma missão para cada prova (PISM 1, ENEM, Escola Naval, EFOMM): trilha do ano com videoaulas e treinos, raio-x do que mais cai, provas antigas e banco só daquela prova.",d:"Comece pela aba <b>Trilha</b>: cada etapa tem aula em vídeo e questões reais.",a:"#main .card"},
+  {v:"provas",c:"estudos",e:"🔎",t:"Provas",x:"Pesquise qualquer prova: o que mais cai, as provas antigas, os insights do edital e as questões só daquela prova.",d:"Digite o nome da prova (ou um assunto, como logaritmos) na busca.",a:"#main .card, #pr-q"},
   {v:"pomodoro",c:"estudos",e:"🍅",t:"Pomodoro",x:"Foco com tempo marcado e pausa no fim. Cada sessão conta para a sua meta do dia.",d:"Escolha a matéria antes de começar: assim suas estatísticas ficam certinhas.",a:".pomo"},
   {v:"cronometro",c:"estudos",e:"⏱️",t:"Cronômetro",x:"Prefere estudar sem relógio apertando? O cronômetro conta o tempo livremente e você para quando terminar.",d:"Ao finalizar, anote o assunto para agendar revisões em 1, 7 e 30 dias.",a:"#main .card"},
   {v:"desafios",c:"estudos",e:"🏆",t:"Desafios",x:"Missões diárias, semanais e mensais que viram XP, níveis, molduras e títulos para o seu perfil. Estudar vira jogo!",d:"Quando um desafio fica pronto, aparece o botão de resgatar.",a:"#main .card"},
@@ -4997,7 +4934,7 @@ const TUT_PASSOS=[
   {v:"amigos",c:"comunidade",se:()=>!SO_CONVERSA,e:"🫂",t:"Amigos",x:"Veja quem está online, adicione amigos e chame para uma chamada de vídeo de estudo.",d:"A bolinha verde mostra quem está online agora.",a:"#main .card",se:()=>NAV.some(([,i])=>i.some(x=>x[0]==="amigos"))},
   {v:"ranking",c:"comunidade",se:()=>!SO_CONVERSA,e:"🥇",t:"Ranking",x:"Quem mais estudou hoje, na semana e no mês. Uma competição saudável para manter o ritmo.",d:"Um pomodoro já coloca você no ranking de hoje.",a:"#main .card"},
   {v:"perfil",c:"conta",e:"🙋",t:"Meu perfil",x:"Seu nome, sua foto e os dados da sua conta.",d:"Uma foto ajuda a deixar o app com a sua cara.",a:"#main .card"},
-  {v:"aparencia",c:"conta",e:"🎨",t:"Aparência",x:"Deixe o site com a sua cara: tema claro ou escuro, estilo da interface e cor neon.",d:"Teste a cor neon com borda animada.",a:"#main .card"},
+  {v:"aparencia",c:"conta",e:"🎨",t:"Aparência",x:"Deixe o site com a sua cara: tema claro ou escuro, estilo da interface e cor de destaque.",d:"Teste a cor neon com borda animada.",a:"#main .card"},
   {v:"config",c:"conta",e:"⚙️",t:"Configurações",x:"Ajuste suas matérias, horas de estudo e notificações.",d:"Mudou a rotina? Edite as horas e escolha incluir ou substituir na semana.",a:"#main .card"},
   {v:"tutorial",c:"conta",e:"🧭",t:"Tutorial",x:"Aqui no fim do menu fica este tutorial. Volte quando quiser rever alguma parte.",d:"Dá para repetir só um capítulo, sem fazer o tour inteiro.",a:"#main .card"}];
 const TUT={ativo:false,i:0,lista:[]};
@@ -5013,7 +4950,7 @@ function tutPergunta(){const nome=((S.pub&&S.pub.nome)||(S.perfil&&S.perfil.nome
   document.querySelectorAll(".modal-bg").forEach(m=>m.remove());const bg=document.createElement("div");bg.className="modal-bg";
   bg.innerHTML=`<div class="card stack modal tut-boas" role="dialog" aria-modal="true" aria-labelledby="tb-t"><div class="tut-emoji grande" aria-hidden="true">👋</div>
     <h2 id="tb-t">Oi${nome?", "+esc(nome):""}! Quer um tour rápido?</h2>
-    <p class="muted">Em uns 3 minutos você conhece tudo o que o Logic Academy faz: plano de estudos, missões com trilha e videoaulas, banco de questões com resolução, flashcards e muito mais.</p>
+    <p class="muted">Em uns 3 minutos você conhece tudo o que o Papiro faz: cronômetro, plano de estudos, banco de questões com resolução, raio-x das provas, simulados e muito mais.</p>
     <div class="tut-chips">${tutCapsValidas().map(([,n,e])=>`<span class="pill">${e} ${n}</span>`).join("")}</div>
     <div class="stack sm"><button class="btn primary" type="button" data-tb="sim">${ico("play")}Bora, começar o tour!</button><button class="btn ghost" type="button" data-tb="nao">Agora não</button></div>
     <p class="hint">Você pode fazer o tour depois em <b>Tutorial</b>, no fim do menu.</p></div>`;
@@ -5055,13 +4992,13 @@ function tutFim(){const d=tutDados();d.concluido=Date.now();tutSalvar(d);go(TUT.
   const bg=document.createElement("div");bg.className="modal-bg";
   bg.innerHTML=`<div class="tut-confete" aria-hidden="true">${Array.from({length:40},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%7)*.12}s;--c:${["#22e6ff","#ff2ec4","#fbbf24","#34d399","#a78bfa"][i%5]}"></i>`).join("")}</div>
     <div class="card stack modal tut-boas" role="dialog" aria-modal="true" aria-labelledby="tf-t"><div class="tut-emoji grande" aria-hidden="true">🎉</div><h2 id="tf-t">${TUT.cap?"Capítulo concluído!":"Tour concluído!"}</h2>
-    <p class="muted">${TUT.cap?"Agora você domina esta parte do site.":"Agora você conhece o Logic Academy de ponta a ponta. O próximo passo é o mais importante: estudar!"}</p>
+    <p class="muted">${TUT.cap?"Agora você domina esta parte do site.":"Agora você conhece o Papiro de ponta a ponta. O próximo passo é o mais importante: estudar!"}</p>
     <div class="stack sm"><button class="btn primary" type="button" data-tf="estudar">${ico("play")}Começar a estudar agora</button><button class="btn ghost" type="button" data-tf="fechar">Fechar</button></div></div>`;
   document.body.appendChild(bg);setTimeout(()=>bg.querySelector('[data-tf="estudar"]').focus(),50);
   bg.addEventListener("click",e=>{const b=e.target.closest("[data-tf]");if(!b&&e.target!==bg)return;bg.remove();if(b&&b.dataset.tf==="estudar"){go("inicio");setTimeout(()=>iniciarEstudo(null),200)}})}
 function renderTutorial(){
   const d=tutDados(),vis=d.vistos||{},ps=tutPassosValidos(),feitos=ps.filter(p=>vis[p.v]).length;
-  $("#main").innerHTML=`<div class="page">${pageHead("Tutorial","Um tour rápido por tudo o que o Logic Academy faz. Faça completo ou só o capítulo que quiser.")}
+  $("#main").innerHTML=`<div class="page">${pageHead("Tutorial","Um tour rápido por tudo o que o Papiro faz. Faça completo ou só o capítulo que quiser.")}
     <div class="card tut-hero"><div class="tut-emoji grande" aria-hidden="true">🧭</div><div style="flex:1;min-width:0"><h2>${d.concluido?"Quer rever o tour?":"Conheça o site em 3 minutos"}</h2>
       <p class="muted">${ps.length} paradas, uma por área do site. Em cada uma você vê para que ela serve e uma dica para experimentar na hora.</p>
       <div class="prog" style="margin:10px 0 4px"><i style="width:${Math.round(feitos/ps.length*100)}%"></i></div><span class="small muted">${feitos} de ${ps.length} áreas já visitadas no tour</span></div>
@@ -5087,12 +5024,12 @@ function renderTutorial(){
 const TELAS_FORA=new Set(["desafios","idiomas","estante","compartilhadas","pro","mentoria"]);
 /* Grupos de estudo religados a pedido do dono (v3.55): cada pessoa cria o seu, público (aberto) ou privado (com senha), com chat, voz,
    arquivos, ranking da turma e moderação (o criador/admins apagam mensagens e removem membros; qualquer membro pode denunciar uma mensagem). */
-const GRUPOS_LIGADOS=true;
+const GRUPOS_LIGADOS=false;
 const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set((GRUPOS_LIGADOS?[]:["grupos","buscarGrupos"]).concat(["voz","chat","amigos","ranking"]).concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
 const NAV=[
-  ["Estudar",[["inicio","Início","home"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["missoes","Missões","flag"],["pomodoro","Pomodoro","timer"]]],
+  ["Estudar",[["inicio","Início","home"],["pomodoro","Pomodoro","timer"],["cronometro","Cronômetro","watch"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["provas","Provas","search"],["simulados","Simulados","target"]]],
   ["Comunidade",GRUPOS_LIGADOS?[["grupos","Grupos","users"],["buscarGrupos","Buscar grupos","search"]]:[]],
-  ["Mais ferramentas",[["simulados","Simulados","target"],["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["cronometro","Cronômetro","watch"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
+  ["Mais ferramentas",[["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
 ].concat(MENSAGENS_LIGADAS?[["Conversas",[["mensagens","Mensagens","send"]]]]:[]).concat([
   ["Conta",[["perfil","Meu perfil","user"],["aparencia","Aparência","palette"],["config","Configurações","gear"],["admin","Administração","lock"]]],
   ["Ajuda",[["tutorial","Tutorial","bussola"]]]]).map(([sec,its])=>[sec,its.filter(([k])=>!TELAS_FORA.has(k))]).filter(([,its])=>its.length);
@@ -5101,7 +5038,7 @@ function renderShell(){
   <div class="shell ${lateral().rec?"rec":""}" id="shell">
     <div class="overlay" id="ovl"></div>
     <aside class="side" aria-label="Menu">
-      <div class="brand"><span><span class="logo">${LOGO}</span><span class="brand-nm">Logic Academy</span></span><button class="btn icon ghost side-toggle" type="button" id="side-toggle" aria-label="Recolher menu" title="Recolher menu">${ico("panel")}</button></div>
+      <div class="brand"><span><span class="logo">${LOGO}</span><span class="brand-nm">Papiro</span></span><button class="btn icon ghost side-toggle" type="button" id="side-toggle" aria-label="Recolher menu" title="Recolher menu">${ico("panel")}</button></div>
       <div id="mini-pomo" class="mini-pomo" hidden role="button" tabindex="0"></div>
       <div id="mini-crono" class="mini-pomo" hidden role="button" tabindex="0"></div>
       <div id="mini-voz" class="mini-voz" hidden data-voz="abrir" role="button" tabindex="0" aria-label="Abrir canal de voz"></div>
@@ -5113,11 +5050,11 @@ function renderShell(){
       </div>
     </aside>
     <div class="main">
-      <div class="topbar-m"><button class="btn icon ghost" id="menu-btn" type="button" aria-label="Abrir menu">${ico("menu")}</button><div class="brand"><span class="logo">${LOGO}</span>Logic Academy</div></div>
+      <div class="topbar-m"><button class="btn icon ghost" id="menu-btn" type="button" aria-label="Abrir menu">${ico("menu")}</button><div class="brand"><span class="logo">${LOGO}</span>Papiro</div></div>
       <main id="main"></main>
     </div>
     <div id="voz-flut" class="voz-flut mini-voz" hidden data-voz="abrir" role="button" tabindex="0" aria-label="Abrir canal de voz"></div>
-    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["missoes","Missões","flag"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
+    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
   </div>`;
   $$("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go)}));
   $("[data-theme-lbl]").onclick=trocarTema;
@@ -5163,7 +5100,7 @@ function renderSideUser(){
   el.innerHTML=`${S.mode==="nuvem"?avatar(S.uid):`<span class="avatar" aria-hidden="true">${esc(nm[0]||"V").toUpperCase()}</span>`}<div style="min-width:0"><div class="nm">${esc(nm)}${PRO_LIGADO&&S.mode==="nuvem"&&ehPro()?' <span class="pro-tag">PRO</span>':""}</div><div class="sub" title="${esc(contaEmail())}">${S.mode==="nuvem"&&ehAdmin()?"🛡 Administrador":S.mode==="nuvem"?(esc(contaEmail())||"Salvo na nuvem"):"Visitante · nada é salvo"}</div></div>`;
 }
 function progEdital(){if(!S.edital)return 0;const all=S.edital.materias.flatMap(m=>m.topicos);return all.length?Math.round(all.filter(t=>t.feito).length/all.length*100):0}
-function go(v){if(S.view==="simulados"&&v!=="simulados"&&window.LAComp&&LAComp.Simulados&&!LAComp.Simulados.sairPermitido())return;if(v==="pro"&&!PRO_LIGADO||v==="mentoria")v="inicio";if(v==="compartilhadas"){v="estante";if(window.LAComp&&LAComp.Estante&&LAComp.Estante.verComp)LAComp.Estante.verComp()}if(S.view==="missoes"&&v!=="missoes"&&window.LAComp&&LAComp.Missoes)LAComp.Missoes.parar();if(S.view==="biblioteca"&&v!=="biblioteca"&&window.LAComp&&LAComp.Biblioteca&&LAComp.Biblioteca.sair)LAComp.Biblioteca.sair();pararTela();if(S.view==="idiomas"&&v!=="idiomas"&&window.LAComp&&LAComp.IdiomasView)LAComp.IdiomasView.sairDaAba();if((S.view==="estante"||S.view==="compartilhadas")&&v!==S.view&&window.LAComp&&LAComp.Estante)LAComp.Estante.sairDaAba();S.rolagem=S.rolagem||{};if(S.view&&S.view!==v)S.rolagem[S.view]=scrollY;S.view=v;if(v!=="grupos")S.grupoAberto=null;const sh=$("#shell");if(!sh){renderShell();return}fecharMenu();renderView();voltarRolagem(v)}
+function go(v){if(S.view==="simulados"&&v!=="simulados"&&window.LAComp&&LAComp.Simulados&&!LAComp.Simulados.sairPermitido())return;if(v==="pro"&&!PRO_LIGADO||v==="mentoria")v="inicio";if(v==="compartilhadas"){v="estante";if(window.LAComp&&LAComp.Estante&&LAComp.Estante.verComp)LAComp.Estante.verComp()}if(v==="missoes")v="provas";if(S.view==="provas"&&v!=="provas"&&window.LAComp&&LAComp.Provas)LAComp.Provas.sair();if(S.view==="biblioteca"&&v!=="biblioteca"&&window.LAComp&&LAComp.Biblioteca&&LAComp.Biblioteca.sair)LAComp.Biblioteca.sair();pararTela();if(S.view==="idiomas"&&v!=="idiomas"&&window.LAComp&&LAComp.IdiomasView)LAComp.IdiomasView.sairDaAba();if((S.view==="estante"||S.view==="compartilhadas")&&v!==S.view&&window.LAComp&&LAComp.Estante)LAComp.Estante.sairDaAba();S.rolagem=S.rolagem||{};if(S.view&&S.view!==v)S.rolagem[S.view]=scrollY;S.view=v;if(v!=="grupos")S.grupoAberto=null;const sh=$("#shell");if(!sh){renderShell();return}fecharMenu();renderView();voltarRolagem(v)}
 // listas longas lembram onde a pessoa estava ao voltar de outra tela (as que abrem num ponto certo, como a trilha, cuidam disso sozinhas)
 const VOLTA_ROLAGEM=new Set(["questoes","biblioteca","semana","estatisticas","flashcards","topicos"]);
 function voltarRolagem(v){const y=(VOLTA_ROLAGEM.has(v)&&S.rolagem&&S.rolagem[v])||0;scrollTo(0,y);if(y)setTimeout(()=>{if(S.view===v&&Math.abs(scrollY-y)>40)scrollTo(0,y)},400)}
@@ -5171,7 +5108,7 @@ function renderView(){
   $$("[data-go]").forEach(a=>{a.classList.toggle("on",a.dataset.go===S.view);if(a.dataset.go===S.view){const g=a.closest(".nav-grp.fech");if(g){g.classList.remove("fech");g.querySelectorAll("a").forEach(x=>x.removeAttribute("tabindex"));const b=g.previousElementSibling;if(b)b.setAttribute("aria-expanded","true")}}if(a.dataset.go==="topicos"){a.hidden=!S.edital;const b=a.querySelector(".badge");if(S.edital){if(b)b.textContent=progEdital()+"%";else a.insertAdjacentHTML("beforeend",`<span class="badge">${progEdital()}%</span>`)}}});
   if(TELAS_FORA.has(S.view)){S.view="inicio";try{history.replaceState(history.state,"","#inicio")}catch(e){}renderView();return}
   if(SO_CONVERSA&&TELAS_SOCIAIS.has(S.view)){S.view=S.view==="amigos"&&MENSAGENS_LIGADAS?"mensagens":"inicio";try{history.replaceState(history.state,"","#"+S.view)}catch(e){}renderView();return}
-  const f={inicio:renderInicio,semana:renderSemana,pomodoro:renderPomodoro,cronometro:renderCronometro,edital:renderEdital,topicos:renderTopicos,triagemProva:renderTriagemProva,grupos:()=>FBM()?renderGruposFB():renderGrupos(),chat:()=>FBM()?renderChatFB():renderChat(),mensagens:()=>FBM()?renderMensagensFB():(($("#main").innerHTML=bloqueado("Mensagens")),ligarBloqueado()),amigos:()=>FBM()?renderAmigosFB():(($("#main").innerHTML=bloqueado("Amigos")),ligarBloqueado()),voz:renderVoz,buscarGrupos:()=>FBM()?renderBuscarGruposFB():(($("#main").innerHTML=bloqueado("Buscar grupos")),ligarBloqueado()),questoes:renderQuestoes,estante:renderEstante,simulados:renderSimulados,missoes:renderMissoes,biblioteca:renderBiblioteca,compartilhadas:renderCompartilhadas,idiomas:renderIdiomas,pro:renderPro,admin:renderAdmin,flashcards:renderFlashcards,tutorial:renderTutorial,desafios:renderDesafios,aparencia:renderAparencia,estatisticas:renderEstatisticas,ranking:renderRanking,perfil:renderPerfil,config:renderConfig}[S.view]||renderInicio;
+  const f={inicio:renderInicio,semana:renderSemana,pomodoro:renderPomodoro,cronometro:renderCronometro,edital:renderEdital,topicos:renderTopicos,triagemProva:renderTriagemProva,grupos:()=>FBM()?renderGruposFB():renderGrupos(),chat:()=>FBM()?renderChatFB():renderChat(),mensagens:()=>FBM()?renderMensagensFB():(($("#main").innerHTML=bloqueado("Mensagens")),ligarBloqueado()),amigos:()=>FBM()?renderAmigosFB():(($("#main").innerHTML=bloqueado("Amigos")),ligarBloqueado()),voz:renderVoz,buscarGrupos:()=>FBM()?renderBuscarGruposFB():(($("#main").innerHTML=bloqueado("Buscar grupos")),ligarBloqueado()),questoes:renderQuestoes,estante:renderEstante,simulados:renderSimulados,provas:renderProvas,biblioteca:renderBiblioteca,compartilhadas:renderCompartilhadas,idiomas:renderIdiomas,pro:renderPro,admin:renderAdmin,flashcards:renderFlashcards,tutorial:renderTutorial,desafios:renderDesafios,aparencia:renderAparencia,estatisticas:renderEstatisticas,ranking:renderRanking,perfil:renderPerfil,config:renderConfig}[S.view]||renderInicio;
   f();
 }
 const pageHead=(t,sub,acoes)=>`<div class="page-h"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:""}</div>${acoes?`<div class="row">${acoes}</div>`:""}</div>`;
@@ -5250,7 +5187,7 @@ function cartaoHoje(blocos,hojeK){
       <div class="bitem ${b.feito?"done":""}">
         <input class="chk" type="checkbox" ${b.feito?"checked":""} data-chk="${hojeK}|${b.id}" aria-label="Concluir ${esc(b.materia)}">
         <span class="mono small muted tmc">${b.inicio}–${b.fim}</span>
-        <div style="min-width:0"><div class="bt" style="font-weight:600">${esc(b.materia)} <span class="tipo">· ${esc(b.tipo)}</span></div><div class="small muted bt">${esc(tarefaDoBloco(hojeK,b))}</div>${missaoNoBlocoHtml({k:hojeK},b,true)}</div>
+        <div style="min-width:0"><div class="bt" style="font-weight:600">${esc(b.materia)} <span class="tipo">· ${esc(b.tipo)}</span></div><div class="small muted bt">${esc(b.tarefa||"")}</div></div>
         <button class="btn sm" type="button" data-play="${hojeK}|${b.id}" aria-label="Iniciar estudo de ${esc(b.materia)}" ${b.feito?"disabled":""}>${ico("play")}</button>
       </div>`).join("")}</div></details>`:""}
   </div>`}
@@ -5276,15 +5213,9 @@ function renderInicio(){
   $("#main").innerHTML=`<div class="page">
     ${S.mode!=="nuvem"?`<div class="card flat aviso-visit"><span>${ico("user")}<b>Modo visitante:</b> seu plano e seu progresso ficam salvos só neste aparelho.</span><button class="btn sm primary" type="button" id="visit-conta">Criar conta e salvar na nuvem</button></div>`:""}
     ${!EH_APP&&"Notification" in window&&Notification.permission==="default"&&lembPref().ligado&&!lembPref().dispensado?`<div class="card lemb-cartao"><span class="lemb-ic">🔔</span><div style="flex:1;min-width:0"><b>Ligue os lembretes de estudo</b><div class="small muted">Avisamos do próximo bloco, da meta do dia e quando sua sequência estiver em risco.</div></div><div class="row" style="gap:6px"><button class="btn sm primary" type="button" id="lemb-ligar">Ligar</button><button class="btn sm ghost" type="button" id="lemb-agora-nao">Agora não</button></div></div>`:""}
-    <section class="ini-hero2">
-      <div class="ini-hero2-txt"><span class="eyebrow">${DIAS[hi].n}, ${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long"})} · ${esc(descObjetivo(p))}</span>
-        <h1>${saud}${nome?", "+esc(nome):""}</h1>
-        <p class="muted">${P.rodando||C.rodando?"Seu tempo de estudo está contando. Bora continuar!":proxB?`Próximo: <b>${esc(proxB.materia)}</b> · ${esc(proxB.inicio)}–${esc(proxB.fim)}`:blocos.length?"Tudo feito por hoje. Que tal uma revisão? 🎉":"Dia livre no plano: um estudo livre conta tempo do mesmo jeito."}</p></div>
-      <button class="ini-play" type="button" id="ini-pomo" aria-label="${P.rodando||C.rodando?"Continuar estudando":"Começar a estudar"}">
-        <span class="ini-play-c"><span class="ini-play-ic">${ico("play")}</span></span>
-        <span class="ini-play-t"><b>${P.rodando||C.rodando?"Continuar estudando":"Começar a estudar"}</b><small>${proxB&&!(P.rodando||C.rodando)?`${esc(proxB.materia)} · ${proxB.min||P.dur.foco} min`:"Pomodoro ou cronômetro"}</small></span>
-      </button>
-    </section>
+    <div class="ini-head"><span class="eyebrow">${DIAS[hi].n}, ${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}${descObjetivo(p)?" · "+esc(descObjetivo(p)):""}</span>
+      <h1>${saud}${nome?", "+esc(nome):""}</h1></div>
+    ${timerCartaoHtml(blocos,hojeK,proxB)}
     <div class="stats">
       <div class="stat stat-meta">${anelMeta(minutosDia(dataISO()),metaHoje())}<div style="min-width:0"><div class="eyebrow">Meta de hoje</div><div class="v" style="font-size:1.25rem">${fmtH(minutosDia(dataISO()))}</div><div class="s">de ${fmtH(metaHoje())}${minutosDia(dataISO())>=metaHoje()?" · batida!":""}</div></div></div>
       ${tileEstudo7()}
@@ -5301,72 +5232,78 @@ function renderInicio(){
           :`<div class="card stack sm"><h3>Vai fazer uma prova?</h3><p class="small muted">Envie o edital ou escreva o nome da prova para ver os tópicos cobrados, matéria por matéria.</p><button class="btn sm" type="button" data-link="edital">${ico("scan")}Escanear edital</button></div>`}
       </div>
     </div></div>`;
-  $("#ini-pomo").onclick=()=>{if(P.rodando){go("pomodoro");return}if(C.rodando){go("cronometro");return}const prox=blocos.find(b=>!b.feito);iniciarEstudo(prox?hojeK+"|"+prox.id:null)};
+  ligarTimerCartao(blocos,hojeK);
   {const pg=$("#main .page");if(pg){pg.insertAdjacentHTML("beforeend",'<div class="anuncio" data-anuncio="inicio" hidden></div>');LAComp.Pro.anuncios(appPro)}}
   ligarHoje(blocos,hojeK);ligarBlocos();ligarRevisoes(renderInicio);$$("[data-link]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.link)}));
   const vc=$("#visit-conta");if(vc)vc.onclick=()=>sair("criar");
   tutTalvezPerguntar();
 ;ligarCartaoLembretes()}
+
+/* Cartão do cronômetro no topo do Início: escolhe pomodoro ou cronômetro, matéria e tempo, e já começa ali mesmo. */
+const INI={modo:"pomo",min:0,ref:null};
+function timerCartaoHtml(blocos,hojeK,proxB){
+  const pend=blocos.filter(b=>!b.feito);
+  if(INI.ref===null)INI.ref=proxB?hojeK+"|"+proxB.id:"";
+  const bl=INI.ref?acharBloco(INI.ref):null;if(INI.ref&&!bl)INI.ref="";
+  if(!INI.min)INI.min=bl?Math.max(5,Math.min(120,bl.min||P.dur.foco)):(P.dur.foco||25);
+  return `<section class="card ini-timer" id="ini-timer">
+    <div class="it-top"><div class="seg" id="it-modo" role="group"><button type="button" data-m="pomo">Pomodoro</button><button type="button" data-m="crono">Cronômetro</button></div>
+      <select id="it-mat" aria-label="Matéria"><option value="">Estudo livre</option>${pend.map(b=>`<option value="${hojeK}|${b.id}"${INI.ref===hojeK+"|"+b.id?" selected":""}>${esc(b.materia)} · ${b.min||50} min</option>`).join("")}</select></div>
+    <div class="it-rel mono" id="it-t" role="timer" aria-live="off">00:00</div>
+    <div class="it-sub" id="it-sub"></div>
+    <div class="it-chips" id="it-min" role="group" aria-label="Tempo do foco">${[15,25,50,90].map(m=>`<button type="button" data-min="${m}">${m} min</button>`).join("")}</div>
+    <div class="it-acoes"><button class="btn primary it-play" type="button" id="it-play">${ico("play")}Começar</button><button class="btn" type="button" id="it-tela">Abrir tela cheia</button></div>
+  </section>`}
+function atualizarCartaoTimer(){
+  const t=document.getElementById("it-t");if(!t)return;
+  const ativoP=P.rodando||P.restante<pomoTotal(),ms=cronoMs(),ativoC=C.rodando||ms>0;
+  const modo=ativoP?"pomo":ativoC?"crono":INI.modo,ativo=ativoP||ativoC;
+  let txt,rod,sub;
+  if(modo==="pomo"){const r=ativoP?pomoRestante():INI.min*60e3;txt=String(Math.floor(r/60000)).padStart(2,"0")+":"+String(Math.floor(r/1000)%60).padStart(2,"0");rod=P.rodando;
+    sub=ativoP?`${MODOS[P.modo]}${P.materia?" · "+esc(P.materia):""}${P.rodando?"":" · pausado"}`:(INI.ref&&acharBloco(INI.ref)?esc(acharBloco(INI.ref).materia)+" · foco de "+INI.min+" min":"Foco de "+INI.min+" min")}
+  else{txt=fmtRelogio(ms);rod=C.rodando;sub=ativoC?`Cronômetro${C.materia?" · "+esc(C.materia):""}${C.rodando?" · contando":" · pausado"}`:"Conta livre: você para quando terminar"}
+  t.textContent=txt;const su=document.getElementById("it-sub");if(su)su.innerHTML=sub;
+  const pb=document.getElementById("it-play");if(pb){const h=ico(rod?"pause":"play")+(rod?"Pausar":ativo?"Continuar":"Começar");if(pb.dataset.h!==h){pb.innerHTML=h;pb.dataset.h=h}}
+  const card=document.getElementById("ini-timer");if(card)card.classList.toggle("rodando",!!rod);
+  document.querySelectorAll("#it-modo button").forEach(b=>{b.classList.toggle("on",b.dataset.m===modo);b.disabled=ativo&&b.dataset.m!==modo});
+  const ch=document.getElementById("it-min");if(ch){ch.hidden=modo!=="pomo"||ativo;ch.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.min===INI.min))}
+  const ms2=document.getElementById("it-mat");if(ms2)ms2.disabled=ativo;
+}
+function ligarTimerCartao(blocos,hojeK){
+  const q=id=>document.getElementById(id);
+  q("it-modo").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b||b.disabled)return;INI.modo=b.dataset.m;atualizarCartaoTimer()};
+  q("it-min").onclick=e=>{const b=e.target.closest("button[data-min]");if(!b)return;INI.min=+b.dataset.min;atualizarCartaoTimer()};
+  q("it-mat").onchange=e=>{INI.ref=e.target.value;const bl=INI.ref?acharBloco(INI.ref):null;if(bl)INI.min=Math.max(5,Math.min(120,bl.min||INI.min));atualizarCartaoTimer()};
+  q("it-tela").onclick=()=>go(C.rodando||(cronoMs()>0&&!P.rodando)?"cronometro":(P.rodando||P.restante<pomoTotal()||INI.modo==="pomo")?"pomodoro":"cronometro");
+  q("it-play").onclick=()=>{
+    const ativoP=P.rodando||P.restante<pomoTotal(),ativoC=C.rodando||cronoMs()>0,modo=ativoP?"pomo":ativoC?"crono":INI.modo;
+    const bl=INI.ref?acharBloco(INI.ref):null;
+    if(modo==="pomo"){if(P.rodando){pausarPomo();return}if(ativoP){iniciarPomo();return}
+      if(C.rodando){toast("O cronômetro já está contando.");return}
+      if(bl){prepararPomo(INI.ref.split("|")[0],bl)}else{P.bloco=null;P.materia="";P.modo="foco";P.acumulado=0}
+      P.modo="foco";P.dur.foco=INI.min;P.restante=pomoTotal();salvarPomoLocal();iniciarPomo()}
+    else{if(C.rodando){pausarCrono();return}if(ativoC){iniciarCrono();return}
+      if(P.rodando){toast("Já existe um pomodoro rodando.");return}
+      C.materia=bl?bl.materia:"";C.bloco=bl?INI.ref:null;C.blocoMin=bl?Math.max(5,bl.min||INI.min):0;salvarCronoLocal();iniciarCrono()}
+    atualizarCartaoTimer()};
+  atualizarCartaoTimer();
+}
 function acharBloco(ref){const [k,id]=ref.split("|");return (S.plano&&S.plano.semana[k]||[]).find(b=>b.id===id)}
-/* ---- Missão ↔ semana ----
-   A trilha que a pessoa está fazendo (missão + guia, gravada em trilha._ativa) aparece dentro dos blocos da semana:
-   cada bloco de Matemática, Física… mostra a próxima lição daquela matéria. Ao concluir a lição na trilha, o bloco do dia
-   é marcado sozinho e entram 3 revisões com data (amanhã, em 7 e em 30 dias), que aparecem nos dias da semana. */
-const MIS_INFO={pism1:{nome:"Missão PISM 1",dir:"missoes/pism1",banco:{prova:"pism",mo:"I"}},enem:{nome:"Missão ENEM",dir:"missoes/enem",banco:{prova:"enem"}},en:{nome:"Missão Escola Naval",dir:"missoes/en",banco:{prova:"en"}},efomm:{nome:"Missão EFOMM",dir:"missoes/efomm",banco:{prova:"efomm"}}};
-const MSY={prog:null,trilhas:{},carregando:null};
-async function missaoSyncCarregar(){if(MSY.carregando)return MSY.carregando;
-  MSY.carregando=(async()=>{if(!MSY.prog){try{MSY.prog=(await ler("trilha"))||{}}catch(e){MSY.prog={}}}const a=MSY.prog._ativa;
-    if(a&&MIS_INFO[a.m]&&!MSY.trilhas[a.m]){try{const r=await fetch(MIS_INFO[a.m].dir+"/trilha.json");if(r.ok)MSY.trilhas[a.m]=await r.json()}catch(e){}}})();
-  try{await MSY.carregando}finally{MSY.carregando=null}}
-function missaoAtivaInfo(){const a=MSY.prog&&MSY.prog._ativa,t=a&&MSY.trilhas[a.m];if(!a||!t)return null;const g=t.guias.find(x=>x.id===a.g)||t.guias[0];return {m:a.m,g,nome:MIS_INFO[a.m].nome,feitas:(MSY.prog[a.m]||{})[g.id]||{}}}
 // nome da matéria do bloco → código do banco (Matemática → mat; Língua Portuguesa → por…)
 function codMateria(nome){const n=norm(nome||"");if(!n)return "";const al={"lingua portuguesa":"por","portugues":"por","lingua inglesa":"ing","ingles":"ing","lingua espanhola":"esp","espanhol":"esp","literatura":"lit"};
   if(al[n])return al[n];const k=Object.keys(QB_MAT).find(c=>norm(QB_MAT[c])===n);return k||""}
-const mDaEtapa=e=>Array.isArray(e.m)?e.m:[e.m];
-// lições pendentes da trilha ativa, em ordem, só daquela matéria
-function proximasLicoes(cod){const A=missaoAtivaInfo();if(!A||!cod)return [];const out=[];
-  A.g.unidades.forEach(u=>u.etapas.forEach(e=>{if(e.tipo==="licao"&&mDaEtapa(e)[0]===cod&&!A.feitas[e.id])out.push(e)}));return out}
-// a semana segue a trilha: todos os blocos de hoje em diante de uma matéria ficam na MESMA lição (a 1ª pendente da guia)
-// até ela ser concluída na trilha (treino com 60% ou mais). O 1º bloco é "fazer a lição"; os seguintes são reforço
-// (rever a aula e refazer o treino), sem pular para o próximo assunto.
-function licoesDaSemana(){const A=missaoAtivaInfo(),mapa={};if(!A||!S.plano)return mapa;const hi=hojeIdx(),vez={};
-  for(let i=hi;i<7;i++){const x=DIAS[i];(S.plano.semana[x.k]||[]).forEach(b=>{if(b.feito||b.tipo==="simulado")return;const c=codMateria(b.materia);if(!c)return;
-    const e=proximasLicoes(c)[0];if(!e)return;const rep=vez[c]||0;mapa[x.k+"|"+b.id]={e,rep};vez[c]=rep+1})}
-  return mapa}
-// texto da tarefa do bloco: quando a matéria está na trilha, a tarefa é a lição atual (e não o próximo tópico da lista)
-function tarefaDoBloco(k,b){const L=licoesDaSemana()[k+"|"+b.id];if(!L)return b.tarefa||"";const t=`“${L.e.titulo}”`;
-  if(!L.rep)return `Trilha: assistir à aula e fazer o treino de ${t}`;
-  return b.tipo==="exercícios"?`Ainda em ${t}: resolver mais questões desse assunto no banco e refazer o treino da trilha`:`Ainda em ${t}: rever a aula, revisar e refazer o treino até passar (60% de acerto)`}
-function missaoNoBlocoHtml(x,b,editavel){const A=missaoAtivaInfo();if(!A)return "";
-  if(b.feito&&b.missao)return `<span class="blk-mis feito">🎯 ${esc(b.missao.t)} · lição concluída na trilha</span>`;
-  if(!editavel)return "";const L=licoesDaSemana()[x.k+"|"+b.id];if(!L)return "";const e=L.e,ref=`${A.m}|${A.g.id}|${e.id}`;
-  if(!L.rep)return `<span class="blk-mis">🎯 <span><b>${esc(e.titulo)}</b><small>${esc(A.nome)} · ${esc(A.g.nome)}</small></span><button class="btn sm" type="button" data-mis-etapa="${ref}">Fazer na trilha</button></span>`;
-  return `<span class="blk-mis reforco">🔁 <span><b>${esc(e.titulo)}</b><small>Você ainda não passou nesta lição: a semana só segue para o próximo assunto quando você passar no treino.</small></span><span class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" data-mis-etapa="${ref}">Revisar na trilha</button>${(e.t||[]).length?`<button class="btn sm ghost" type="button" data-mis-banco="${ref}">Treinar no banco</button>`:""}</span></span>`}
 /* Aviso de "parado": com missão, quando a pessoa fica DIAS_PARADO dias sem concluir lição na trilha; sem missão,
    quando fica esse tempo sem estudar — aí o aviso fala da prova que ela escolheu na triagem. */
 const DIAS_PARADO=4;
 const diasDesde=iso=>{if(!iso)return null;const a=new Date(String(iso).slice(0,10)+"T12:00"),b=new Date(dataISO()+"T12:00");return Math.round((b-a)/864e5)};
-function primeiraLicaoPendente(A){for(const u of A.g.unidades)for(const e of u.etapas)if(e.tipo==="licao"&&!A.feitas[e.id])return e;return null}
-function avisoParadoHtml(){if(!S.plano)return "";const A=missaoAtivaInfo();
-  if(A){const e=primeiraLicaoPendente(A);if(!e)return "";
-    const ok=Object.values(A.feitas).map(r=>r&&r.d).filter(Boolean).sort().pop(),em=MSY.prog&&MSY.prog._ativa&&MSY.prog._ativa.em;
-    const dias=diasDesde(ok||(em?dataISO(new Date(em)):null));if(dias==null||dias<DIAS_PARADO)return "";
-    return `<div class="card sem-mis sem-parado"><span>⏳</span><div style="min-width:0"><b>Faz ${dias} dias que você não avança na trilha</b><span class="small muted">Você ainda está em <b>${esc(e.titulo)}</b> (${esc(QB_MAT[mDaEtapa(e)[0]]||"")}). Dê uma passada na trilha da ${esc(A.nome)}: reveja a aula e refaça o treino. A semana só segue para o próximo assunto quando você passar.</span></div><button class="btn sm primary" type="button" data-mis-etapa="${A.m}|${A.g.id}|${e.id}">Ir para a trilha</button></div>`}
-  if(!MSY.prog)return "";
+function avisoParadoHtml(){if(!S.plano)return "";
   let ult=null;for(let i=0;i<60;i++){if(minutosDia(diasAtras(i))>0){ult=diasAtras(i);break}}
   DIAS.forEach(x=>(S.plano.semana[x.k]||[]).forEach(b=>{if(b.feito&&b.feitoEm){const d=dataISO(new Date(b.feitoEm));if(!ult||d>ult)ult=d}}));
   const dias=diasDesde(ult||S.plano.criadoEm);if(dias==null||dias<DIAS_PARADO)return "";
-  const p=S.perfil||{},al=alvoPorId(p.alvo),prova=p.nomeProva||(al&&al.nome)||p.detalhe||"",mis=al&&MIS_INFO[al.id]?al.id:"";
+  const p=S.perfil||{},al=alvoPorId(p.alvo),prova=p.nomeProva||(al&&al.nome)||p.detalhe||"",pid=al&&CATALOGO.some(x=>x.id===al.id)?al.id:"";
   const hoje=(S.plano.semana[DIAS[hojeIdx()].k]||[]).find(b=>!b.feito&&b.tipo!=="simulado");
-  return `<div class="card sem-mis sem-parado"><span>⏳</span><div style="min-width:0"><b>Faz ${dias} dias que você não estuda${prova?` para ${esc(prova)}`:""}</b><span class="small muted">${hoje?`Bora voltar hoje: <b>${esc(hoje.materia)}</b> — ${esc(hoje.tarefa||"")}.`:"Bora voltar: escolha um bloco da semana e comece com 25 minutos."}${mis?` A ${esc(MIS_INFO[mis].nome)} tem uma trilha com aulas e treinos só dessa prova: vale começar por ela.`:""}</span></div><span class="row" style="gap:6px;flex-wrap:wrap">${hoje?`<button class="btn sm primary" type="button" data-play="${DIAS[hojeIdx()].k}|${hoje.id}">${ico("play")}Começar agora</button>`:""}${mis?`<button class="btn sm" type="button" data-mis-abrir="${mis}">Abrir a ${esc(MIS_INFO[mis].nome)}</button>`:""}</span></div>`}
-function irEtapaMissao(m,g,e){if(window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(m,g,e);go("missoes")}
-// a trilha avisa aqui quando a pessoa conclui uma lição
-function etapaConcluidaNaTrilha(info){MSY.prog=info.prog;const e=info.e;if(e.tipo!=="licao")return;
-  const cod=mDaEtapa(e)[0],nomeM=QB_MAT[cod]||"";let marcou=null;
-  if(S.plano){const x=DIAS[hojeIdx()];const b=(S.plano.semana[x.k]||[]).find(b=>!b.feito&&codMateria(b.materia)===cod);
-    if(b){b.feito=true;b.feitoEm=Date.now();b.missao={m:info.m,g:info.g,e:e.id,t:e.titulo};marcou=b;gravar("plano",S.plano)}}
-  if(info.primeira)agendarRevisoes(`${e.titulo} (${(MIS_INFO[info.m]||{}).nome||"missão"})`,nomeM,{mis:info.m,ts:e.t,m:cod});
-  setTimeout(()=>toast(marcou?`✅ ${marcou.materia} de hoje marcada como feita${info.primeira?" e revisões agendadas na sua semana":""}.`:info.primeira?"Revisões desta lição agendadas na sua semana.":"Lição refeita."),2600)}
+  return `<div class="card aviso-parado"><span class="ap-ic">⏳</span><div style="min-width:0"><b>Faz ${dias} dias que você não estuda${prova?` para ${esc(prova)}`:""}</b><span class="small muted">${hoje?`Bora voltar hoje: <b>${esc(hoje.materia)}</b>${hoje.tarefa?" — "+esc(hoje.tarefa):""}.`:"Bora voltar: escolha um bloco da semana e comece com 25 minutos."}${pid?` Veja na aba Provas o que mais cai em ${esc(prova)}.`:""}</span></div><span class="row" style="gap:6px;flex-wrap:wrap">${hoje?`<button class="btn sm primary" type="button" data-play="${DIAS[hojeIdx()].k}|${hoje.id}">${ico("play")}Começar agora</button>`:""}${pid?`<button class="btn sm" type="button" data-prova-abrir="${esc(pid)}">Ver a prova</button>`:""}</span></div>`}
+const REV_BANCO={pism1:{prova:"pism",mo:"I"},enem:{prova:"enem"},en:{prova:"en"},efomm:{prova:"efomm"}};
 function marcarBloco(ref,v){const b=acharBloco(ref);if(!b)return;b.feito=v;b.feitoEm=v?Date.now():0;setTimeout(atualizarBadgeDesafios,50);gravar("plano",S.plano);if(["inicio","semana"].includes(S.view))renderView()}
 // "Iniciar": a pessoa escolhe como contar o tempo (pomodoro com pausas ou cronômetro livre)
 function iniciarEstudo(ref){
@@ -5388,15 +5325,10 @@ function prepararPomo(k,b){if(P.rodando)return;P.materia=b.materia;P.bloco=k+"|"
 function ligarBlocos(){
   $$("[data-chk]").forEach(c=>c.addEventListener("change",()=>{if(c.checked){faisca(c);const it=c.closest(".bitem");if(it)it.classList.add("feito-agora");setTimeout(()=>marcarBloco(c.dataset.chk,true),380)}else marcarBloco(c.dataset.chk,false)}));
   $$("[data-play]").forEach(b=>b.addEventListener("click",()=>iniciarEstudo(b.dataset.play)));
-  $$("[data-mis-etapa]").forEach(b=>b.addEventListener("click",()=>{const [m,g,e]=b.dataset.misEtapa.split("|");irEtapaMissao(m,g,e)}));
-  $$("[data-mis-banco]").forEach(b=>b.addEventListener("click",()=>{const [m,g,id]=b.dataset.misBanco.split("|"),A=missaoAtivaInfo();if(!A||!MIS_INFO[m])return;let e=null;A.g.unidades.forEach(u=>u.etapas.forEach(x=>{if(x.id===id)e=x}));if(!e)return;
-    appMissao.irBanco(Object.assign({},MIS_INFO[m].banco,{m:mDaEtapa(e)[0]||"",t:(e.t||[])[0]||""}))}));
-  $$("[data-mis-abrir]").forEach(b=>b.addEventListener("click",()=>{const m=b.dataset.misAbrir;if(window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(m,"","");go("missoes")}));
+  $$("[data-prova-abrir]").forEach(b=>b.addEventListener("click",()=>{window.__provaAbrir={id:b.dataset.provaAbrir};go("provas")}));
   $$("[data-rev]").forEach(c=>c.addEventListener("change",()=>{faisca(c);setTimeout(()=>{marcarRevisao(c.dataset.rev,c.checked);if(["inicio","semana"].includes(S.view))renderView()},300)}));
-  $$("[data-rev-ir]").forEach(b=>b.addEventListener("click",()=>{const r=((S.revisoes&&S.revisoes.itens)||[]).find(x=>x.id===b.dataset.revIr);if(!r||!MIS_INFO[r.mis])return;
-    appMissao.irBanco(Object.assign({},MIS_INFO[r.mis].banco,{m:r.m||"",t:(r.ts&&r.ts[0])||""}))}));
-  const sm=$("#sem-mis");if(sm)sm.onclick=()=>{const A=missaoAtivaInfo();if(A&&window.LAComp&&LAComp.Missoes&&LAComp.Missoes.irEtapa)LAComp.Missoes.irEtapa(A.m,A.g.id,"");go("missoes")};
-  if(!MSY.prog&&!MSY.carregando)missaoSyncCarregar().then(()=>{if(["inicio","semana"].includes(S.view))renderView()});
+  $$("[data-rev-ir]").forEach(b=>b.addEventListener("click",()=>{const r=((S.revisoes&&S.revisoes.itens)||[]).find(x=>x.id===b.dataset.revIr);if(!r||!REV_BANCO[r.mis])return;
+    appProvas.irBanco(Object.assign({},REV_BANCO[r.mis],{m:r.m||"",t:(r.ts&&r.ts[0])||""}))}));
 }
 
 /* ================= Minha semana ================= */
@@ -5408,14 +5340,13 @@ function blocoDiaHtml(x,b,editavel){return `
             <input class="chk" type="checkbox" data-chk="${x.k}|${b.id}" ${b.feito?"checked":""} ${editavel?"":"disabled"} aria-label="Concluir ${esc(b.materia)} às ${b.inicio}">
             <span class="tm">${b.inicio}–${b.fim} · ${esc(b.tipo)}</span>
             <span class="mt">${esc(b.materia)}</span>
-            ${b.tarefa||licoesDaSemana()[x.k+"|"+b.id]?`<span class="tk">${esc(tarefaDoBloco(x.k,b))}</span>`:""}
-            ${missaoNoBlocoHtml(x,b,editavel)}
+            ${b.tarefa?`<span class="tk">${esc(b.tarefa)}</span>`:""}
             ${b.feito||!editavel?"":`<button class="btn sm ghost play" type="button" data-play="${x.k}|${b.id}">${ico("play")}Iniciar</button>`}
           </div>`}
 function revisoesDoDiaHtml(dia,ehHoje){const its=((S.revisoes&&S.revisoes.itens)||[]).filter(r=>!r.feita&&(r.quando===dia||(ehHoje&&r.quando<dia))).sort((a,b)=>a.quando<b.quando?-1:1);if(!its.length)return "";
   return its.map(r=>`<div class="blk t-revisão blk-rev"><input class="chk" type="checkbox" data-rev="${r.id}" aria-label="Revisão feita: ${esc(r.assunto)}">
     <span class="tm">revisão${r.etapa?` · ${r.etapa===1?"no dia seguinte":`depois de ${r.etapa} dias`}`:""}${r.quando<dia?" · atrasada":""}</span><span class="mt">${esc(r.materia||"Revisão")}</span><span class="tk">${esc(r.assunto)}</span>
-    ${r.mis&&MIS_INFO[r.mis]?`<button class="btn sm ghost play" type="button" data-rev-ir="${r.id}">${ico("repeat")}Revisar</button>`:""}</div>`).join("")}
+    ${r.mis&&REV_BANCO[r.mis]?`<button class="btn sm ghost play" type="button" data-rev-ir="${r.id}">${ico("repeat")}Revisar</button>`:""}</div>`).join("")}
 function cartaoDia(off){
   const pl=S.plano,hi=hojeIdx(),idx=((hi+off)%7+7)%7,x=DIAS[idx],bl=pl.semana[x.k]||[];
   const dt=new Date();dt.setDate(dt.getDate()+off);
@@ -5476,7 +5407,6 @@ function renderSemana(){
   $("#main").innerHTML=`<div class="page">
     ${pageHead("Minha semana",`${fmtH(tot)} planejadas · ${todos.filter(b=>b.feito).length} de ${todos.length} blocos feitos`,
       `<div class="seg" role="group" aria-label="Visualização"><button type="button" data-smodo="dia" class="${modo==="dia"?"on":""}">Dia</button><button type="button" data-smodo="semana" class="${modo==="semana"?"on":""}">Semana</button></div><button class="btn sm" type="button" id="sem-editar">${ico("gear")}Matérias e horários</button><button class="btn sm" type="button" id="sem-triagem">${ico("spark")}Refazer triagem</button>`)}
-    ${(()=>{const A=missaoAtivaInfo();return A?`<div class="card sem-mis"><span>🎯</span><div style="min-width:0"><b>Semana ligada à ${esc(A.nome)} · ${esc(A.g.nome)}</b><span class="small muted">Cada bloco mostra a lição em que você está na trilha. O próximo assunto só entra quando você passa no treino da lição (60% de acerto); até lá, os blocos são de revisão e reforço.</span></div><button class="btn sm" type="button" id="sem-mis">Abrir a trilha</button></div>`:""})()}
     ${avisoParadoHtml()}
     ${modo==="dia"?`
     <div class="dias-tira" role="tablist" aria-label="Dias">${DIAS.map((x,i)=>{const o=i-hi,d=new Date(seg);d.setDate(seg.getDate()+i);const bl=pl.semana[x.k]||[];const feito=bl.length&&bl.every(b=>b.feito);const sel=((hi+off)%7+7)%7===i&&off>=-hi-7&&true;
@@ -5495,7 +5425,7 @@ function renderSemana(){
             <input class="chk" type="checkbox" data-chk="${x.k}|${b.id}" ${b.feito?"checked":""} aria-label="Concluir ${esc(b.materia)} às ${b.inicio}">
             <span class="tm">${b.inicio}–${b.fim} · ${esc(b.tipo)}</span>
             <span class="mt">${esc(b.materia)}</span>
-            ${b.tarefa||licoesDaSemana()[x.k+"|"+b.id]?`<span class="tk">${esc(tarefaDoBloco(x.k,b))}</span>`:""}
+            ${b.tarefa?`<span class="tk">${esc(b.tarefa)}</span>`:""}
             ${b.feito?"":`<button class="btn sm ghost play" type="button" data-play="${x.k}|${b.id}">${ico("play")}Iniciar</button>`}
           </div>`).join(""):`<p class="empty">Sem estudo planejado.</p>`}</div>
       </section>`}).join("")}</div></div>
@@ -5600,12 +5530,12 @@ window.appAtualizacao=function(estado,pct,msg){const el=$("#aviso-versao");if(!e
   const txt=x=>{if(t)t.textContent=x};if(nota)nota.hidden=true;
   if(estado==="baixando"){txt(`Baixando a atualização… ${pct}%`);if(bt)bt.hidden=true}
   else if(estado==="instalando"){txt("Instalando… se o Android pedir, toque em “Atualizar”. O app reabre na versão nova.");if(bt)bt.hidden=true}
-  else if(estado==="permissao"){atualEsperaPermissao=true;txt("Na tela que abriu, ligue “Permitir desta fonte” para o Logic Academy e volte aqui: a atualização continua sozinha.");if(bt)bt.hidden=true}
+  else if(estado==="permissao"){atualEsperaPermissao=true;txt("Na tela que abriu, ligue “Permitir desta fonte” para o Papiro e volte aqui: a atualização continua sozinha.");if(bt)bt.hidden=true}
   else if(estado==="cancelado"){txt("Atualização cancelada. Você pode atualizar depois.");if(bt)bt.hidden=false}
   else if(estado==="trocar"){txt(`Este app foi instalado de um arquivo antigo e o Android não deixa atualizar por cima. ${msg?`O app novo já está na pasta Downloads (${msg}). `:""}Faça uma única vez: 1) toque em “Desinstalar o app atual”; 2) ${msg?"abra o arquivo LogicAcademy-novo.apk em Downloads":"baixe e instale o app novo"}. Seus dados estão na sua conta e voltam ao entrar.`);
     if(bt){bt.hidden=false;bt.innerHTML=`<button class="btn primary" type="button" data-av2="des">Desinstalar o app atual</button>${msg?"":`<button class="btn" type="button" data-av2="baixar">Baixar o app novo</button>`}<button class="btn ghost" type="button" data-av2="x">Depois</button>`;
       bt.onclick=e=>{const b=e.target.closest("[data-av2]");if(!b)return;e.stopPropagation();if(b.dataset.av2==="des"){try{window.LogicAndroid.desinstalar()}catch(x){}return}if(b.dataset.av2==="baixar"){abrirFora(atualPendente||APK_URL("apps"));return}el.remove();const f=$("#aviso-versao-fundo");if(f)f.remove()}}}
-  else if(estado==="assinatura"){txt("O Android não deixou instalar por cima porque este app veio de outro arquivo (de testes ou antigo). Desinstale o Logic Academy uma vez e instale o novo — seus dados estão na sua conta e voltam ao entrar.");
+  else if(estado==="assinatura"){txt("O Android não deixou instalar por cima porque este app veio de outro arquivo (de testes ou antigo). Desinstale o Papiro uma vez e instale o novo — seus dados estão na sua conta e voltam ao entrar.");
     if(bt){bt.hidden=false;bt.innerHTML=`<button class="btn primary" type="button" data-av2="baixar">Baixar o app novo</button><button class="btn ghost" type="button" data-av2="x">Fechar</button>`;
       bt.onclick=e=>{const b=e.target.closest("[data-av2]");if(!b)return;e.stopPropagation();if(b.dataset.av2==="baixar")abrirFora(atualPendente||APK_URL("apps"));el.remove();const f=$("#aviso-versao-fundo");if(f)f.remove()}}}
   else{txt(`Não deu para atualizar agora${msg?` (${msg})`:""}. Confira a internet e tente de novo.`);if(bt)bt.hidden=false}};
@@ -5623,7 +5553,7 @@ async function verificarVersao(){
   try{v=await (await fetch((APP_LOCAL?SITE_OFICIAL:"")+"versao.json?x="+Date.now(),{cache:"no-store"})).json()}catch(e){return}if(!v)return;
   if(APP_LOCAL){const nova=v.android||v.site;if(nova&&verMaior(nova,APP_VERSAO)&&versaoAvisada!=="local"+nova){versaoAvisada="local"+nova;
     avisoAtualizar(`Nova versão do app (${nova}) disponível.`,"Atualizar agora",()=>atualizarDentro(APK_URL("apps")),true)}return}
-  if(v.site&&verMaior(v.site,APP_VERSAO)&&versaoAvisada!==v.site){versaoAvisada=v.site;avisoAtualizar(`Nova versão do Logic Academy (${v.site}) publicada.`,"Atualizar agora",()=>location.reload())}
+  if(v.site&&verMaior(v.site,APP_VERSAO)&&versaoAvisada!==v.site){versaoAvisada=v.site;avisoAtualizar(`Nova versão do Papiro (${v.site}) publicada.`,"Atualizar agora",()=>location.reload())}
   else if(EH_APP&&!APP_PLAT&&/Android/.test(navigator.userAgent)&&v.android&&versaoAvisada!=="app-antigo"){versaoAvisada="app-antigo";   // app 1.0 (antes da ponte nova)
     avisoAtualizar(`Nova versão do app (${v.android}) com widget, notificações e uso sem internet.`,"Baixar e instalar",()=>{location.href=APK_URL("apps")},true)}
   else if(APP_PLAT&&v[APP_PLAT]&&appVersao()&&verMaior(v[APP_PLAT],appVersao())&&versaoAvisada!=="app"+v[APP_PLAT]){versaoAvisada="app"+v[APP_PLAT];
@@ -5743,9 +5673,9 @@ async function lembAtivar(){
   return true}
 async function lembTestar(){
   if(!(await lembAtivar()))return;
-  if(window.LogicAndroid&&window.LogicAndroid.notificar){const b=blocosDeHoje().find(x=>!x.feito),seq=sequencia();window.LogicAndroid.notificar("📚 Logic Academy",b?`Próximo bloco: ${b.materia} às ${b.inicio}.${seq?` Sequência: ${seq} 🔥`:""}`:"Assim chegam os seus lembretes de estudo.");toast("Lembrete de teste enviado.");return}const b=blocosDeHoje().find(x=>!x.feito),seq=sequencia();
+  if(window.LogicAndroid&&window.LogicAndroid.notificar){const b=blocosDeHoje().find(x=>!x.feito),seq=sequencia();window.LogicAndroid.notificar("📚 Papiro",b?`Próximo bloco: ${b.materia} às ${b.inicio}.${seq?` Sequência: ${seq} 🔥`:""}`:"Assim chegam os seus lembretes de estudo.");toast("Lembrete de teste enviado.");return}const b=blocosDeHoje().find(x=>!x.feito),seq=sequencia();
   const o={body:b?`Próximo bloco: ${b.materia} às ${b.inicio}.${seq?` Sequência: ${seq} 🔥`:""}`:`Assim chegam os seus lembretes de estudo.${seq?` Sequência: ${seq} 🔥`:""}`,tag:"la-lembrete-teste",icon:"icones/icone-192.png",badge:"icones/icone-192.png",data:{url:"./?abrir=proximo"}};
-  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.showNotification("📚 Logic Academy",o);else new Notification("📚 Logic Academy",o);toast("Lembrete de teste enviado.")}catch(e){toast("Não foi possível mostrar a notificação neste aparelho.")}}
+  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.showNotification("📚 Papiro",o);else new Notification("📚 Papiro",o);toast("Lembrete de teste enviado.")}catch(e){toast("Não foi possível mostrar a notificação neste aparelho.")}}
 
 /* ================= Tela do pomodoro ================= */
 // matérias para escolher no cronômetro e no pomodoro: só as que estão nos blocos da semana
@@ -6282,27 +6212,23 @@ function reduzirFoto(file,tam){return new Promise((ok,no)=>{const img=new Image(
 
 /* ================= Aparência (estilos de interface) ================= */
 const ESTILOS=[
-  {k:"moderno",n:"Moderno",d:"Limpo e neutro, com fonte Geist. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
+  {k:"moderno",n:"Moderno",d:"Limpo e claro, com fonte Nunito. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
   {k:"suave",n:"Suave",d:"Cantos bem arredondados, sombras leves e fonte Nunito.",mock:["#f3f4f8","#ffffff","#4f46e5","#e8e8f0"]},
   {k:"vidro",n:"Vidro",d:"Cartões translúcidos sobre um fundo em degradê.",mock:["linear-gradient(135deg,#c9d6ff,#e2c6ff)","rgba(255,255,255,.55)","#3b5bdb","rgba(255,255,255,.6)"]},
   {k:"editorial",n:"Editorial",d:"Títulos com serifa e linhas finas, como uma revista.",mock:["#ffffff","#ffffff","#111111","#111111"]},
   {k:"terminal",n:"Terminal",d:"Fonte monoespaçada e cantos retos, estilo programador.",mock:["#0b0f0c","#111611","#3ddc84","#1f2a21"]},
   {k:"contraste",n:"Alto contraste",d:"Bordas grossas e texto mais escuro, para enxergar melhor.",mock:["#ffffff","#ffffff","#000000","#000000"]}];
-const CORES=[["","Padrão (segue o neon; sem neon, preto e branco)","var(--neon,var(--inv-bg))"],["#2563eb","Azul"],["#7c3aed","Roxo"],["#db2777","Rosa"],["#dc2626","Vermelho"],["#ea580c","Laranja"],["#16a34a","Verde"],["#0d9488","Turquesa"],["#ca8a04","Dourado"]];
+const CORES=[["","Azul Papiro (padrão)","var(--inv-bg)"],["#2563eb","Azul"],["#7c3aed","Roxo"],["#db2777","Rosa"],["#dc2626","Vermelho"],["#ea580c","Laranja"],["#16a34a","Verde"],["#0d9488","Turquesa"],["#ca8a04","Dourado"]];
 const FONTES_ESTILO={suave:"Nunito:wght@400;600;700;800",editorial:"Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700",terminal:"JetBrains+Mono:wght@400;500;600;700"};
-const NEONS=[["","Desligado"],["ciano","Ciano","#00e5ff","#2d7bff"],["rosa","Rosa","#ff2bd6","#8b5cf6"],["verde","Verde","#39ff14","#00e5ff"],["roxo","Roxo","#b026ff","#ff2bd6"],["laranja","Laranja","#ff7a00","#ff2b6a"],["amarelo","Amarelo","#ffe600","#ff7a00"],["azul","Azul","#2d7bff","#00e5ff"],["vermelho","Vermelho","#ff2b4a","#ff7a00"]];
-const UI_PADRAO={modo:"auto",estilo:"moderno",acento:"",fonte:"m",densidade:"confortavel",cantos:"padrao",neon:"ciano",neonMov:"on"};
+const UI_PADRAO={modo:"auto",estilo:"moderno",acento:"",fonte:"m",densidade:"confortavel",cantos:"padrao"};
 function uiAtual(){let u=null;try{u=JSON.parse(localStorage.getItem("mapa_ui")||"null")}catch(e){}return {...UI_PADRAO,...(u||{}),...((S.perfil&&S.perfil.ui)||{})}}
 function corTexto(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||"");if(!m)return "#fff";const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;const l=(0.299*r+0.587*g+0.114*b)/255;return l>0.6?"#0a0a0a":"#ffffff"}
 function aplicarUI(u){
   u={...UI_PADRAO,...(u||{})};const el=document.documentElement;
   if(u.modo==="auto")el.removeAttribute("data-theme");else el.setAttribute("data-theme",u.modo==="escuro"?"dark":"light");
   el.setAttribute("data-estilo",u.estilo);el.setAttribute("data-fonte",u.fonte);el.setAttribute("data-densidade",u.densidade);el.setAttribute("data-cantos",u.cantos);
-  const nn=NEONS.find(x=>x[0]&&x[0]===u.neon);
-  if(nn){el.setAttribute("data-neon",nn[0]);el.style.setProperty("--neon",nn[2]);el.style.setProperty("--neon2",nn[3])}else{el.removeAttribute("data-neon");el.style.removeProperty("--neon");el.style.removeProperty("--neon2")}
-  el.setAttribute("data-neon-mov",u.neonMov==="off"?"off":"on");
-  // sem cor de destaque escolhida, o neon vira a cor dos botões, barras e menu
-  const ac=u.acento||(nn?nn[2]:"");
+  const ac=u.acento||"";
+  ["data-neon","data-neon-mov"].forEach(a=>el.removeAttribute(a));el.style.removeProperty("--neon");el.style.removeProperty("--neon2");
   if(ac){el.style.setProperty("--accent",ac);el.style.setProperty("--accent-fg",corTexto(ac))}else{el.style.removeProperty("--accent");el.style.removeProperty("--accent-fg")}
   const fam=FONTES_ESTILO[u.estilo];if(fam&&!document.querySelector(`link[data-fonte-estilo="${u.estilo}"]`)){const l=document.createElement("link");l.rel="stylesheet";l.href=`https://fonts.googleapis.com/css2?family=${fam}&display=swap`;l.dataset.fonteEstilo=u.estilo;document.head.appendChild(l)}
   $$("[data-theme-lbl]").forEach(e=>e.innerHTML=temaBtnHtml());
@@ -6321,9 +6247,6 @@ function renderAparencia(){
         <div class="estilos">${ESTILOS.map(e=>`<button type="button" class="est ${u.estilo===e.k?"on":""}" data-ui="estilo" data-v="${e.k}" aria-pressed="${u.estilo===e.k}">
           <div class="mock" style="background:${e.mock[0]}"><i style="background:${e.mock[1]};border-right:1px solid ${e.mock[3]}"></i><div style="padding:10px;display:flex;flex-direction:column;gap:6px"><i style="height:8px;width:60%;border-radius:3px;background:${e.mock[2]}"></i><i style="height:22px;border-radius:${e.k==="suave"?"10px":e.k==="terminal"||e.k==="editorial"?"0":"5px"};background:${e.mock[1]};border:${e.k==="contraste"?"2px":"1px"} solid ${e.mock[3]}"></i><i style="height:6px;width:40%;border-radius:3px;background:${e.mock[3]}"></i></div></div>
           <b>${e.n}${e.k==="moderno"?' <span class="pill">padrão</span>':""}</b><span class="small muted">${e.d}</span></button>`).join("")}</div></div>
-      <div class="card stack"><div><h3>${ico("zap")} Cor neon</h3><p class="small muted">Dá cor ao site: bordas com brilho neon e uma luz que corre devagar em volta dos cartões. Também vira a cor dos botões, se você não escolher outra cor de destaque abaixo.</p></div>
-        <div class="neons">${NEONS.map(([k,n,c])=>`<button type="button" class="neon-op ${k?"":"off"} ${u.neon===k?"on":""}" data-ui="neon" data-v="${k}" aria-pressed="${u.neon===k}" style="${c?`--c:${c}`:""}"><i></i>${n}</button>`).join("")}</div>
-        ${linha("Luz em movimento","A luz neon passeia pelas bordas. Desligue se preferir tudo parado.",seg("neonMov",[["on","Ligada"],["off","Parada"]]))}</div>
       <div class="card stack"><div><h3>Cor de destaque</h3><p class="small muted">Usada nos botões principais, barras de progresso, menu ativo e no dia de hoje.</p></div>
         <div class="cores">${CORES.map(([v,n,bg])=>`<button type="button" class="cor ${u.acento===v?"on":""}" data-ui="acento" data-v="${v}" title="${n}" aria-label="${n}" style="background:${bg||v};--cf:${v?corTexto(v):"var(--inv-fg)"}"></button>`).join("")}
           <label class="row small" style="gap:6px;margin-left:6px">Outra cor <input type="color" id="ap-cor" value="${/^#/.test(u.acento)?u.acento:"#2563eb"}" style="width:40px;height:32px;border:0;background:none;padding:0;cursor:pointer"></label></div></div>
@@ -6496,7 +6419,7 @@ const NIVEL_ITENS={2:["titulo:iniciante"],3:["moldura:bronze","titulo:dedicado"]
 const COMO={"moldura:bronze":"Alcance o nível 3","moldura:prata":"Alcance o nível 5","moldura:ouro":"Alcance o nível 8","moldura:diamante":"Alcance o nível 12","moldura:chamas":"Estude 7 dias seguidos","moldura:neon":"Complete o desafio semanal de horas","moldura:arcoiris":"Finalize uma semana inteira do plano","moldura:floresta":"Some 50 horas de estudo",
   "capa:galaxia":"Alcance o nível 6","capa:boreal":"Estude em 5 dias de uma mesma semana","capa:fogo":"Estude 30 dias seguidos","capa:abismo":"Faça 100 questões",
   "titulo:iniciante":"Alcance o nível 2","titulo:dedicado":"Alcance o nível 3","titulo:focado":"Alcance o nível 5","titulo:imparavel":"Alcance o nível 8","titulo:lenda":"Alcance o nível 12","titulo:maratonista":"Estude 4 horas em um dia","titulo:madrugador":"Termine uma sessão antes das 7h","titulo:coruja":"Termine uma sessão depois das 23h","titulo:mestre_rev":"Faça 20 revisões","titulo:elite":"Acerte 80% em 100 questões ou mais","titulo:semana_perfeita":"Finalize uma semana inteira do plano",
-  "moldura:esmeralda":"Estude todos os 7 dias de uma semana","moldura:rubi":"Acerte 75% em 30+ questões numa semana","moldura:safira":"Some 250 horas de estudo","moldura:ametista":"Resgate 60 desafios num mês","moldura:holografica":"Estude em 20 dias de um mês","moldura:sakura":"Alcance o nível 15","moldura:joias":"Item exclusivo","titulo:rumo_medicina":"Item exclusivo","moldura:convite":"Convide um amigo para o Logic Academy","moldura:amizade":"Convide um amigo para o Logic Academy","moldura:cometa":"Convide um amigo para o Logic Academy",
+  "moldura:esmeralda":"Estude todos os 7 dias de uma semana","moldura:rubi":"Acerte 75% em 30+ questões numa semana","moldura:safira":"Some 250 horas de estudo","moldura:ametista":"Resgate 60 desafios num mês","moldura:holografica":"Estude em 20 dias de um mês","moldura:sakura":"Alcance o nível 15","moldura:joias":"Item exclusivo","titulo:rumo_medicina":"Item exclusivo","moldura:convite":"Convide um amigo para o Papiro","moldura:amizade":"Convide um amigo para o Papiro","moldura:cometa":"Convide um amigo para o Papiro",
   "capa:sakura":"Faça 3 sessões de 1h+ numa semana","capa:cristal":"Estude 30h num mês","capa:pixel":"Finalize 2 semanas do plano num mês","capa:cidade":"Estude 60 dias seguidos","capa:deserto":"Alcance o nível 10",
   "titulo:explorador":"Estude 3 matérias numa semana","titulo:constante":"Estude em 20 dias de um mês","titulo:mestre_q":"Registre 1000 questões","titulo:mestre_foco":"Faça uma sessão única de 3 horas","titulo:campeao_mes":"Faça 300 questões num mês","titulo:lenda_viva":"Alcance o nível 20","titulo:jogo_limpo":"Mantenha a conta verificada por 14 dias de estudo"};
 // Conquistas permanentes: condição, emblema e itens extras
@@ -6832,7 +6755,7 @@ function pintarConvite(){const el=$("#convite");if(!el||!FBM())return;el.innerHT
 async function copiarTexto(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const i=$("#cv-link");if(i){i.select();try{return document.execCommand("copy")}catch(e2){}}return false}}
 function ligarConvite(){const el=$("#convite");if(!el)return;const url=linkConvite();
   const cp=$("#cv-copiar");if(cp)cp.onclick=async()=>toast(await copiarTexto(url)?"Link copiado. Mande para seus amigos!":"Não consegui copiar. Segure o link para copiar.");
-  const sh=$("#cv-share");if(sh)sh.onclick=async()=>{const dados={title:"Logic Academy",text:"Bora estudar comigo no Logic Academy? Crie sua conta pelo meu link:",url};
+  const sh=$("#cv-share");if(sh)sh.onclick=async()=>{const dados={title:"Papiro",text:"Bora estudar comigo no Papiro? Crie sua conta pelo meu link:",url};
     if(navigator.share){try{await navigator.share(dados);return}catch(e){if(e&&e.name==="AbortError")return}}
     toast(await copiarTexto(url)?"Link copiado. Mande para seus amigos!":"Não consegui copiar. Segure o link para copiar.")};
   $$("[data-cv-mold]",el).forEach(b=>b.onclick=async()=>{const amigo=convitesPendentes()[0];if(!amigo)return;$$("[data-cv-mold]",el).forEach(x=>x.disabled=true);b.textContent="Resgatando…";
@@ -6961,7 +6884,7 @@ function renderConfig(){
   $("#main").innerHTML=`<div class="page" style="max-width:860px">
     ${pageHead("Configurações")}
     <div class="stack">
-      <div class="card small muted" id="cf-versao">Logic Academy ${APP_VERSAO}${APP_LOCAL?` · app de Android ${APP_CANAL==="teste"?"de testes":"oficial"} nº ${APP_BUILD||"?"}${window.LogicAndroid&&window.LogicAndroid.atualizarApp?" · atualiza por dentro ✅":" · versão antiga (instale o app novo uma vez)"}`:EH_APP?` · app ${esc(appVersao()||"")}`:""}</div>
+      <div class="card small muted" id="cf-versao">Papiro ${APP_VERSAO}${APP_LOCAL?` · app de Android ${APP_CANAL==="teste"?"de testes":"oficial"} nº ${APP_BUILD||"?"}${window.LogicAndroid&&window.LogicAndroid.atualizarApp?" · atualiza por dentro ✅":" · versão antiga (instale o app novo uma vez)"}`:EH_APP?` · app ${esc(appVersao()||"")}`:""}</div>
       ${ACESSO_PAGO&&S.mode==="nuvem"?`<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Assinatura</h3><p class="small muted">${ehAdmin()||ISENTOS.includes(S.uid)?"Acesso liberado sem cobrança nesta conta.":S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now()?`Ativa até ${new Date(tsMs(S.pro.ate)).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})} · ${PRECO_ACESSO}/mês`:`${PRECO_ACESSO}/mês`}</p></div>${ehAdmin()||ISENTOS.includes(S.uid)?"":`<button class="btn" type="button" id="cf-renovar">${ico("send")}Renovar pelo WhatsApp</button>`}</div>`:""}
       <div class="card row" style="justify-content:space-between"><div><h3>Aparência</h3><p class="small muted">Estilo ${esc((ESTILOS.find(e=>e.k===uiAtual().estilo)||ESTILOS[0]).n)} · modo ${({auto:"automático",claro:"claro",escuro:"escuro"})[uiAtual().modo]}</p></div><button class="btn" type="button" data-link="aparencia">${ico("palette")}Personalizar</button></div>
       ${(()=>{const T=garantirTotais(S.pomoLog).tot;const mats=Object.entries(T.mat).sort((a,b)=>b[1]-a[1]);const mx=mats.length?mats[0][1]:1;
@@ -6973,9 +6896,9 @@ function renderConfig(){
           </div>
           ${mats.length?`<div class="bars-h">${mats.slice(0,10).map(([m,v])=>`<div class="r"><span>${esc(m)}</span><span class="mono small">${fmtH(v)}</span><div class="prog"><i style="width:${Math.round(v/mx*100)}%"></i></div></div>`).join("")}</div>`:""}
         </div>`})()}
-      ${EH_APP?"":`<div class="card stack sm"><div><h3>Aplicativos do Logic Academy</h3><p class="small muted">Com o app, a chamada e o compartilhamento de tela continuam mesmo com o app fechado, e o banco de questões fica guardado no aparelho. Eles abrem o site oficial, então ficam sempre atualizados.</p></div>
+      ${EH_APP?"":`<div class="card stack sm"><div><h3>Aplicativos do Papiro</h3><p class="small muted">Com o app, a chamada e o compartilhamento de tela continuam mesmo com o app fechado, e o banco de questões fica guardado no aparelho. Eles abrem o site oficial, então ficam sempre atualizados.</p></div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.apk" rel="noopener">🤖 Android (.apk)</a><a class="btn" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Instalador.exe" rel="noopener">🪟 Windows (instalador)</a><a class="btn ghost" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Portatil.exe" rel="noopener">Windows (sem instalar)</a></div>
-        <details class="small muted"><summary>Como instalar</summary><p><b>Android:</b> baixe o arquivo, abra e toque em Instalar. Se pedir, permita “instalar apps desta fonte”. Para a chamada continuar com o app fora da tela, aceite o microfone e as notificações.</p><p><b>Windows:</b> rode o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em “Mais informações” › “Executar assim mesmo” (o programa ainda não tem assinatura paga da Microsoft). Fechar a janela deixa o Logic Academy perto do relógio; para sair, clique com o botão direito no ícone › Sair.</p><p><b>iPhone:</b> use o site e adicione à Tela de Início (Compartilhar › Adicionar à Tela de Início).</p></details></div>`}
+        <details class="small muted"><summary>Como instalar</summary><p><b>Android:</b> baixe o arquivo, abra e toque em Instalar. Se pedir, permita “instalar apps desta fonte”. Para a chamada continuar com o app fora da tela, aceite o microfone e as notificações.</p><p><b>Windows:</b> rode o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em “Mais informações” › “Executar assim mesmo” (o programa ainda não tem assinatura paga da Microsoft). Fechar a janela deixa o Papiro perto do relógio; para sair, clique com o botão direito no ícone › Sair.</p><p><b>iPhone:</b> use o site e adicione à Tela de Início (Compartilhar › Adicionar à Tela de Início).</p></details></div>`}
       <div class="card stack sm"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>Usar sem internet</h3><p class="small muted">${APP_LOCAL?"O app já traz o site, o banco de questões e os simulados; seus dados ficam no aparelho e sincronizam com a nuvem quando há internet. Baixe abaixo as imagens das questões para vê-las sem internet.":"O site e seus dados ficam guardados neste aparelho e sincronizam com a nuvem quando há internet. Baixe abaixo o que você quer ter sem internet (funciona no Wi-Fi ou nos dados móveis)."}</p><p class="small" id="cf-off-prog">${(()=>{const o=offEstado();return o.total?`${o.feitas.toLocaleString("pt-BR")} de ${o.total.toLocaleString("pt-BR")} imagens no aparelho`:"Imagens das questões: ainda não baixadas."})()}</p></div>
           ${EH_APP?`<label class="small row" style="gap:6px;white-space:nowrap"><input type="checkbox" class="tg" id="cf-off-img" ${offEstado().imagens?"checked":""}> Baixar sozinho no Wi-Fi</label>`:""}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="cf-off-banco">📥 Banco de questões (≈ 2,5 MB)</button><button class="btn sm" type="button" id="cf-off-imgs">🖼️ Imagens das questões (≈ 200 MB)</button><button class="btn sm" type="button" id="cf-off-sim">📝 Simulados</button></div></div>

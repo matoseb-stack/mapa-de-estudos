@@ -1,4 +1,4 @@
-/* Logic Academy Pro — pagamentos pelo Mercado Pago (Checkout Pro: Pix, cartão e boleto).
+/* Papiro Pro — pagamentos pelo Mercado Pago (Checkout Pro: Pix, cartão e boleto).
    - criarPagamento (chamada pelo app, com login): cria o pagamento do plano escolhido e devolve o link do checkout.
    - mpWebhook (chamado pelo Mercado Pago): quando o pagamento é aprovado, libera o Pro em assinaturas/{uid}.
    O preço e a duração ficam só aqui no servidor; o app não consegue mudar.
@@ -16,9 +16,9 @@ const PROJETO = process.env.GCLOUD_PROJECT || "mapa-de-estudos-d6eca";
 const WEBHOOK = `https://${REGIAO}-${PROJETO}.cloudfunctions.net/mpWebhook`;
 
 const PLANOS = {
-  mensal: { titulo: "Logic Academy — assinatura de 1 mês", preco: 10.0, dias: 31 }
+  mensal: { titulo: "Papiro — assinatura de 1 mês", preco: 10.0, dias: 31 }
 };
-// só volta para os sites do Logic Academy depois do pagamento
+// só volta para os sites do Papiro depois do pagamento
 const ORIGENS = ["https://logicacademy.web.app/", "https://logicacademy.firebaseapp.com/", "https://matoseb-stack.github.io/mapa-de-estudos/"];
 
 async function mp(caminho, op = {}) {
