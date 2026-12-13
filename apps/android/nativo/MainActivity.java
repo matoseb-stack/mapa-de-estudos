@@ -154,7 +154,7 @@ public class MainActivity extends BridgeActivity {
             Intent i = new Intent(MainActivity.this, ChamadaService.class);
             if (ativa) {
                 i.putExtra("titulo", titulo == null || titulo.isEmpty() ? "Chamada" : titulo);
-                i.putExtra("texto", "Chamada em andamento no Logic Academy");
+                i.putExtra("texto", "Chamada em andamento no Papiro");
                 try {
                     if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
                 } catch (Exception e) { }

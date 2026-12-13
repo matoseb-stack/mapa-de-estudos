@@ -48,7 +48,7 @@ public class Lembretes extends BroadcastReceiver {
         Intent it = new Intent(c, Lembretes.class);
         it.setAction("app.logicacademy.estudos.LEMBRETE_" + i);
         if (o != null) {
-            it.putExtra("titulo", o.optString("titulo", "Logic Academy"));
+            it.putExtra("titulo", o.optString("titulo", "Papiro"));
             it.putExtra("texto", o.optString("texto", ""));
         }
         return PendingIntent.getBroadcast(c, i, it, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -74,7 +74,7 @@ public class Lembretes extends BroadcastReceiver {
         PendingIntent pa = PendingIntent.getActivity(c, 7, abrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new NotificationCompat.Builder(c, CANAL)
                 .setSmallIcon(c.getApplicationInfo().icon)
-                .setContentTitle(titulo == null ? "Logic Academy" : titulo)
+                .setContentTitle(titulo == null ? "Papiro" : titulo)
                 .setContentText(texto == null ? "" : texto)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(texto == null ? "" : texto))
                 .setAutoCancel(true)

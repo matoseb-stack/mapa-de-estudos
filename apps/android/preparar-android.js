@@ -33,7 +33,7 @@ if (!m.includes("ChamadaService")) m = m.replace("</application>", `
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".SequenciaWidget" android:exported="true" android:label="Logic Academy">
+        <receiver android:name=".SequenciaWidget" android:exported="true" android:label="Papiro">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_sequencia_info" />
         </receiver>
@@ -49,8 +49,8 @@ g = g.replace(/versionCode\s+\d+/, `versionCode ${a * 10000 + b * 100 + c}`).rep
 if (process.env.APP_CANAL === "teste") {
   g = g.replace(/applicationId\s+"app\.logicacademy\.estudos"/, 'applicationId "app.logicacademy.estudos.teste"');
   const str = path.join(RAIZ, "res", "values", "strings.xml");
-  fs.writeFileSync(str, fs.readFileSync(str, "utf8").replace(/<string name="app_name">[^<]*<\/string>/, '<string name="app_name">Logic Academy (testes)</string>')
-    .replace(/<string name="title_activity_main">[^<]*<\/string>/, '<string name="title_activity_main">Logic Academy (testes)</string>'));
+  fs.writeFileSync(str, fs.readFileSync(str, "utf8").replace(/<string name="app_name">[^<]*<\/string>/, '<string name="app_name">Papiro (testes)</string>')
+    .replace(/<string name="title_activity_main">[^<]*<\/string>/, '<string name="title_activity_main">Papiro (testes)</string>'));
 }
 // assinatura fixa (criada uma vez pelo GitHub): sem ela o Android recusa instalar a versão nova por cima
 if (process.env.ASSINATURA_ARQ && fs.existsSync(process.env.ASSINATURA_ARQ)) {

@@ -1,9 +1,9 @@
 {
   "name": "logic-academy",
-  "productName": "Logic Academy",
-  "version": "1.1.0",
-  "description": "Logic Academy para Windows",
-  "author": "Logic Academy",
+  "productName": "Papiro",
+  "version": "1.2.0",
+  "description": "Papiro para Windows",
+  "author": "Papiro",
   "main": "main.js",
   "private": true,
   "scripts": {
@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "app.logicacademy.estudos",
-    "productName": "Logic Academy",
+    "productName": "Papiro",
     "files": [
       "main.js",
       "preload.js",
@@ -36,7 +36,7 @@
       "oneClick": true,
       "artifactName": "LogicAcademy-Instalador.exe",
       "createDesktopShortcut": true,
-      "shortcutName": "Logic Academy"
+      "shortcutName": "Papiro"
     },
     "portable": {
       "artifactName": "LogicAcademy-Portatil.exe"

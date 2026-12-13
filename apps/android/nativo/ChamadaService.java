@@ -18,7 +18,7 @@ public class ChamadaService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String titulo = intent != null && intent.getStringExtra("titulo") != null ? intent.getStringExtra("titulo") : "Chamada";
-        String texto = intent != null && intent.getStringExtra("texto") != null ? intent.getStringExtra("texto") : "Chamada em andamento no Logic Academy";
+        String texto = intent != null && intent.getStringExtra("texto") != null ? intent.getStringExtra("texto") : "Chamada em andamento no Papiro";
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && nm != null) {
             nm.createNotificationChannel(new NotificationChannel(CANAL, "Chamadas", NotificationManager.IMPORTANCE_LOW));

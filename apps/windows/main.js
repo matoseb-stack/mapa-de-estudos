@@ -1,4 +1,4 @@
-// Programa de Windows do Logic Academy: abre o site oficial numa janela própria.
+// Programa de Windows do Papiro: abre o site oficial numa janela própria.
 // - Fechar a janela só esconde o programa perto do relógio (chamada, tela compartilhada e cronômetro continuam).
 // - Liga junto com o Windows (escondido) para os lembretes chegarem o dia todo.
 // - Mini widget por cima das janelas: sequência, próximo bloco e meta do dia.
@@ -31,7 +31,7 @@ function mostrar() { if (!win) return; if (win.isMinimized()) win.restore(); win
 
 function criarJanela() {
   win = new BrowserWindow({
-    width: 1280, height: 860, minWidth: 380, minHeight: 520, title: "Logic Academy", icon: ICONE, autoHideMenuBar: true, show: !ESCONDIDO,
+    width: 1280, height: 860, minWidth: 380, minHeight: 520, title: "Papiro", icon: ICONE, autoHideMenuBar: true, show: !ESCONDIDO,
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, backgroundThrottling: false }
   });
   win.webContents.setUserAgent(ua());
@@ -47,7 +47,7 @@ function criarJanela() {
     e.preventDefault(); win.hide();
     if (!avisouBandeja && Notification.isSupported()) {
       avisouBandeja = true;
-      new Notification({ title: "O Logic Academy continua aberto", icon: ICONE,
+      new Notification({ title: "O Papiro continua aberto", icon: ICONE,
         body: emChamada ? "A chamada continua. Clique no ícone perto do relógio para voltar." : "Ele fica perto do relógio e continua mandando lembretes. Para sair de vez: botão direito no ícone › Sair." }).show();
     }
   });
@@ -91,7 +91,7 @@ setInterval(() => {
 }, 20000);
 
 /* ---------- ponte com o site ---------- */
-ipcMain.on("chamada", (_e, ativa, titulo) => { emChamada = !!ativa; if (tray) tray.setToolTip(ativa ? `Logic Academy · ${titulo || "Chamada"} em andamento` : textoDica()); });
+ipcMain.on("chamada", (_e, ativa, titulo) => { emChamada = !!ativa; if (tray) tray.setToolTip(ativa ? `Papiro · ${titulo || "Chamada"} em andamento` : textoDica()); });
 ipcMain.on("versao", e => { e.returnValue = app.getVersion(); });
 ipcMain.on("abrir-link", (_e, url) => { if (/^https:\/\//.test(String(url))) shell.openExternal(url); });
 ipcMain.on("agendar", (_e, lista) => { if (Array.isArray(lista)) agenda = lista.filter(x => x && typeof x.em === "number").slice(0, 80); });
@@ -99,12 +99,12 @@ ipcMain.on("widget", (_e, d) => {
   dadosWidget = d; if (tray && !emChamada) tray.setToolTip(textoDica());
   if (mini && !mini.isDestroyed()) mini.webContents.send("dados", d);
 });
-const textoDica = () => dadosWidget ? `Logic Academy · 🔥 ${dadosWidget.seq} dias${dadosWidget.proximo ? " · Próximo: " + dadosWidget.proximo : ""}` : "Logic Academy";
+const textoDica = () => dadosWidget ? `Papiro · 🔥 ${dadosWidget.seq} dias${dadosWidget.proximo ? " · Próximo: " + dadosWidget.proximo : ""}` : "Papiro";
 
 function montarMenu() {
   if (!tray) return;
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: "Abrir o Logic Academy", click: mostrar },
+    { label: "Abrir o Papiro", click: mostrar },
     { label: "Mini widget por cima das janelas", type: "checkbox", checked: !!PREF.widget, click: i => alternarMini(i.checked) },
     { label: "Ligar junto com o Windows", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: i => app.setLoginItemSettings({ openAtLogin: i.checked, args: ["--escondido"] }) },
     { type: "separator" },
@@ -126,7 +126,7 @@ app.whenReady().then(() => {
 
   criarJanela();
   tray = new Tray(nativeImage.createFromPath(ICONE).resize({ width: 16, height: 16 }));
-  tray.setToolTip("Logic Academy");
+  tray.setToolTip("Papiro");
   tray.on("click", mostrar);
   montarMenu();
   if (PREF.widget) criarMini();

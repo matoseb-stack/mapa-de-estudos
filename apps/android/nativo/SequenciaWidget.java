@@ -99,7 +99,7 @@ public class SequenciaWidget extends AppWidgetProvider {
         boolean emRisco() { return !estudouHoje && seq > 0 && horaAgora >= 18; }
 
         String frase() {
-            if (!temDados) return "Abra o Logic Academy para ligar o widget ✨";
+            if (!temDados) return "Abra o Papiro para ligar o widget ✨";
             if (metaBatida()) return "Meta de hoje batida! 🏆 Você está imparável.";
             if (emRisco()) return "🔥 Sua sequência de " + seq + (seq == 1 ? " dia" : " dias") + " acaba hoje! Bora salvar?";
             if (!estudouHoje && seq == 0) return "Comece uma sequência hoje: 25 minutos já valem! 💪";
