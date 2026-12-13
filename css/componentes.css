@@ -1011,3 +1011,4 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 .pr-topo.com-foto .pr-topo-t{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(5,12,40,.86))}
 .pr-topo.com-foto h1{color:#fff}.pr-topo.com-foto p{color:rgba(255,255,255,.82)}
 .pr-credito{margin:-6px 2px 0;font-size:.72rem}
+.pr-capa{aspect-ratio:auto;height:clamp(120px,30vw,150px)}
