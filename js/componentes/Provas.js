@@ -49,7 +49,7 @@
       <span class="pr-txt"><b>${esc(p.nome)}</b><small>${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}</small>
       ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">Só o resumo do edital</span>`}</span><span class="pr-seta" aria-hidden="true">›</span></button>`;
   }
-  function casa(p, toks) { const alvo = norm([p.nome, p.org, p.tipo].concat(p.al || []).join(" ")); return toks.every(t => alvo.includes(t)); }
+  function casa(p, toks) { const alvo = " " + norm([p.nome, p.org, p.tipo].concat(p.al || []).join(" ")); return toks.every(t => alvo.includes(" " + t) || (t.length > 3 && alvo.includes(t))); }
   function analisa(q) {
     const t = norm(q).split(/[\s,;]+/).filter(Boolean), anos = t.filter(x => /^(19|20)\d{2}$/.test(x)), txt = t.filter(x => !anos.includes(x));
     return { anos, txt };
@@ -122,7 +122,7 @@
       <button class="btn ghost sm pr-voltar" type="button" id="pr-voltar">← Provas</button>
       <header class="pr-topo pr-${grupoDe(p)}"><span class="pr-ic pr-ic-g" aria-hidden="true">${ICONE[grupoDe(p)]}</span>
         <div style="min-width:0"><h1>${esc(p.nome)}</h1><p class="muted">${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}${b ? ` · ${fmtN(b.n)} questões no banco` : ""}</p></div></header>
-      <div class="pr-acoes">${b ? `<button class="btn primary" type="button" id="pr-treinar">Treinar questões</button>` : ""}<span id="pr-sim"></span>${p.fonte ? `<a class="btn" href="${esc(p.fonte)}" target="_blank" rel="noopener">Edital oficial ↗</a>` : ""}</div>
+      <div class="pr-acoes">${b ? `<button class="btn primary" type="button" id="pr-treinar">Treinar questões</button>` : ""}<span id="pr-sim"></span>${p.fonte ? `<a class="btn" href="${esc(p.fonte)}" target="_blank" rel="noopener">${p.so_provas ? "Site oficial" : "Edital oficial"} ↗</a>` : ""}</div>
       <div class="pr-abas" role="tablist">${abas.map(([k, n]) => `<button type="button" role="tab" class="pr-aba ${ST.aba === k ? "on" : ""}" data-aba="${k}" aria-selected="${ST.aba === k}">${n}</button>`).join("")}</div>
       <div id="pr-corpo"><div class="card row muted"><span class="spinner"></span>Carregando…</div></div></div>`;
     CONT.querySelector("#pr-voltar").onclick = () => { ST.aberta = null; lista(); };
@@ -153,7 +153,7 @@
     const mats = p.m || [];
     return `<div class="stack">
       <div class="card stack"><h2>Como é a prova</h2><p>${esc(p.est || "Veja abaixo as matérias e os assuntos cobrados no edital.")}</p>
-        ${p.fonte ? `<p class="small muted">Conteúdo conferido com o edital oficial${ST.conferido ? ` (${esc(ST.conferido)})` : ""}. <a href="${esc(p.fonte)}" target="_blank" rel="noopener">Abrir o edital ↗</a></p>` : ""}</div>
+        ${p.fonte ? (p.so_provas ? `<p class="small muted">Informações do site oficial (${esc(ST.conferido || "")}). <a href="${esc(p.fonte)}" target="_blank" rel="noopener">Abrir o site ↗</a></p>` : `<p class="small muted">Conteúdo conferido com o edital oficial${ST.conferido ? ` (${esc(ST.conferido)})` : ""}. <a href="${esc(p.fonte)}" target="_blank" rel="noopener">Abrir o edital ↗</a></p>`) : ""}</div>
       ${b ? `<div class="card stack"><h2>No Papiro</h2><p>${fmtN(b.n)} questões oficiais de ${b.anos[0] === b.anos[1] ? b.anos[0] : `${b.anos[0]} a ${b.anos[1]}`}, todas com gabarito. Veja o que mais cai, as provas antigas e treine por assunto.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-ir-aba="raiox">O que mais cai</button><button class="btn" type="button" data-ir-aba="provas">Provas antigas</button>${D.insights ? `<button class="btn" type="button" data-ir-aba="insights">Insights</button>` : ""}</div></div>`
         : `<div class="card stack"><h2>Questões desta prova</h2><p class="small muted">Ainda não temos as questões desta prova no banco. O conteúdo do edital está logo abaixo, e as provas parecidas que já temos podem ajudar na preparação.</p>
