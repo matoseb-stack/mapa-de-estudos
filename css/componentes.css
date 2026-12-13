@@ -930,7 +930,7 @@ body{font-weight:500}
 @media (max-width:860px){.tabbar{grid-template-columns:repeat(6,1fr)!important}}
 @media (min-width:861px){
   .tabbar{display:flex!important;position:fixed;left:50%;right:auto;bottom:18px;transform:translateX(-50%);z-index:30;gap:4px;padding:8px;border:2px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px -12px rgba(20,35,90,.28)}
-  .tabbar a,.tabbar button{flex-direction:row!important;gap:8px!important;padding:11px 16px!important;border-radius:18px!important;font-size:.9rem!important;font-weight:700;color:var(--muted)}
+  .tabbar a,.tabbar button{background:none;border:0;cursor:pointer;font-family:inherit;text-decoration:none!important;display:flex;align-items:center;flex-direction:row!important;gap:8px!important;padding:11px 16px!important;border-radius:18px!important;font-size:.9rem!important;font-weight:700;color:var(--muted)}
   .tabbar a:hover,.tabbar button:hover{background:var(--hover);color:var(--fg)}
   .tabbar .on{background:var(--brand-soft);color:var(--inv-bg)!important}
   #main{padding-bottom:110px}

@@ -47,7 +47,7 @@
     const b = ST.idx[p.id], g = grupoDe(p);
     return `<button type="button" class="pr-cartao pr-${g}" data-prova="${esc(p.id)}"><span class="pr-ic" aria-hidden="true">${ICONE[g]}</span>
       <span class="pr-txt"><b>${esc(p.nome)}</b><small>${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}</small>
-      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">Só o resumo do edital</span>`}</span><span class="pr-seta" aria-hidden="true">›</span></button>`;
+      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">${p.cai ? "Temas que mais caem e edital" : p.so_provas ? "Como ingressar" : "Só o resumo do edital"}</span>`}</span><span class="pr-seta" aria-hidden="true">›</span></button>`;
   }
   function casa(p, toks) { const alvo = " " + norm([p.nome, p.org, p.tipo].concat(p.al || []).join(" ")); return toks.every(t => alvo.includes(" " + t) || (t.length > 3 && alvo.includes(t))); }
   function analisa(q) {
