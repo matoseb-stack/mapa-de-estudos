@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://logicacademy.web.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Geist:wght@500;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
 <meta name="google-adsense-account" content="ca-pub-8981341829843809">
 <style>
 /* Layout: app de produtividade — barra lateral fixa à esquerda com a navegação, área principal com cartões discretos; monocromático preto/branco */
@@ -1177,7 +1177,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;
 
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=7.3">
+<link rel="stylesheet" href="css/componentes.css?v=7.5">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1587,23 +1587,25 @@ const DIFERENCIAIS=["Mais de 11 mil questões oficiais","Raio-x do que mais cai 
 function souAppInstalado(){return /LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||window.LogicAndroid)}
 function fachadaAtiva(erro){return STANDALONE&&!souAppInstalado()&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
 function renderFachada(){document.body.classList.remove("menu-aberto");
-  const linha=(ini,rev)=>{const l=DIFERENCIAIS.slice(ini).concat(DIFERENCIAIS.slice(0,ini));const h=l.map(t=>`<span class="fch-chip">${t}</span>`).join("");return `<div class="fch-linha${rev?" rev":""}">${h}${h}</div>`};
   const REL="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/";
+  const txt=DIFERENCIAIS.join("  —  ").toUpperCase()+"  —  ";
+  const fita=rev=>`<div class="fch-fita${rev?" rev":""}"><span>${txt}</span><span>${txt}</span></div>`;
+  const ICO_AND='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 17a7.500 7.500 0 0 1 15 0z"/><path d="M8 6.200 6.500 3.800M16 6.200l1.500-2.400"/><circle cx="9.200" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.800" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M4.500 20h15"/></svg>';
+  const ICO_WIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v6.700H3V5.500zm8.500-1.100L21 3v8.200h-9.500V4.400zM3 12.800h7.500v6.700L3 18.500v-5.700zm8.500 0H21V21l-9.500-1.300v-6.900z"/></svg>';
   $("#root").innerHTML=`<main class="fch">
-    <div class="fch-fundo" aria-hidden="true">${linha(0,false)}${linha(4,true)}${linha(8,false)}${linha(2,true)}${linha(6,false)}</div>
-    <section class="fch-centro">
-      <div class="brand fch-marca"><span class="logo">${LOGO}</span>Papiro</div>
-      <h1>Estude com direção.</h1>
-      <p class="muted">${BANCO_MKT.charAt(0).toUpperCase()+BANCO_MKT.slice(1)} questões oficiais, raio-x das provas e plano semanal. Baixe o app.</p>
-      <div class="fch-botoes">
-        <a class="btn primary fch-dl" href="${REL}LogicAcademy.apk" download><span aria-hidden="true">🤖</span>Baixar para Android</a>
-        <a class="btn primary fch-dl" href="${REL}LogicAcademy-Instalador.exe" download><span aria-hidden="true">🖥️</span>Baixar para Windows</a>
-      </div>
-      <a class="fch-mini" href="${REL}LogicAcademy-Portatil.exe" download>Windows sem instalar (portátil)</a>
-      <div class="fch-baixo"><button type="button" class="fch-link" id="fch-entrar">Já tenho conta · entrar pelo navegador</button><a class="fch-link" href="amostra">10 questões grátis</a></div>
-      <div class="fch-leis"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></div>
-    </section></main>`;
+    <header class="fch-topo"><span class="fch-marca"><img src="icones/icone-192.png?v=5" alt="" width="30" height="30">papiro</span>
+      <nav><a href="amostra">10 questões grátis</a><button type="button" id="fch-entrar">Entrar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav></header>
+    <h1 class="fch-gigante" aria-label="Papiro"><span aria-hidden="true">PAPIRO</span></h1>
+    <img class="fch-pantera" src="img/papiro-pantera.webp" alt="Pantera de óculos escrevendo num caderno, mascote do Papiro" width="661" height="585" fetchpriority="high">
+    <div class="fch-fitas" aria-hidden="true">${fita(false)}${fita(true)}</div>
+    <div class="fch-acoes">
+      <a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>
+      <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a>
+    </div>
+    <footer class="fch-rodape"><span>${BANCO_MKT} questões oficiais · raio-x das provas · plano semanal</span><nav><a href="${REL}LogicAcademy-Portatil.exe" download>Windows portátil</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav></footer>
+  </main>`;
   $("#fch-entrar").onclick=()=>{S.verLogin=true;renderLogin()};
+  fetch("versao.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(v=>{const a=$("#fch-v-and"),w=$("#fch-v-win");if(a&&v.android)a.textContent="APK · v"+v.android;if(w&&v.windows)w.textContent="EXE · v"+v.windows}).catch(()=>{});
 }
 function renderLogin(erro){if(fachadaAtiva(erro)){if(!S.authPronto){document.body.classList.remove("menu-aberto");$("#root").innerHTML='<main class="fch"><div class="row muted"><span class="spinner"></span>Carregando…</div></main>';return}renderFachada();return}renderLoginForm(erro)}
 function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
