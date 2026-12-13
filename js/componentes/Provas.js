@@ -23,8 +23,8 @@
   async function json(u) { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); }
   async function base() {
     if (ST.cat) return;
-    const [c, i] = await Promise.all([json("questoes/catalogo-provas.json"), json("provas/indice.json")]);
-    ST.cat = c.provas; ST.conferido = c.conferido; ST.idx = Object.fromEntries(i.map(x => [x.id, x]));
+    const [c, i, f] = await Promise.all([json("questoes/catalogo-provas.json"), json("provas/indice.json"), json("provas/img/creditos.json").catch(() => ({}))]);
+    ST.fotos = f || {}; ST.cat = c.provas; ST.conferido = c.conferido; ST.idx = Object.fromEntries(i.map(x => [x.id, x]));
   }
   async function dadosDe(id) {
     if (ST.dados[id]) return ST.dados[id];
@@ -43,11 +43,13 @@
 
   /* ---------- lista e busca ---------- */
   function ordenar(l) { return l.slice().sort((a, b) => (!!ST.idx[b.id] - !!ST.idx[a.id]) || ((ST.idx[b.id] || {}).n || 0) - ((ST.idx[a.id] || {}).n || 0) || a.nome.localeCompare(b.nome, "pt-BR")); }
+  function foto(p) { const f = (ST.fotos || {})[p.id]; return f ? (APP.base || "") + f.arq : ""; }
   function cartao(p) {
-    const b = ST.idx[p.id], g = grupoDe(p);
-    return `<button type="button" class="pr-cartao pr-${g}" data-prova="${esc(p.id)}"><span class="pr-ic" aria-hidden="true">${ICONE[g]}</span>
+    const b = ST.idx[p.id], g = grupoDe(p), im = foto(p);
+    return `<button type="button" class="pr-cartao pr-${g}" data-prova="${esc(p.id)}">
+      <span class="pr-capa ${im ? "" : "sem"}" aria-hidden="true">${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async" width="480" height="270">` : `<i>${ICONE[g]}</i>`}</span>
       <span class="pr-txt"><b>${esc(p.nome)}</b><small>${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}</small>
-      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">${p.cai ? "Temas que mais caem e edital" : p.so_provas ? "Como ingressar" : "Só o resumo do edital"}</span>`}</span><span class="pr-seta" aria-hidden="true">›</span></button>`;
+      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">${p.cai ? "Temas que mais caem e edital" : p.so_provas ? "Como ingressar" : "Só o resumo do edital"}</span>`}</span></button>`;
   }
   function casa(p, toks) { const alvo = " " + norm([p.nome, p.org, p.tipo].concat(p.al || []).join(" ")); return toks.every(t => alvo.includes(" " + t) || (t.length > 3 && alvo.includes(t))); }
   function analisa(q) {
@@ -120,8 +122,9 @@
     if (!abas.some(([k]) => k === ST.aba)) ST.aba = "resumo";
     CONT.innerHTML = `<div class="page pr-page">
       <button class="btn ghost sm pr-voltar" type="button" id="pr-voltar">← Provas</button>
-      <header class="pr-topo pr-${grupoDe(p)}"><span class="pr-ic pr-ic-g" aria-hidden="true">${ICONE[grupoDe(p)]}</span>
-        <div style="min-width:0"><h1>${esc(p.nome)}</h1><p class="muted">${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}${b ? ` · ${fmtN(b.n)} questões no banco` : ""}</p></div></header>
+      <header class="pr-topo pr-${grupoDe(p)} ${foto(p) ? "com-foto" : ""}">${foto(p) ? `<img class="pr-topo-img" src="${esc(foto(p))}" alt="" decoding="async">` : `<span class="pr-ic pr-ic-g" aria-hidden="true">${ICONE[grupoDe(p)]}</span>`}
+        <div class="pr-topo-t" style="min-width:0"><h1>${esc(p.nome)}</h1><p class="muted">${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}${b ? ` · ${fmtN(b.n)} questões no banco` : ""}</p></div></header>
+      ${foto(p) ? `<p class="pr-credito small muted">${esc(ST.fotos[p.id].credito)}</p>` : ""}
       <div class="pr-acoes">${b ? `<button class="btn primary" type="button" id="pr-treinar">Treinar questões</button>` : ""}<span id="pr-sim"></span>${p.fonte ? `<a class="btn" href="${esc(p.fonte)}" target="_blank" rel="noopener">${p.so_provas ? "Site oficial" : "Edital oficial"} ↗</a>` : ""}</div>
       <div class="pr-abas" role="tablist">${abas.map(([k, n]) => `<button type="button" role="tab" class="pr-aba ${ST.aba === k ? "on" : ""}" data-aba="${k}" aria-selected="${ST.aba === k}">${n}</button>`).join("")}</div>
       <div id="pr-corpo"><div class="card row muted"><span class="spinner"></span>Carregando…</div></div></div>`;

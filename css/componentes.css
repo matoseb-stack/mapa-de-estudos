@@ -995,3 +995,19 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 .auth-limpo .auth-form{max-width:none!important;background:var(--surface);color:var(--fg);border-radius:22px;box-shadow:0 30px 80px -30px rgba(5,12,40,.7)}
 @media (max-width:640px){.auth-limpo{align-content:center}}
 @media (max-width:860px){.auth-limpo .auth-l>.brand{order:0;padding:0}.auth-limpo .auth-l{order:0}}
+
+/* ===== Papiro: pantera de volta na marca, e fotos nas provas ===== */
+.logo,.auth-limpo .brand .logo{background:none!important;box-shadow:none;padding:0;overflow:hidden;border-radius:10px}
+.logo img{width:100%;height:100%;display:block}
+.pr-grade{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pr-cartao{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.pr-capa{display:block;aspect-ratio:16/8;background:var(--sunken);overflow:hidden}
+.pr-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.pr-cartao:hover .pr-capa img{transform:scale(1.05)}
+.pr-capa.sem{display:grid;place-items:center;background:var(--grad)}.pr-capa.sem i{font-style:normal;font-size:2.4rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.pr-cartao .pr-txt{padding:12px 14px 14px;width:100%}
+.pr-topo.com-foto{position:relative;display:block;min-height:clamp(170px,30vw,260px);border-radius:20px;overflow:hidden;color:#fff;background:var(--sunken)}
+.pr-topo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pr-topo.com-foto .pr-topo-t{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(5,12,40,.86))}
+.pr-topo.com-foto h1{color:#fff}.pr-topo.com-foto p{color:rgba(255,255,255,.82)}
+.pr-credito{margin:-6px 2px 0;font-size:.72rem}
