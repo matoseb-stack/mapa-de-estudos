@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://logicacademy.web.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist:wght@500;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
 <meta name="google-adsense-account" content="ca-pub-8981341829843809">
 <style>
 /* Layout: app de produtividade — barra lateral fixa à esquerda com a navegação, área principal com cartões discretos; monocromático preto/branco */
@@ -1114,70 +1114,11 @@ h3 .on-dot{margin-right:4px}
 .chamada-av{animation:hoje-pulso 1.6s ease-out infinite;border-radius:50%}
 @media (max-width:860px){.voz-palco{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande{top:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.voz-palco.grande .vp-grade{flex:1;align-content:center}}
 
-/* ===== Papiro: visual claro e limpo (sem neon) — cartões com borda firme, botões "de apertar", azul da marca ===== */
-:root{
-  --bg:#f6f8fc; --surface:#ffffff; --sunken:#eef2fa; --fg:#1b2437; --muted:#64708a; --line:#e2e8f3; --line-2:#cdd6e6;
-  --inv-bg:#2150d6; --inv-fg:#ffffff; --hover:#f0f4fc; --ring:rgba(33,80,214,.2); --danger:#e0334a; --ok:#18a957;
-  --shadow:none; --brand-dark:#1a3fa8; --brand-soft:#e8eefc;
-  --f-body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Bricolage Grotesque","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif; --f-num:"Geist","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
-  --r:18px; --r-sm:14px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1424; --surface:#161e33; --sunken:#1c2640; --fg:#eef2fb; --muted:#9aa7c4; --line:#27324f; --line-2:#36446a;
-  --inv-bg:#3d6dff; --inv-fg:#ffffff; --hover:#1d2846; --ring:rgba(120,155,255,.28); --danger:#ff6b81; --ok:#3fd283;
-  --shadow:none; --brand-dark:#2a52c9; --brand-soft:#1b2a52}}
-:root[data-theme="dark"]{
-  --bg:#0e1424; --surface:#161e33; --sunken:#1c2640; --fg:#eef2fb; --muted:#9aa7c4; --line:#27324f; --line-2:#36446a;
-  --inv-bg:#3d6dff; --inv-fg:#ffffff; --hover:#1d2846; --ring:rgba(120,155,255,.28); --danger:#ff6b81; --ok:#3fd283;
-  --shadow:none; --brand-dark:#2a52c9; --brand-soft:#1b2a52}
-body{font-size:15px;font-weight:500}
-h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
-h1{font-size:1.7rem}
-.eyebrow{font-weight:800;letter-spacing:.06em}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--inv-bg) 55%,transparent);outline-offset:2px}
-/* marca */
-.logo{width:34px;height:34px;border-radius:10px;background:none!important;overflow:hidden;box-shadow:none!important}
-.logo img{width:100%;height:100%;display:block}
-.brand{font-weight:900;font-size:1.2rem;letter-spacing:-.02em}
-.auth-r .logo{background:none}
-/* botões "de apertar" */
-.btn{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;font-weight:800;padding:9px 16px;box-shadow:none;background:var(--surface);transition:transform .08s,border-color .12s,background .12s}
-.btn:hover{background:var(--hover)}
-.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
-.btn.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--brand-dark)}
-.btn.primary:hover{background:var(--inv-bg);filter:brightness(1.06);opacity:1}
-.btn.ghost{border-color:transparent;background:transparent}
-.btn.ghost:active:not(:disabled){transform:none}
-.btn.sm{padding:5px 12px;border-bottom-width:3px;font-size:.84rem}
-.btn.icon{padding:8px}
-input[type=text],input[type=password],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 13px}
-input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;box-shadow:0 0 0 3px var(--ring)}
-/* cartões */
-.card,.stat,.day,.mat-acc{border:2px solid var(--line);border-radius:var(--r);box-shadow:none;background:var(--surface)}
-.modal.card{border-radius:22px}
-.pill{border-radius:999px;font-weight:800}
-/* menu lateral e barra de baixo */
-.side{background:var(--surface);border-right:2px solid var(--line);padding:16px 12px}
-.nav-sec{font-weight:800;letter-spacing:.07em}
-.nav a{border-radius:14px;font-weight:800;padding:9px 12px;border:2px solid transparent}
-.nav a.on{background:var(--brand-soft);color:var(--inv-bg);border-color:color-mix(in srgb,var(--inv-bg) 35%,transparent)}
-.nav a.on svg{color:var(--inv-bg)}
-.mini-pomo{background:var(--inv-bg);border-radius:14px}
-.tabbar{border-top:2px solid var(--line);background:var(--surface)}
-.tabbar .on,.tabbar a.on,.tabbar button.on{color:var(--inv-bg)}
-.topbar-m{background:var(--surface);border-bottom:2px solid var(--line)}
-.tabs button{font-weight:800}
-.tabs button.on{border-bottom:3px solid var(--inv-bg);color:var(--inv-bg)}
-/* barras e anéis */
-.prog{height:12px;border-radius:999px;background:var(--sunken)}
-.prog i{border-radius:999px;background:var(--inv-bg)}
-.ring .fgc{stroke:var(--inv-bg)}
-.page-h h1{background:none;-webkit-text-fill-color:currentColor}
-::selection{background:color-mix(in srgb,var(--inv-bg) 25%,transparent)}
-
+/* ===== Papiro: interface do Logic Academy (preto e branco, sem neon) — tokens de apoio ===== */
+:root{--brand-soft:var(--sunken);--brand-dark:var(--inv-bg);--f-num:var(--f-body)}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=7.9">
+<link rel="stylesheet" href="css/componentes.css?v=8.1">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -6235,7 +6176,7 @@ function reduzirFoto(file,tam){return new Promise((ok,no)=>{const img=new Image(
 
 /* ================= Aparência (estilos de interface) ================= */
 const ESTILOS=[
-  {k:"moderno",n:"Moderno",d:"Limpo e claro, com Bricolage Grotesque nos títulos e Plus Jakarta Sans no texto. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
+  {k:"moderno",n:"Moderno",d:"Limpo e neutro, com fonte Geist. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
   {k:"suave",n:"Suave",d:"Cantos bem arredondados, sombras leves e fonte Nunito.",mock:["#f3f4f8","#ffffff","#4f46e5","#e8e8f0"]},
   {k:"vidro",n:"Vidro",d:"Cartões translúcidos sobre um fundo em degradê.",mock:["linear-gradient(135deg,#c9d6ff,#e2c6ff)","rgba(255,255,255,.55)","#3b5bdb","rgba(255,255,255,.6)"]},
   {k:"editorial",n:"Editorial",d:"Títulos com serifa e linhas finas, como uma revista.",mock:["#ffffff","#ffffff","#111111","#111111"]},
