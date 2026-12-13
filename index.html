@@ -1183,7 +1183,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
 <script src="js/idiomas/conteudoFrances.js?v=2.9"></script>
 <script src="js/componentes/PatchNotesModal.js?v=2.4"></script>
-<script src="js/componentes/FloatingTimer.js?v=5.6"></script>
+<script src="js/componentes/FloatingTimer.js?v=5.7"></script>
 <script src="js/componentes/ExercicioIdioma.js?v=5.0"></script>
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=5.0"></script>
@@ -5203,7 +5203,7 @@ function ligarHoje(blocos,hojeK){
 function ligarCartaoLembretes(){const l=$("#lemb-ligar");if(l)l.onclick=async()=>{if(await lembAtivar()){toast("Lembretes ligados! 🔔");lembVerificar().catch(()=>{})}const c=$(".lemb-cartao");if(c)c.remove()};
   const n=$("#lemb-agora-nao");if(n)n.onclick=()=>{const p=lembPref();p.dispensado=Date.now();lembSalvarPref(p);const c=$(".lemb-cartao");if(c)c.remove()}}
 function renderInicio(){
-  const p=S.perfil,pl=S.plano,hi=hojeIdx(),hojeK=DIAS[hi].k;
+  const p=S.perfil||{},pl=S.plano,hi=hojeIdx(),hojeK=DIAS[hi].k;
   const blocos=(pl&&pl.semana[hojeK])||[],todos=pl?DIAS.flatMap(x=>pl.semana[x.k]||[]):[],proxB=blocos.find(b=>!b.feito);
   const feitos=todos.filter(b=>b.feito).length,pct=todos.length?Math.round(feitos/todos.length*100):0;
   const dp=p.temProva&&p.dataProva?Math.ceil((new Date(p.dataProva+"T00:00:00")-new Date(new Date().toDateString()))/864e5):null;

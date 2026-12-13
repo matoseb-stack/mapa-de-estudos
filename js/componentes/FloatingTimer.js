@@ -220,7 +220,7 @@
         const w = await documentPictureInPicture.requestWindow({ width: 300, height: 170 }); pipWin = w;
         w.document.head.innerHTML = `<style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100vh;user-select:none}
           .l{display:flex;align-items:center;gap:14px}b{font:600 42px/1 ui-monospace,monospace;letter-spacing:-1px}small{display:block;opacity:.7;font-size:12px;margin-bottom:6px}span{display:block;opacity:.85;font-size:13px;margin-top:6px}
-          button{width:44px;height:44px;border-radius:50%;border:0;background:#22d3ee;color:#0f172a;cursor:pointer;display:grid;place-items:center}.p b{opacity:.6}#c{font-size:13px;opacity:.9;background:rgba(34,197,94,.18);padding:4px 10px;border-radius:999px}#c:empty{display:none}</style>`;
+          button{width:44px;height:44px;border-radius:50%;border:0;background:#5b8cff;color:#0f172a;cursor:pointer;display:grid;place-items:center}.p b{opacity:.6}#c{font-size:13px;opacity:.9;background:rgba(34,197,94,.18);padding:4px 10px;border-radius:999px}#c:empty{display:none}</style>`;
         w.document.body.innerHTML = `<div class="l"><div><small id="r"></small><b id="t"></b><span id="m"></span></div><button id="a" aria-label="Pausar ou continuar"></button></div><div id="c"></div>`;
         w.document.getElementById("a").onclick = () => { if (ultimo && ultimo.ativo) acoes.alternar(ultimo.tipo); };
         w.addEventListener("pagehide", () => { pipWin = null; if (!fechandoPip) { PREF.semAutoAte = Date.now() + 12 * 3600e3; salvar(); } fechandoPip = false; });
@@ -279,7 +279,7 @@
     if (e.ativo) {
       const cy = CH ? 112 : 128;
       if (e.pct != null) { c.strokeStyle = "rgba(255,255,255,.15)"; c.lineWidth = 10; c.beginPath(); c.arc(W / 2, cy, 92, 0, 7); c.stroke();
-        c.strokeStyle = e.tipo === "pomodoro" ? "#22d3ee" : "#4ade80"; c.lineCap = "round"; c.beginPath(); c.arc(W / 2, cy, 92, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * e.pct); c.stroke(); }
+        c.strokeStyle = e.tipo === "pomodoro" ? "#5b8cff" : "#4ade80"; c.lineCap = "round"; c.beginPath(); c.arc(W / 2, cy, 92, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * e.pct); c.stroke(); }
       c.fillStyle = "#fff"; c.font = "600 62px ui-monospace,monospace"; c.globalAlpha = e.rodando ? 1 : 0.6; c.fillText(e.texto, W / 2, cy + 20); c.globalAlpha = 1;
       c.font = "20px system-ui,sans-serif"; c.fillStyle = "rgba(255,255,255,.85)"; c.fillText((e.resumo || "") + (e.rodando ? "" : " · pausado"), W / 2, CH ? 228 : 248);
     } else if (CH) { c.fillStyle = "#fff"; c.font = "64px system-ui"; c.fillText("📞", W / 2, 120); }
