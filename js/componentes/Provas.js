@@ -116,7 +116,7 @@
     if (ST.aberta !== id) { ST.mat = null; ST.tudo = false; ST.aba = "resumo"; }
     if (aba) ST.aba = aba;
     ST.aberta = id; const b = ST.idx[id];
-    const abas = ABAS.filter(([k]) => b ? (k !== "insights" || b.insights) : k === "resumo");
+    const abas = ABAS.filter(([k]) => b ? (k !== "insights" || b.insights) : (k === "resumo" || (k === "raiox" && p.cai))).map(([k, n]) => (!b && k === "raiox" && p.cai.aba) ? [k, p.cai.aba] : [k, n]);
     if (!abas.some(([k]) => k === ST.aba)) ST.aba = "resumo";
     CONT.innerHTML = `<div class="page pr-page">
       <button class="btn ghost sm pr-voltar" type="button" id="pr-voltar">← Provas</button>
@@ -136,7 +136,7 @@
   function corpo() {
     const c = CONT.querySelector("#pr-corpo"); if (!c) return; const id = ST.aberta, b = ST.idx[id], p = ST.cat.find(x => x.id === id), D = ST.dados[id] || {};
     if (ST.aba === "resumo") c.innerHTML = resumo(p, b, D);
-    else if (ST.aba === "raiox") c.innerHTML = raiox(D.raiox);
+    else if (ST.aba === "raiox") c.innerHTML = (!b && p.cai) ? cai(p) : raiox(D.raiox);
     else if (ST.aba === "provas") c.innerHTML = provas(id, b, D.provas || []);
     else if (ST.aba === "insights") c.innerHTML = insights(D.insights);
     else if (ST.aba === "revisao") { revisao(c, id, b, D.raiox); return; }
@@ -145,6 +145,7 @@
     c.querySelectorAll("[data-rx-m]").forEach(x => x.onclick = () => { ST.mat = x.dataset.rxM; ST.tudo = false; corpo(); });
     c.querySelectorAll("[data-bt-mais]").forEach(x => x.onclick = () => { ST.tudo = true; corpo(); });
     c.querySelectorAll("[data-sim]").forEach(x => x.onclick = () => irSimulados(id));
+    c.querySelectorAll("[data-abrir-prova]").forEach(x => x.onclick = () => { ST.aba = "resumo"; abrir(x.dataset.abrirProva); window.scrollTo(0, 0); });
     c.querySelectorAll("[data-ir-aba]").forEach(x => x.onclick = () => { ST.aba = x.dataset.irAba; CONT.querySelectorAll("[data-aba]").forEach(y => { y.classList.toggle("on", y.dataset.aba === ST.aba); y.setAttribute("aria-selected", y.dataset.aba === ST.aba); }); corpo(); });
   }
 
@@ -155,8 +156,17 @@
         ${p.fonte ? `<p class="small muted">Conteúdo conferido com o edital oficial${ST.conferido ? ` (${esc(ST.conferido)})` : ""}. <a href="${esc(p.fonte)}" target="_blank" rel="noopener">Abrir o edital ↗</a></p>` : ""}</div>
       ${b ? `<div class="card stack"><h2>No Papiro</h2><p>${fmtN(b.n)} questões oficiais de ${b.anos[0] === b.anos[1] ? b.anos[0] : `${b.anos[0]} a ${b.anos[1]}`}, todas com gabarito. Veja o que mais cai, as provas antigas e treine por assunto.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-ir-aba="raiox">O que mais cai</button><button class="btn" type="button" data-ir-aba="provas">Provas antigas</button>${D.insights ? `<button class="btn" type="button" data-ir-aba="insights">Insights</button>` : ""}</div></div>`
-        : `<div class="card stack"><h2>Questões desta prova</h2><p class="small muted">Ainda não temos as questões desta prova no banco. O conteúdo do edital está logo abaixo, e as provas parecidas que já temos podem ajudar na preparação.</p></div>`}
+        : `<div class="card stack"><h2>Questões desta prova</h2><p class="small muted">Ainda não temos as questões desta prova no banco. O conteúdo do edital está logo abaixo, e as provas parecidas que já temos podem ajudar na preparação.</p>
+          ${p.cai ? `<div><button class="btn" type="button" data-ir-aba="raiox">${esc(p.cai.aba || "O que mais cai")}</button></div>` : ""}
+          ${(p.ponte || []).length ? `<div class="row" style="gap:8px;flex-wrap:wrap">${p.ponte.map(([pid, txt]) => `<button class="btn" type="button" data-abrir-prova="${esc(pid)}">${esc(txt)}</button>`).join("")}</div>` : ""}</div>`}
       ${mats.length ? `<div class="card stack"><h2>Matérias e assuntos do edital</h2><div class="pr-edital">${mats.map(([nome, n, tops]) => `<details class="pr-mat"><summary><b>${esc(nome)}</b>${n ? `<span class="pr-q">${n} questões</span>` : ""}</summary><ul>${(tops || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}</div></div>` : ""}</div>`;
+  }
+  function cai(p) {
+    const C = p.cai;
+    return `<div class="stack">
+      <div class="card stack"><h2>${esc(C.aba || "O que mais cai")}</h2><p class="small muted">${esc(C.nota)}</p></div>
+      <div class="pr-cai">${C.materias.map(m => `<div class="card stack"><h3>${esc(m.nome)}</h3><ul class="pr-cai-l">${m.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${m.obs ? `<p class="small muted">${esc(m.obs)}</p>` : ""}</div>`).join("")}</div>
+      <div class="card stack"><h3>Fontes</h3><ul class="small ins-fontes">${C.fontes.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div></div>`;
   }
   function raiox(R) {
     if (!R) return `<div class="card">Sem dados desta prova.</div>`;

@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://logicacademy.web.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Geist:wght@500;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist:wght@500;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
 <meta name="google-adsense-account" content="ca-pub-8981341829843809">
 <style>
 /* Layout: app de produtividade — barra lateral fixa à esquerda com a navegação, área principal com cartões discretos; monocromático preto/branco */
@@ -1119,7 +1119,7 @@ h3 .on-dot{margin-right:4px}
   --bg:#f6f8fc; --surface:#ffffff; --sunken:#eef2fa; --fg:#1b2437; --muted:#64708a; --line:#e2e8f3; --line-2:#cdd6e6;
   --inv-bg:#2150d6; --inv-fg:#ffffff; --hover:#f0f4fc; --ring:rgba(33,80,214,.2); --danger:#e0334a; --ok:#18a957;
   --shadow:none; --brand-dark:#1a3fa8; --brand-soft:#e8eefc;
-  --f-body:"Nunito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Nunito",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Bricolage Grotesque","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif; --f-num:"Geist","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
   --r:18px; --r-sm:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -1177,7 +1177,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;
 
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=7.5">
+<link rel="stylesheet" href="css/componentes.css?v=7.6">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1188,7 +1188,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=5.0"></script>
 <script src="js/componentes/Simulados.js?v=1.4"></script>
-<script src="js/componentes/Provas.js?v=1.1"></script>
+<script src="js/componentes/Provas.js?v=1.2"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=5.9"></script>
 <script src="js/componentes/Pro.js?v=5.1"></script>
@@ -1245,7 +1245,7 @@ const PRESET_ESPCEX={nome:"EsPCEx",banca:"Exército Brasileiro (DECEx)",dataProv
    Quando sair um edital novo, basta editar esse arquivo: o código não muda. */
 const PISM_SERIE={1:"1ª série do ensino médio",2:"2ª série do ensino médio",3:"3ª série do ensino médio"};
 let CATALOGO=[],CURSOS_FAC=[],CATALOGO_CONFERIDO="";
-const catalogoPronto=fetch("questoes/catalogo-provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{CATALOGO=j.provas||[];CURSOS_FAC=j.cursos||[];CATALOGO_CONFERIDO=j.conferido||""}).catch(e=>console.warn("catálogo de provas",e));
+const catalogoPronto=fetch("questoes/catalogo-provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{CATALOGO=(j.provas||[]).filter(p=>!p.so_provas);CURSOS_FAC=j.cursos||[];CATALOGO_CONFERIDO=j.conferido||""}).catch(e=>console.warn("catálogo de provas",e));
 const TIPOS_DA_CATEGORIA={vestibular:["Vestibular","Seriado"],militar:["Militar"],direito:["Direito"],concurso:["Concurso"],idiomas:["Idioma"],faculdade:["Curso"]};
 function alvosDaCategoria(cat){const t=TIPOS_DA_CATEGORIA[cat];if(!t)return [];return CATALOGO.concat(CURSOS_FAC).filter(e=>t.includes(e.tipo)||(cat==="vestibular"&&e.id==="encceja"))}
 const alvoPorId=id=>id?CATALOGO.concat(CURSOS_FAC).find(e=>e.id===id)||null:null;
@@ -1430,7 +1430,7 @@ const I={
 Object.assign(I,{flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',biblio:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.3-1 3.2 14.8-3.3 1z"/>'});
 const ico=(n,cls)=>`<svg class="i ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const DIF_NOMES=["Muito fácil","Fácil","Média","Difícil","Muito difícil"],DOM_NOMES=["Não sei nada","Sei pouco","Razoável","Sei bem","Domino"];
-const LOGO=`<img src="icones/icone-192.png?v=5" alt="" width="32" height="32" decoding="async">`;
+const LOGO=`<b class="logo-p" aria-hidden="true">P</b>`;
 
 /* ================= Estado ================= */
 const STANDALONE=!(window.claude&&window.claude.use);
@@ -5080,20 +5080,20 @@ function renderShell(){
       <main id="main"></main>
     </div>
     <div id="voz-flut" class="voz-flut mini-voz" hidden data-voz="abrir" role="button" tabindex="0" aria-label="Abrir canal de voz"></div>
-    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
+    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"],["simulados","Simulados","target"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
   </div>`;
   $$("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go)}));
   $("[data-theme-lbl]").onclick=trocarTema;
   $("#btn-sair").onclick=sair;
   $("#side-me").onclick=()=>go("perfil");
   $("#mini-pomo").onclick=()=>go("pomodoro");$("#mini-crono").onclick=()=>go("cronometro");tickCrono();
-  $("#menu-btn").onclick=abrirMenu;$("#tab-mais").onclick=abrirMenu;
+  $("#menu-btn").onclick=abrirMenu;$("#tab-mais").onclick=()=>{if(ehCelular())abrirMenu();else alternarLateral()};
   $("#ovl").onclick=fecharMenu;ligarLateral();
   renderSideUser();renderView();tickPomo();atualizarBadgeDesafios();vozUI();
   clearTimeout(S.novidadesT);S.novidadesT=setTimeout(mostrarNovidades,1500);
 }
 // ---- barra lateral: recolher no computador, gaveta no celular, seções que abrem e fecham ----
-function lateral(){let l=null;try{l=JSON.parse(localStorage.getItem("la_lateral")||"null")}catch(e){}l=l||{};return {rec:!!l.rec,fech:Array.isArray(l.fech)?l.fech:["Mais ferramentas"]}}
+function lateral(){let l=null;try{l=JSON.parse(localStorage.getItem("la_lateral")||"null")}catch(e){}l=l||{};return {rec:l.rec===undefined?true:!!l.rec,fech:Array.isArray(l.fech)?l.fech:["Mais ferramentas"]}}
 function salvarLateral(l){try{localStorage.setItem("la_lateral",JSON.stringify(l))}catch(e){}}
 const ehCelular=()=>matchMedia("(max-width:860px)").matches;
 function abrirMenu(){const sh=$("#shell");if(!sh)return;sh.classList.add("open");document.body.classList.add("menu-aberto");document.documentElement.classList.add("menu-aberto");const a=$("#nav a.on")||$("#nav a");setTimeout(()=>{try{(a||$("#side-toggle")).focus({preventScroll:true})}catch(e){}},50)}
@@ -5239,23 +5239,18 @@ function renderInicio(){
   $("#main").innerHTML=`<div class="page">
     ${S.mode!=="nuvem"?`<div class="card flat aviso-visit"><span>${ico("user")}<b>Modo visitante:</b> seu plano e seu progresso ficam salvos só neste aparelho.</span><button class="btn sm primary" type="button" id="visit-conta">Criar conta e salvar na nuvem</button></div>`:""}
     ${!EH_APP&&"Notification" in window&&Notification.permission==="default"&&lembPref().ligado&&!lembPref().dispensado?`<div class="card lemb-cartao"><span class="lemb-ic">🔔</span><div style="flex:1;min-width:0"><b>Ligue os lembretes de estudo</b><div class="small muted">Avisamos do próximo bloco, da meta do dia e quando sua sequência estiver em risco.</div></div><div class="row" style="gap:6px"><button class="btn sm primary" type="button" id="lemb-ligar">Ligar</button><button class="btn sm ghost" type="button" id="lemb-agora-nao">Agora não</button></div></div>`:""}
-    <div class="ini-head"><span class="eyebrow">${DIAS[hi].n}, ${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}${descObjetivo(p)?" · "+esc(descObjetivo(p)):""}</span>
+    <div class="ini-head"><span class="eyebrow">${DIAS[hi].n}, ${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</span>
       <h1>${saud}${nome?", "+esc(nome):""}</h1></div>
     ${timerCartaoHtml(blocos,hojeK,proxB)}
-    <div class="stats">
-      <div class="stat stat-meta">${anelMeta(minutosDia(dataISO()),metaHoje())}<div style="min-width:0"><div class="eyebrow">Meta de hoje</div><div class="v" style="font-size:1.25rem">${fmtH(minutosDia(dataISO()))}</div><div class="s">de ${fmtH(metaHoje())}${minutosDia(dataISO())>=metaHoje()?" · batida!":""}</div></div></div>
-      ${tileEstudo7()}
-      ${tileQuestoes7()}
-      ${dp!=null?`<div class="stat"><div class="eyebrow">${esc(p.nomeProva||"Prova")}</div><div class="v">${dp>=0?dp+(dp===1?" dia":" dias"):"já passou"}</div><div class="s">até a prova · semana ${feitos}/${todos.length}</div><div class="prog" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>`
-        :`<div class="stat"><div class="eyebrow">Semana</div><div class="v">${feitos}/${todos.length}</div><div class="s">blocos do plano feitos</div><div class="prog" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>`}
-    </div>
     <div class="cols">
       ${cartaoHoje(blocos,hojeK)}
       <div class="stack">
-        ${(()=>{const rv=revisoesPendentes();return `<div class="card"><div class="card-h"><h3>Revisões de hoje</h3><a class="small muted" href="#estatisticas" data-link="estatisticas">Ver todas</a></div>
-          ${rv.length?`<div class="list">${rv.slice(0,5).map(revisaoLinha).join("")}</div>${rv.length>5?`<p class="small muted">+${rv.length-5} revisões</p>`:""}`:`<p class="small muted">Nenhuma revisão para hoje. Ao finalizar uma sessão, escreva o assunto para agendar revisões em 1, 7 e 30 dias.</p>`}</div>`})()}
-        ${prox.length?`<div class="card"><div class="card-h"><h3>Próximos tópicos · ${esc(ed.nome)}</h3></div><div class="list">${prox.map(x=>`<div class="li" style="grid-template-columns:minmax(0,1fr)"><div style="min-width:0"><div class="eyebrow">${esc(x.m)}</div><div class="small">${esc(x.t.t)}</div></div></div>`).join("")}</div></div>`
-          :`<div class="card stack sm"><h3>Vai fazer uma prova?</h3><p class="small muted">Envie o edital ou escreva o nome da prova para ver os tópicos cobrados, matéria por matéria.</p><button class="btn sm" type="button" data-link="edital">${ico("scan")}Escanear edital</button></div>`}
+        <div class="card ini-resumo">
+          <div class="ir-i"><span class="eyebrow">Meta de hoje</span><b>${fmtH(minutosDia(dataISO()))}</b><small>de ${fmtH(metaHoje())}${minutosDia(dataISO())>=metaHoje()?" · batida!":""}</small><div class="prog"><i style="width:${Math.min(100,metaHoje()?Math.round(minutosDia(dataISO())/metaHoje()*100):0)}%"></i></div></div>
+          <div class="ir-i"><span class="eyebrow">Últimos 7 dias</span><b>${fmtH([0,1,2,3,4,5,6].reduce((t,k)=>t+minutosDia(diasAtras(k)),0))}</b><small><a href="#estatisticas" data-link="estatisticas">Ver estatísticas</a></small></div>
+          <div class="ir-i"><span class="eyebrow">${dp!=null?esc(p.nomeProva||"Prova"):"Semana"}</span><b>${dp!=null?(dp>=0?dp+(dp===1?" dia":" dias"):"já passou"):feitos+"/"+todos.length}</b><small>${dp!=null?"até a prova":"blocos feitos"}</small></div>
+        </div>
+        ${(()=>{const rv=revisoesPendentes();return rv.length?`<div class="card"><div class="card-h"><h3>Revisões de hoje</h3><a class="small muted" href="#estatisticas" data-link="estatisticas">Ver todas</a></div><div class="list">${rv.slice(0,4).map(revisaoLinha).join("")}</div>${rv.length>4?`<p class="small muted">+${rv.length-4} revisões</p>`:""}</div>`:""})()}
       </div>
     </div></div>`;
   ligarTimerCartao(blocos,hojeK);
@@ -6238,7 +6233,7 @@ function reduzirFoto(file,tam){return new Promise((ok,no)=>{const img=new Image(
 
 /* ================= Aparência (estilos de interface) ================= */
 const ESTILOS=[
-  {k:"moderno",n:"Moderno",d:"Limpo e claro, com fonte Nunito. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
+  {k:"moderno",n:"Moderno",d:"Limpo e claro, com Bricolage Grotesque nos títulos e Plus Jakarta Sans no texto. O padrão do site.",mock:["#fafafa","#ffffff","#0a0a0a","#e4e4e7"]},
   {k:"suave",n:"Suave",d:"Cantos bem arredondados, sombras leves e fonte Nunito.",mock:["#f3f4f8","#ffffff","#4f46e5","#e8e8f0"]},
   {k:"vidro",n:"Vidro",d:"Cartões translúcidos sobre um fundo em degradê.",mock:["linear-gradient(135deg,#c9d6ff,#e2c6ff)","rgba(255,255,255,.55)","#3b5bdb","rgba(255,255,255,.6)"]},
   {k:"editorial",n:"Editorial",d:"Títulos com serifa e linhas finas, como uma revista.",mock:["#ffffff","#ffffff","#111111","#111111"]},
