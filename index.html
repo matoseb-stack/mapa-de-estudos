@@ -1177,7 +1177,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--inv-bg);outline:none;
 
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=7.1">
+<link rel="stylesheet" href="css/componentes.css?v=7.3">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1574,7 +1574,7 @@ async function iniciarCaps(){
     try{await carregarScript("firebase-config.js")}catch(e){}
     try{FB=await iniciarFirebase()}catch(e){FB=null}
     if(FB){S.db=FB.db;S.userCap={id:async()=>FB.auth.currentUser?FB.auth.currentUser.uid:null,me:async()=>({name:FB.auth.currentUser&&FB.auth.currentUser.displayName||""})};
-      FB.auth.onAuthStateChanged(u=>{if(u&&!S.mode)entrar("nuvem")})}
+      FB.auth.onAuthStateChanged(u=>{S.authPronto=true;if(u&&!S.mode)entrar("nuvem");else if(!u&&!S.mode)renderLogin(S.erroLogin)})}else{S.authPronto=true}
     S.caps=true;if(!S.mode)renderLogin(S.erroLogin);return}
   const [u,d,sm]=await Promise.all([cap("user"),cap("db"),cap("sample")]);S.userCap=u;S.db=d;S.sample=sm;S.caps=true;if(!S.mode)renderLogin();
 }
@@ -1582,7 +1582,31 @@ iniciarCaps();
 
 /* ================= Login ================= */
 var PRECO_ACESSO_TXT="R$ 10,00";
-function renderLogin(erro){document.body.classList.remove("menu-aberto");
+/* Fachada (só no navegador): downloads dos apps com os diferenciais passando atrás. Os apps e quem pediu para entrar vão direto ao login. */
+const DIFERENCIAIS=["Mais de 11 mil questões oficiais","Raio-x do que mais cai em cada prova","Provas antigas com gabarito","Simulados com cronômetro","Plano semanal automático","Pomodoro e cronômetro","Revisão em 1, 7 e 30 dias","ENEM · PISM · PAS","EsPCEx · EFOMM · Escola Naval","Caderno de erros","Estatísticas de estudo","Funciona no celular e no computador"];
+function souAppInstalado(){return /LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||window.LogicAndroid)}
+function fachadaAtiva(erro){return STANDALONE&&!souAppInstalado()&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
+function renderFachada(){document.body.classList.remove("menu-aberto");
+  const linha=(ini,rev)=>{const l=DIFERENCIAIS.slice(ini).concat(DIFERENCIAIS.slice(0,ini));const h=l.map(t=>`<span class="fch-chip">${t}</span>`).join("");return `<div class="fch-linha${rev?" rev":""}">${h}${h}</div>`};
+  const REL="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/";
+  $("#root").innerHTML=`<main class="fch">
+    <div class="fch-fundo" aria-hidden="true">${linha(0,false)}${linha(4,true)}${linha(8,false)}${linha(2,true)}${linha(6,false)}</div>
+    <section class="fch-centro">
+      <div class="brand fch-marca"><span class="logo">${LOGO}</span>Papiro</div>
+      <h1>Estude com direção.</h1>
+      <p class="muted">${BANCO_MKT.charAt(0).toUpperCase()+BANCO_MKT.slice(1)} questões oficiais, raio-x das provas e plano semanal. Baixe o app.</p>
+      <div class="fch-botoes">
+        <a class="btn primary fch-dl" href="${REL}LogicAcademy.apk" download><span aria-hidden="true">🤖</span>Baixar para Android</a>
+        <a class="btn primary fch-dl" href="${REL}LogicAcademy-Instalador.exe" download><span aria-hidden="true">🖥️</span>Baixar para Windows</a>
+      </div>
+      <a class="fch-mini" href="${REL}LogicAcademy-Portatil.exe" download>Windows sem instalar (portátil)</a>
+      <div class="fch-baixo"><button type="button" class="fch-link" id="fch-entrar">Já tenho conta · entrar pelo navegador</button><a class="fch-link" href="amostra">10 questões grátis</a></div>
+      <div class="fch-leis"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></div>
+    </section></main>`;
+  $("#fch-entrar").onclick=()=>{S.verLogin=true;renderLogin()};
+}
+function renderLogin(erro){if(fachadaAtiva(erro)){if(!S.authPronto){document.body.classList.remove("menu-aberto");$("#root").innerHTML='<main class="fch"><div class="row muted"><span class="spinner"></span>Carregando…</div></main>';return}renderFachada();return}renderLoginForm(erro)}
+function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
   // vindo da amostra grátis (?criar=1): abre direto na aba de cadastro
   if(S.authTab==null&&/[?&]criar=1\b/.test(location.search))S.authTab="criar";
   const ok=S.caps&&S.userCap&&S.db;

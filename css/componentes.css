@@ -879,3 +879,23 @@ html,body{overflow-x:clip}
 .rx-barra{display:block;height:10px;border-radius:999px;background:var(--sunken);overflow:hidden}.rx-barra span{display:block;height:100%;border-radius:999px}
 .qb-chip{border:2px solid var(--line);border-radius:999px;font-weight:800}.qb-chip.on{border-color:var(--inv-bg);background:var(--brand-soft);color:var(--inv-bg)}
 a.btn{text-decoration:none}
+
+/* ===== Papiro: fachada (downloads com os diferenciais passando atrás) ===== */
+.fch{position:relative;min-height:100dvh;display:grid;place-items:center;overflow:hidden;padding:32px 20px;background:var(--bg)}
+.fch-fundo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:18px;pointer-events:none}
+.fch-linha{display:flex;gap:16px;width:max-content;animation:fchAnda 70s linear infinite}
+.fch-linha.rev{animation-direction:reverse;animation-duration:85s}
+.fch-linha:nth-child(3){animation-duration:95s}
+.fch-chip{flex:none;padding:12px 22px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:color-mix(in srgb,var(--fg) 62%,transparent);font-weight:800;font-size:1.02rem;white-space:nowrap}
+@keyframes fchAnda{to{transform:translateX(-50%)}}
+.fch-centro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:520px;padding:40px 28px;border-radius:32px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.fch-centro h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:900;letter-spacing:-.03em}
+.fch-marca{font-size:1.5rem}.fch-marca .logo{width:44px;height:44px;border-radius:13px}
+.fch-botoes{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:8px}
+.fch-dl{width:100%;padding:16px 22px;font-size:1.12rem;gap:12px}
+.fch-mini{font-size:.86rem;font-weight:700;color:var(--muted)}
+.fch-baixo{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:center;margin-top:10px;color:var(--muted)}
+.fch-link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:800;color:var(--inv-bg);text-decoration:none}
+.fch-link:hover{text-decoration:underline}
+.fch-leis{display:flex;gap:14px;font-size:.78rem}.fch-leis a{color:var(--muted);text-decoration:none}.fch-leis a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.fch-linha{animation:none}}
