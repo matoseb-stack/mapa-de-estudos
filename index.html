@@ -306,6 +306,10 @@ details>summary{cursor:pointer;font-weight:500}
 @media (max-width:640px){ .week{grid-template-columns:1fr} }
 @media (max-width:480px){ .stats{grid-template-columns:1fr 1fr} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+html[data-sem-anim] *,html[data-sem-anim] *::before,html[data-sem-anim] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-sem-anim] .nat-neve,html[data-sem-anim] .nat-luzes{display:none}
+html[data-leitura] body{letter-spacing:.035em;word-spacing:.1em;line-height:1.8}
+html[data-leitura] .small,html[data-leitura] p,html[data-leitura] li{line-height:1.8}
 
 /* ===== Personalização: cor de destaque, estilos de interface, texto, densidade e cantos ===== */
 :root{--accent:var(--inv-bg);--accent-fg:var(--inv-fg);--accent-soft:color-mix(in srgb,var(--accent) 12%,transparent);--f-head:var(--f-body)}
@@ -1491,10 +1495,10 @@ function ligarLoginEmail(){
   const g=$("#btnGoogle");if(g)g.onclick=()=>loginProvedor("google");
   const f=$("#f-email");if(!f||!FB)return;const msg=t=>{$("#au-msg").textContent=t;$("#au-msg").className="small "+(t?"err":"")};
   f.addEventListener("submit",async e=>{e.preventDefault();const email=$("#au-email").value.trim(),senha=$("#au-senha").value;const nm=$("#au-nome")?$("#au-nome").value.trim():"";
-    if(!email){msg("Digite seu e-mail.");return}if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}if(S.authTab==="criar"&&!nm){msg("Digite seu nome.");return}
+    if(!email){msg("Digite seu e-mail.");return}if(senha.length<6){msg("A senha precisa ter pelo menos 6 caracteres.");return}if(S.authTab==="criar"&&!nm){msg("Digite seu nome.");return}if(S.authTab==="criar"&&!($("#au-termos")&&$("#au-termos").checked)){msg("Marque a caixa para aceitar os termos e confirmar a idade.");return}
     $("#au-ok").disabled=true;msg("");
     const cup=$("#au-cupom")?normCupom($("#au-cupom").value):"";guardarCupomPendente(cup);
-    try{if(S.authTab==="criar"){S.nomeCadastro=nm;const r=await FB.auth.createUserWithEmailAndPassword(email,senha);try{await r.user.updateProfile({displayName:nm})}catch(_){}}
+    try{if(S.authTab==="criar"){S.nomeCadastro=nm;const r=await FB.auth.createUserWithEmailAndPassword(email,senha);try{await r.user.updateProfile({displayName:nm})}catch(_){}try{FB.auth.languageCode="pt-BR";await r.user.sendEmailVerification()}catch(_){}}
       else await FB.auth.signInWithEmailAndPassword(email,senha)}
     catch(err){msg(msgErroEmail(err));$("#au-ok").disabled=false}});
   const esq=$("#au-esqueci");if(esq)esq.onclick=()=>enviarRedefinicao($("#au-email").value.trim(),esq,$("#au-msg"));
@@ -1529,6 +1533,9 @@ var PRECO_ACESSO_TXT="R$ 10,00";
 /* Fachada (só no navegador): downloads dos apps com os diferenciais passando atrás. Os apps e quem pediu para entrar vão direto ao login. */
 const DIFERENCIAIS=["Mais de 11 mil questões oficiais","Raio-x do que mais cai em cada prova","Provas antigas com gabarito","Simulados com cronômetro","Plano semanal automático","Pomodoro e cronômetro","Revisão em 1, 7 e 30 dias","ENEM · PISM · PAS","EsPCEx · EFOMM · Escola Naval","Caderno de erros","Estatísticas de estudo","Funciona no celular e no computador"];
 function souAppInstalado(){return /LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||window.LogicAndroid)}
+/* App da Play Store: o app nativo diz "play" em LogicAndroid.canal(). Nele não há atualização por APK, janelinha por cima de outros apps, chamadas, login Google/Apple nem venda de assinatura (regras da Play). */
+try{const _d=document.documentElement;if(localStorage.getItem("la_sem_anim")==="1")_d.dataset.semAnim="1";if(localStorage.getItem("la_leitura")==="1")_d.dataset.leitura="1"}catch(e){}
+const PLAY=(()=>{try{return !!(window.LogicAndroid&&typeof window.LogicAndroid.canal==="function"&&window.LogicAndroid.canal()==="play")}catch(e){return false}})();
 function provavelLogado(){try{for(let i=0;i<localStorage.length;i++){if(String(localStorage.key(i)).indexOf("firebase:authUser:")===0)return true}}catch(e){}return false}
 function fachadaAtiva(erro){return STANDALONE&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
 function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;document.body.classList.remove("menu-aberto");
@@ -1573,7 +1580,7 @@ function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
       <div class="stack sm auth-hero">
         <h1>Sua aprovação começa aqui.</h1>
         <p class="muted" style="font-size:1.02rem;max-width:50ch">${BANCO_MKT} questões oficiais com gabarito, o raio-x do que mais cai em cada prova, simulados, plano semanal automático e cronômetro para estudar com foco.</p>
-        <div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>
+        ${PLAY?"":`<div class="acesso-tag"><b>${PRECO_ACESSO_TXT}</b><span>por mês · Pix pelo WhatsApp · sem renovação automática</span></div>`}
         <div class="row" style="gap:8px;flex-wrap:wrap">${STANDALONE?`<button class="btn primary auth-ir-criar" type="button" id="au-ir-criar">Criar conta</button>`:""}${APP_LOCAL?"":`<a class="btn" href="amostra">Testar 10 questões grátis</a>`}</div>
       </div>
       <div class="card stack auth-form" id="auth-form" style="max-width:420px">
@@ -1583,13 +1590,13 @@ function renderLoginForm(erro){document.body.classList.remove("menu-aberto");
           ${S.authTab==="criar"?`<div class="field"><label for="au-nome">Seu nome</label><input type="text" id="au-nome" autocomplete="name" maxlength="40" ${FB?"":"disabled"}></div>`:""}
           <div class="field"><label for="au-email">E-mail</label><input type="email" id="au-email" autocomplete="email" inputmode="email" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%"></div>
           <div class="field"><label for="au-senha">Senha</label><input type="password" id="au-senha" autocomplete="${S.authTab==="criar"?"new-password":"current-password"}" minlength="6" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%">${S.authTab==="criar"?'<span class="hint">Pelo menos 6 caracteres.</span>':""}</div>
-          ${S.authTab==="criar"?`<div class="field"><label for="au-cupom">Cupom de entrada <span class="muted">(opcional)</span></label><input type="text" id="au-cupom" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Se você ganhou um cupom, digite aqui" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%"></div>`:""}
+          ${S.authTab==="criar"?`<label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="au-termos" style="margin-top:3px"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Tenho 13 anos ou mais e, se tenho menos de 18, um responsável autorizou o meu cadastro.</span></label><div class="field"><label for="au-cupom">Cupom de entrada <span class="muted">(opcional)</span></label><input type="text" id="au-cupom" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Se você ganhou um cupom, digite aqui" ${FB?"":"disabled"} style="background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 11px;width:100%"></div>`:""}
           <button class="btn primary" type="submit" id="au-ok" ${FB?"":"disabled"} style="padding:11px">${S.authTab==="criar"?"Criar minha conta":"Entrar"}</button>
           ${S.authTab!=="criar"?`<button class="btn ghost sm" type="button" id="au-esqueci" ${FB?"":"disabled"} style="align-self:flex-start">Esqueci minha senha</button>`:""}
           <p class="small" id="au-msg" role="status"></p>
         </form>
-        ${FB&&FB.cfg.google?`<button class="btn" id="btnGoogle" type="button" style="padding:11px">${G_ICON}Entrar com Google</button>`:""}
-        <p class="hint">${!S.caps?'<span class="row"><span class="spinner"></span>Preparando o login…</span>':FB?"Crie sua conta, assine por "+PRECO_ACESSO_TXT+" por mês e comece. Perfil, plano e progresso ficam salvos na nuvem e abrem em qualquer dispositivo.":"O login ainda não foi ligado neste site."}</p>`
+        ${FB&&FB.cfg.google&&!PLAY?`<button class="btn" id="btnGoogle" type="button" style="padding:11px">${G_ICON}Entrar com Google</button>`:""}
+        <p class="hint">${!S.caps?'<span class="row"><span class="spinner"></span>Preparando o login…</span>':FB?(PLAY?"Entre com sua conta ou crie uma nova. Perfil, plano e progresso ficam salvos na nuvem e abrem em qualquer dispositivo.":"Crie sua conta, assine por "+PRECO_ACESSO_TXT+" por mês e comece. Perfil, plano e progresso ficam salvos na nuvem e abrem em qualquer dispositivo."):(navigator.onLine===false?"Sem conexão com a internet. Conecte-se e tente de novo.":"Não foi possível carregar o login agora. Confira a internet e recarregue a página.")}</p>`
         :`<button class="btn primary" id="btnNuvem" type="button" ${ok?"":"disabled"} style="padding:11px">${ico("user")}Entrar com minha conta</button>
         <p class="hint">${!S.caps?'<span class="row"><span class="spinner"></span>Verificando a conexão com sua conta…</span>':ok?"Seu perfil, plano e progresso ficam salvos na nuvem e abrem em qualquer dispositivo. Grupos, chat e ranking exigem login.":"Login indisponível nesta visualização. Abra a página no claude.ai com sua conta conectada."}</p>`}
         ${erro?`<p class="err">${esc(erro)}</p>`:""}
@@ -2545,40 +2552,72 @@ function renderAssinar(){
       <div class="stack sm">
         <span class="pill solid" style="align-self:flex-start">Assinatura</span>
         <h1>${venceu?`${nome?esc(nome)+", sua":"Sua"} assinatura venceu`:`${nome?esc(nome)+", falta":"Falta"} só um passo`}</h1>
-        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":"Para usar o Papiro, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta."}</p>
+        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":(PLAY?"Entre com uma conta que já tenha acesso ativo ou use um cupom de entrada. Seu plano e seu progresso ficam salvos na sua conta.":"Para usar o Papiro, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta.")}</p>
       </div>
       <div class="card stack acesso-card" style="max-width:440px">
-        <div class="acesso-preco"><b>${PRECO_ACESSO}</b><span>/mês</span></div>
+        ${PLAY?`<p class="small muted" style="margin:0">Seu acesso ainda não está ativo nesta conta.</p>`:`<div class="acesso-preco"><b>${PRECO_ACESSO}</b><span>/mês</span></div>
         <p class="small muted" style="margin:0">Pagamento por Pix, combinado pelo WhatsApp. Vale 31 dias, sem renovação automática.</p>
         <button class="btn primary" type="button" id="ac-assinar" style="padding:12px">${ico("send")}${pend?"Falar de novo no WhatsApp":venceu?"Renovar pelo WhatsApp":"Assinar pelo WhatsApp"}</button>
-        ${pend?`<p class="small" style="margin:0"><b>Pedido enviado.</b> Assim que o Pix for confirmado, esta tela abre sozinha.</p>`:`<p class="small muted" style="margin:0">Depois de enviar a mensagem e pagar, a liberação acontece em poucos minutos e esta tela abre sozinha.</p>`}
+        ${pend?`<p class="small" style="margin:0"><b>Pedido enviado.</b> Assim que o Pix for confirmado, esta tela abre sozinha.</p>`:`<p class="small muted" style="margin:0">Depois de enviar a mensagem e pagar, a liberação acontece em poucos minutos e esta tela abre sozinha.</p>`}`}
         <form class="acesso-cupom" id="ac-cupom-f" novalidate>
           <label for="ac-cupom" class="small"><b>Tem um cupom de entrada?</b></label>
           <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="ac-cupom" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Digite o cupom" value="${esc(cupomPendente())}"><button class="btn" type="submit" id="ac-cupom-ok">Usar cupom</button></div>
-          <p class="small" id="ac-cupom-msg" role="status"></p>
+          <p class="small ${S.cupomMsg&&S.cupomMsg.err?"err":""}" id="ac-cupom-msg" role="status">${S.cupomMsg?esc(S.cupomMsg.t):""}</p>
         </form>
         <p class="hint">Código da sua conta: <span class="mono">${esc(S.uid||"")}</span></p>
-        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" id="ac-sair">Sair da conta</button><a class="btn ghost sm" href="termos.html#teste-gratis" target="_blank" rel="noopener">Termos</a></div>
+        <div class="row" style="gap:8px"><button class="btn ghost sm" type="button" id="ac-sair">Sair da conta</button><button class="btn ghost sm" type="button" id="ac-excluir">Excluir conta</button><a class="btn ghost sm" href="termos.html#teste-gratis" target="_blank" rel="noopener">Termos</a></div>
       </div>
     </section>
     <aside class="auth-r">
       <div class="brand"><span class="logo">${LOGO}</span></div>
       ${BENEFICIOS_ACESSO.map(([i,t,d])=>`<div class="feat"><span>${ico(i)}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
     </aside></div>`;
-  $("#ac-sair").onclick=()=>{S.bloqueado=false;S.aposPagar=null;sair()};
+  $("#ac-sair").onclick=()=>{S.bloqueado=false;S.aposPagar=null;sair()};$("#ac-excluir").onclick=excluirContaUI;
   const fc=$("#ac-cupom-f");fc.addEventListener("submit",e=>{e.preventDefault();tentarCupom(normCupom($("#ac-cupom").value))});
   // cupom digitado no cadastro: tenta sozinho uma vez
   if(cupomPendente()&&!S.cupomTentado){S.cupomTentado=true;tentarCupom(cupomPendente())}
-  $("#ac-assinar").onclick=()=>{const url=linkPedidoWhatsApp("mensal");if(!url){toast("A assinatura pelo WhatsApp ainda não foi configurada. Tente de novo em instantes.");return}
+  {const bAs=$("#ac-assinar");if(bAs)bAs.onclick=()=>{const url=linkPedidoWhatsApp("mensal");if(!url){toast("A assinatura pelo WhatsApp ainda não foi configurada. Tente de novo em instantes.");return}
     let w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w)location.href=url;else{try{w.opener=null}catch(e){}}
-    registrarPedido("mensal").then(()=>{S.pedidoAcesso={status:"pendente"};if(S.bloqueado)renderAssinar()}).catch(()=>{})}}
+    registrarPedido("mensal").then(()=>{S.pedidoAcesso={status:"pendente"};if(S.bloqueado)renderAssinar()}).catch(()=>{})}}}
 /* Cupom de entrada: o administrador cria em cupons/{código} (painel → Cupons) com {dias, limite, usados, ativo}.
    O aluno resgata uma vez por conta: as regras do Firestore conferem o cupom, o prazo e o limite e gravam a assinatura. */
 const normCupom=c=>String(c||"").trim().toLowerCase().replace(/\s+/g,"").slice(0,30);
 const cupomPendente=()=>{try{return localStorage.getItem("la_cupom")||""}catch(e){return ""}};
 function guardarCupomPendente(c){try{if(c)localStorage.setItem("la_cupom",c);else localStorage.removeItem("la_cupom")}catch(e){}}
+/* Excluir a conta (exigência da Play Store e da LGPD): apaga os dados do aluno e a conta de login. Ficam só os registros de assinatura e de cupom, necessários para contabilidade e para evitar fraude. */
+async function excluirContaDados(senha){
+  const u=FB&&FB.auth&&FB.auth.currentUser;if(!u||!S.db||!S.uid)throw new Error("Entre na sua conta para excluir.");
+  const uid=S.uid,db=S.db;
+  if(senha!==null){try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,senha))}catch(e){throw new Error("Senha incorreta. Confira e tente de novo.")}}
+  try{const snap=await db.collection("data/users/"+uid).get();for(const d of snap.docs)await d.ref.delete().catch(()=>{})}catch(e){}
+  for(const col of ["perfis","ranking","conquistas","msgs","membros","presenca","testes","pedidos","usoIA"])await db.collection(col).doc(uid).delete().catch(()=>{});
+  try{await u.delete()}catch(e){if(e&&e.code==="auth/requires-recent-login")throw new Error("Por segurança, saia da conta, entre de novo e peça a exclusão logo em seguida.");throw new Error("Não foi possível excluir agora. Tente de novo em instantes.")}
+  try{localStorage.clear();sessionStorage.clear()}catch(e){}
+  location.replace(location.pathname+"?conta-excluida=1")}
+function excluirContaUI(){
+  document.querySelectorAll(".modal-bg").forEach(m=>m.remove());
+  const u=FB&&FB.auth&&FB.auth.currentUser,comSenha=!!(u&&(u.providerData||[]).some(p=>p.providerId==="password"));
+  const bg=document.createElement("div");bg.className="modal-bg";
+  bg.innerHTML=`<div class="card stack" role="dialog" aria-modal="true" aria-labelledby="ex-t" style="max-width:420px;width:100%"><h3 id="ex-t">Excluir minha conta</h3>
+    <p class="small">Isso apaga seu perfil, plano de estudos, progresso e anotações do Papiro. <b>Não dá para desfazer.</b> Se você tem assinatura ativa, ela deixa de valer.</p>
+    <div class="field"><label for="ex-txt">Digite EXCLUIR para confirmar</label><input id="ex-txt" autocomplete="off" autocapitalize="characters"></div>
+    ${comSenha?`<div class="field"><label for="ex-senha">Sua senha</label><input id="ex-senha" type="password" autocomplete="current-password"></div>`:""}
+    <p class="small err" id="ex-msg" role="alert"></p>
+    <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn ghost" type="button" id="ex-nao">Cancelar</button><button class="btn danger" type="button" id="ex-ok">Excluir para sempre</button></div></div>`;
+  document.body.appendChild(bg);const msg=t=>{bg.querySelector("#ex-msg").textContent=t};
+  bg.querySelector("#ex-nao").onclick=()=>bg.remove();bg.addEventListener("click",e=>{if(e.target===bg)bg.remove()});
+  bg.querySelector("#ex-ok").onclick=async()=>{
+    if(bg.querySelector("#ex-txt").value.trim().toUpperCase()!=="EXCLUIR"){msg("Digite EXCLUIR para confirmar.");return}
+    const sn=comSenha?bg.querySelector("#ex-senha").value:null;if(comSenha&&!sn){msg("Digite sua senha.");return}
+    const b=bg.querySelector("#ex-ok");b.disabled=true;msg("Excluindo…");
+    try{await excluirContaDados(sn)}catch(e){msg(e.message||"Não foi possível excluir agora.");b.disabled=false}};
+  setTimeout(()=>{const t=bg.querySelector("#ex-txt");if(t)t.focus()},50)}
 async function resgatarCupom(cod){
   if(!/^[a-z0-9_-]{2,30}$/.test(cod))throw new Error("Esse cupom não existe. Confira as letras e tente de novo.");
+  {const u0=FB&&FB.auth&&FB.auth.currentUser;if(u0){try{await u0.reload()}catch(_){}
+    if(!u0.emailVerified&&(u0.providerData||[]).some(p=>p.providerId==="password")){try{FB.auth.languageCode="pt-BR";await u0.sendEmailVerification()}catch(_){}
+      throw new Error("Confirme o seu e-mail para usar o cupom. Enviamos um link para "+u0.email+" (veja também o Spam). Depois de confirmar, toque em “Usar cupom” de novo.")}
+    try{await u0.getIdToken(true)}catch(_){}}}
   const db=S.db,FV=firebase.firestore.FieldValue,refC=db.collection("cupons").doc(cod),refU=db.collection("cuponsUsados").doc(S.uid),refA=db.collection("assinaturas").doc(S.uid);
   try{await db.runTransaction(async t=>{
       const c=await t.get(refC);if(!c.exists)throw {code:"sem-cupom"};const x=c.data();
@@ -2592,7 +2631,7 @@ async function resgatarCupom(cod){
     throw new Error(c==="sem-cupom"?"Esse cupom não existe ou não vale mais. Confira as letras e tente de novo.":c==="esgotado"?"Esse cupom já foi usado o número máximo de vezes.":
       c==="usado"?"Esta conta já usou um cupom de entrada.":c==="permission-denied"?"Esse cupom não pode ser usado nesta conta.":"Não foi possível usar o cupom agora. Tente de novo.")}}
 async function tentarCupom(cod){
-  const out=$("#ac-cupom-msg"),bt=$("#ac-cupom-ok"),msg=(t,err)=>{if(out){out.textContent=t;out.className="small "+(err?"err":"")}};
+  const out=$("#ac-cupom-msg"),bt=$("#ac-cupom-ok"),msg=(t,err)=>{S.cupomMsg={t,err:!!err};const o2=$("#ac-cupom-msg")||out;if(o2){o2.textContent=t;o2.className="small "+(err?"err":"")}};
   if(!cod){msg("Digite o cupom.",true);return}
   if(bt)bt.disabled=true;msg("Conferindo o cupom…");
   try{await resgatarCupom(cod);guardarCupomPendente("");msg("Cupom aceito! Liberando seu acesso…");toast("Cupom aceito! Bons estudos. 🎉")}
@@ -2683,7 +2722,7 @@ async function cancelarPro(uid){
 const nomeAdm=uid=>(S.soc&&S.soc.perfis&&S.soc.perfis[uid]&&S.soc.perfis[uid].nome)||"";
 const dataCurta=ms=>ms?new Date(ms).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"}):"—";
 // cupons para o painel; cria o primeiro cupom ("matos", pedido do dono) se ainda não existir. null = regras ainda não publicadas
-const CUPONS_INICIAIS=[["matos",{dias:31,limite:0,usados:0,ativo:true}]];
+const CUPONS_INICIAIS=[["matos",{dias:31,limite:100,usados:0,ativo:true}]];
 async function carregarCuponsAdm(){
   try{const q=await S.db.collection("cupons").get();let l=q.docs.map(d=>({id:d.id,...d.data()}));
     for(const [cod,v] of CUPONS_INICIAIS)if(!l.some(c=>c.id===cod)){await S.db.collection("cupons").doc(cod).set({...v,criado:firebase.firestore.FieldValue.serverTimestamp()});l.push({id:cod,...v})}
@@ -2702,6 +2741,7 @@ async function renderAdmin(){
   catch(e){console.warn("admin",e&&e.code);$("#main").innerHTML=`<div class="page">${pageHead("Administração")}<div class="card"><p>Não foi possível carregar (${esc(e&&e.code||"erro")}). As regras novas podem levar alguns minutos para valer; tente de novo.</p></div></div>`;return}
   if(S.view!=="admin")return;
   const cupons=await carregarCuponsAdm();let dens=[];
+  let reps=null;try{reps=(await S.db.collection("reportes").orderBy("em","desc").limit(50).get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn("reportes",e&&e.code)}
   if(GRUPOS_LIGADOS)try{dens=(await S.db.collection("denuncias").orderBy("em","desc").limit(50).get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn("denuncias",e&&e.code);dens=null}
   if(S.view!=="admin")return;
   const ativosTeste=tes.filter(t=>tsMs(t.inicio)+3*864e5>Date.now());
@@ -2725,6 +2765,10 @@ async function renderAdmin(){
       ${dens==null?`<p class="small muted">As denúncias aparecem aqui depois que as regras novas do Firestore forem publicadas.</p>`:dens.length?`<div class="list">${dens.map(d=>`<div class="li adm-li"><div style="min-width:0"><div class="nm">${esc(d.motivo||"Denúncia")} <span class="pill">${esc((FBC.grupos[d.gid]||{}).nome||"grupo apagado")}</span></div>
         <div class="small">“${esc(String(d.texto||"").slice(0,240))}”</div><div class="small muted">de ${esc(nomeAdm(d.autor)||nomeDe(d.autor)||"?")} · denunciada por ${esc(nomeAdm(d.de)||nomeDe(d.de)||"?")} · ${dataCurta(tsMs(d.em))}</div></div>
         <div class="row" style="gap:6px">${d.mid?`<button class="btn sm danger" type="button" data-den-apagar="${esc(d.id)}">Apagar mensagem</button>`:""}<button class="btn sm ghost" type="button" data-den-ok="${esc(d.id)}">Descartar</button></div></div>`).join("")}</div>`:`<p class="small muted">Nenhuma denúncia. 🎉</p>`}</div>`:""}
+    <div class="card" style="margin-top:14px" id="adm-reportes"><div class="card-h"><h3>Erros reportados nas questões</h3><span class="small muted">${reps&&reps.length?reps.length+" aberto"+(reps.length>1?"s":""):""}</span></div>
+      ${reps==null?`<p class="small muted">Os reportes aparecem aqui depois que as regras novas do Firestore forem publicadas.</p>`:reps.length?`<div class="list">${reps.map(d=>`<div class="li adm-li"><div style="min-width:0"><div class="nm"><span class="pill">${esc({gabarito:"Gabarito",assunto:"Assunto",imagem:"Imagem",outro:"Outro"}[d.tipo]||d.tipo)}</span> <span class="mono">${esc(d.qid||"")}</span></div>
+        ${d.texto?`<div class="small">“${esc(String(d.texto).slice(0,300))}”</div>`:""}<div class="small muted">${dataCurta(tsMs(d.em))}</div></div>
+        <div class="row" style="gap:6px"><button class="btn sm ghost" type="button" data-rep-ok="${esc(d.id)}">Resolvido</button></div></div>`).join("")}</div>`:`<p class="small muted">Nenhum erro reportado.</p>`}</div>
     <div class="card" style="margin-top:14px" id="adm-cupons"><div class="card-h"><h3>Cupons de entrada</h3><span class="small muted">o aluno digita na tela de assinatura (letras minúsculas)</span></div>
       ${cupons==null?`<p class="small muted">Os cupons ainda não estão ativos: falta publicar as regras novas do Firestore.</p>`:`
       ${cupons.length?`<div class="list">${cupons.map(c=>`<div class="li adm-li"><div style="min-width:0"><div class="nm"><span class="mono">${esc(c.id)}</span> <span class="pill">${c.ativo?"ativo":"pausado"}</span></div>
@@ -2752,6 +2796,7 @@ async function renderAdmin(){
   $("#main").onclick=async e=>{
     const l=e.target.closest("[data-adm-liberar]"),r=e.target.closest("[data-adm-recusar]"),c=e.target.closest("[data-adm-cancelar]"),cp=e.target.closest("[data-cupom-pausa]");
     try{
+      const rk=e.target.closest("[data-rep-ok]");if(rk){rk.disabled=true;await S.db.collection("reportes").doc(rk.dataset.repOk).delete();toast("Reporte resolvido.");recarregar();return}
       const da=e.target.closest("[data-den-apagar]"),dk=e.target.closest("[data-den-ok]");
       if(da||dk){const d=(dens||[]).find(k=>k.id===(da?da.dataset.denApagar:dk.dataset.denOk));if(!d)return;(da||dk).disabled=true;
         if(da)try{await S.db.collection("grupos").doc(d.gid).collection("mensagens").doc(d.mid).delete()}catch(x){console.warn("apagar msg",x&&x.code)}
@@ -2969,7 +3014,7 @@ function perfilCarregado(){if(S.mode!=="nuvem"||!S.perfil)return;
   else publicarNivel()}
 const nomeDe=id=>(S.soc.perfis[id]&&S.soc.perfis[id].nome)||"Estudante";
 function avatar(id,cls){const p=S.soc.perfis[id]||{};const nm=id===S.uid&&S.mode!=="nuvem"?(S.perfil&&S.perfil.nome)||"Você":nomeDe(id);
-  let h;if(p.foto&&/^data:image\/(jpeg|png|webp);base64,/.test(p.foto))h=`<img class="avatar ${cls||""}" src="${p.foto}" alt="">`;
+  let h;if(p.foto&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.foto))h=`<img class="avatar ${cls||""}" src="${p.foto}" alt="">`;
   else{const ini=nm.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();h=`<span class="avatar ${cls||""}" aria-hidden="true">${esc(ini||"?")}</span>`}
   return comMoldura(p.moldura,h)}
 function comMoldura(k,h){return k&&typeof MOLDURAS!=="undefined"&&MOLDURAS[k]?`<span ${frAttr(k)}>${h}</span>`:h}
@@ -3101,7 +3146,7 @@ const FUNDOS_G={"":["Padrão",""],aurora:["Aurora","linear-gradient(160deg,#7c3a
   pontos:["Pontos","radial-gradient(#94a3b866 1.5px,transparent 1.6px) 0 0/18px 18px,#f1f5f9"],lousa:["Lousa","radial-gradient(circle at 30% 20%,#2f5d50,#1b3a32)"]};
 const souGestor=g=>!!g&&(g.dono===S.uid||(g.admins||[]).includes(S.uid));
 const souDono=g=>!!g&&g.dono===S.uid;
-function gAvatar(g,cls){if(g.foto&&/^data:image\/(jpeg|png|webp);base64,/.test(g.foto))return `<img class="gav ${cls||""}" src="${g.foto}" alt="">`;
+function gAvatar(g,cls){if(g.foto&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(g.foto))return `<img class="gav ${cls||""}" src="${g.foto}" alt="">`;
   const ini=(g.nome||"G").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase();let h=0;for(const ch of g.id||g.nome||"")h=(h*31+ch.charCodeAt(0))%360;
   return `<span class="gav ${cls||""}" style="background:hsl(${h} 55% 45%)" aria-hidden="true">${esc(ini)}</span>`}
 async function hashSenha(gid,senha){const d=new TextEncoder().encode("logic-academy:"+gid+":"+senha);const h=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -3838,6 +3883,7 @@ function qbLista(){
   return l.filter(x=>(!f.prova||qbProva(x)===f.prova)&&(!f.nivel||x.d===f.nivel)&&(!f.m||x.m===f.m)&&(!f.mo||x.mo===f.mo)&&(!f.et||x.et===+f.et)&&(!f.t||x.t===f.t)&&(!f.ano||x.ano===+f.ano)&&(!ed||ed.has(qbNorm(x.t)))
     &&(!f.sit||x.id===q.sel||(f.sit==="nao"&&!doc.r[x.id])||(f.sit==="erradas"&&qbPendente(doc,x.id))||(f.sit==="corrigidas"&&qbCorrigida(doc,x.id))||(f.sit==="certas"&&doc.r[x.id]&&doc.r[x.id][1])||(f.sit==="salvas"&&doc.s[x.id]))
     &&(!b||qbNorm(x.c+" "+x.i+" "+(x.b||"")+" "+x.a.map(a=>a[0]).join(" ")+" "+x.t+" "+(x.p||"enem")).includes(b)||String(x.ano)===b))}
+const QB_APROX=new Set(["fuvest","unicamp","uerj","ita","ime"]);
 const qbRotulo=x=>x.p==="outras"?`${x.banca||"Concurso"}${x.ano?" "+x.ano:""}${x.adapt?" (adaptada)":""}`:x.p==="minhas"||x.p==="comunidade"?"Banco de questões":x.p==="espcex"?`EsPCEx ${x.ano}`:x.p==="en"?`Escola Naval ${x.ano}`:x.p==="efomm"?`EFOMM ${x.ano}`:x.p==="ita"?`ITA ${x.ano}`:x.p==="fuvest"?`Fuvest ${x.ano}`:x.p==="uerj"?`UERJ ${x.ano}`:x.p==="unicamp"?`Unicamp ${x.ano}`:x.p==="ime"?`IME ${x.ano}`:x.p==="afa"?`AFA ${x.ano}`:x.p==="epcar"?`EPCAR ${x.ano}`:x.p==="eear"?`EEAR ${x.ano}`:x.p==="esa"?`ESA ${x.ano}`:x.p==="encceja"?`ENCCEJA ${x.ano} · ${x.nv==="EF"?"Fundamental":"Médio"}`:x.p==="cn"?`Colégio Naval ${x.ano}`:x.p==="pism"?`PISM ${x.ano} · Módulo ${x.mo}`:x.p==="pas"?`PAS ${x.ano} · ${x.et}ª etapa`:`ENEM ${x.ano}`;
 const qbDia=x=>x.p==="uerj"?({EQ1:"1º exame",EQ2:"2º exame",EU:"Exame único"}[x.mo]||""):x.p==="unicamp"||x.p==="pas"||x.p==="minhas"||x.p==="comunidade"||x.p==="outras"?"":`${x.dia}º dia`;
 function qbResumoTexto(x){if(qbProva(x)!=="enem"&&x.b){const t=x.b.replace(/^\s*(QUEST[ÃA]O\s*)?\d{1,3}\s*[.)-]?\s*/i,"").replace(/\s*[\[(|]?A[\])|].*$/,"").trim();return t.length>150?t.slice(0,150)+"…":t}const t=(x.i||x.c||"").replace(/!\[[^\]]*\]\([^)]*\)/g,"[figura]").replace(/[*_#>]/g,"").replace(/\s+/g," ").trim();return t.length>150?t.slice(0,150)+"…":t}
@@ -3910,6 +3956,30 @@ function qbTela(){
   </div>`;
   qbLigar(lista);
 }
+/* Reportar erro numa questão (gabarito, matéria/assunto, imagem): vai para a coleção "reportes" e aparece no painel do administrador. */
+function qbReportarModal(x){
+  document.querySelectorAll(".modal-bg").forEach(m=>m.remove());
+  const bg=document.createElement("div");bg.className="modal-bg";
+  bg.innerHTML=`<div class="card stack modal" role="dialog" aria-modal="true" aria-labelledby="rp-t" style="max-width:420px;width:100%"><h3 id="rp-t">Reportar erro nesta questão</h3>
+    <p class="small muted">${esc(qbRotulo(x))} · questão ${esc(String(x.n))}</p>
+    <div class="field"><label for="rp-tipo">O que está errado?</label><select id="rp-tipo"><option value="gabarito">O gabarito parece errado</option><option value="assunto">Matéria ou assunto errado</option><option value="imagem">Imagem ou texto cortado/ilegível</option><option value="outro">Outro problema</option></select></div>
+    <div class="field"><label for="rp-txt">Detalhes (opcional)</label><textarea id="rp-txt" rows="3" maxlength="500" placeholder="Ex.: acho que a resposta certa é a C porque…"></textarea></div>
+    <p class="small" id="rp-msg" role="status"></p>
+    <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn ghost" type="button" id="rp-nao">Cancelar</button><button class="btn primary" type="button" id="rp-ok">Enviar</button></div></div>`;
+  document.body.appendChild(bg);const msg=t=>{bg.querySelector("#rp-msg").textContent=t};
+  bg.querySelector("#rp-nao").onclick=()=>bg.remove();bg.addEventListener("click",e=>{if(e.target===bg)bg.remove()});
+  bg.querySelector("#rp-ok").onclick=async()=>{
+    const tipo=bg.querySelector("#rp-tipo").value,txt=bg.querySelector("#rp-txt").value.trim().slice(0,500),b=bg.querySelector("#rp-ok");
+    const dados={uid:S.uid||"",qid:String(x.id||"").slice(0,80),prova:String(x.p||"").slice(0,20),ano:+x.ano||0,n:+x.n||0,tipo,texto:txt,em:firebase.firestore.FieldValue.serverTimestamp()};
+    b.disabled=true;msg("Enviando…");
+    try{
+      if(S.db&&FBM())await S.db.collection("reportes").add(dados);
+      else throw new Error("sem-nuvem");
+      msg("Obrigado! Vamos conferir esta questão.");setTimeout(()=>bg.remove(),1400)}
+    catch(e){
+      const url="mailto:logicorg.inc@gmail.com?subject="+encodeURIComponent("Erro na questão "+x.id)+"&body="+encodeURIComponent("Prova: "+qbRotulo(x)+", questão "+x.n+"\nTipo: "+tipo+"\n"+txt);
+      msg("Não deu para enviar agora. Você pode avisar por e-mail.");b.disabled=false;b.textContent="Enviar por e-mail";b.onclick=()=>{location.href=url}}};
+}
 function qbDetalhe(x,lista){
   if(!x)return "";const q=qbEstado(),doc=q.doc,r=q.refaz&&q.refaz[x.id]?null:doc.r[x.id],sel=q.esc[x.id]!=null?q.esc[x.id]:(r?r[0]:null),resp=!!r&&q.esc[x.id]==null||q.mostrar===x.id,corte=q.corte[x.id]||{};
   const i=lista.findIndex(y=>y.id===x.id);
@@ -3917,9 +3987,10 @@ function qbDetalhe(x,lista){
     <div class="row qb-det-top"><button class="btn sm ghost qb-voltar" type="button" id="qb-voltar">${ico("back")}Lista</button>
       <div class="row" style="gap:6px;flex-wrap:wrap;flex:1"><span class="pill solid">${qbRotulo(x)}</span>${qbDia(x)?`<span class="pill">${qbDia(x)}</span>`:""}${x.p==="espcex"&&x.mod?`<span class="pill">Modelo ${esc(x.mod)}</span>`:""}<span class="pill">${x.p==="pas"?"Item":"Questão"} ${x.n}</span>${x.ce?`<span class="pill">Certo ou errado</span>`:""}${qbSeloNivel(x)}${x.lg?`<span class="pill">${x.lg==="ingles"?"Inglês":"Espanhol"}</span>`:""}${qbSeloResolvida(r)}</div>
       ${x.p==="minhas"?`<button class="btn sm ghost" type="button" id="qb-apagar" title="Apagar do caderno">${ico("lixo")}Apagar</button>`:""}
+      ${x.p!=="minhas"&&x.p!=="comunidade"?`<button class="btn sm ghost" type="button" id="qb-reportar" title="Avisar sobre erro de gabarito, matéria ou imagem">${ico("flag")}Reportar erro</button>`:""}
       ${FBM()&&x.p!=="minhas"&&x.p!=="comunidade"?`<button class="btn sm ghost" type="button" id="qb-enviar" title="Enviar esta questão para um chat">${ico("send")}Enviar</button>`:""}
       <button class="btn sm ${doc.s[x.id]?"primary":"ghost"}" type="button" id="qb-salvar" aria-pressed="${!!doc.s[x.id]}" title="Salvar questão">${ico("bookmark")}${doc.s[x.id]?"Salva":"Salvar"}</button></div>
-    <div class="small muted">${QB_MAT[x.m]} · ${esc(x.t)}</div>
+    <div class="small muted">${QB_MAT[x.m]} · ${esc(x.t)}${QB_APROX.has(x.p)?` · <span title="A matéria e o assunto desta prova foram classificados automaticamente e podem ter erro.">assunto aproximado</span>`:""}</div>
     ${x.x?`<div class="qb-resultado no small"><b>Esta questão não contou na nota.</b> O INEP a retirou do cálculo da nota (TRI). Você pode resolvê-la como treino; por isso ela não tem nível.</div>`:""}
     ${qbPendente(doc,x.id)&&!resp?`<div class="qb-corr small">${ico("repeat")}<span><b>Correção:</b> você já errou esta questão${doc.e[x.id].n>1?` ${doc.e[x.id].n} vezes`:""}${doc.e[x.id].m!=null?` (marcou ${qbLNome(x,doc.e[x.id].m)})`:""}. Resolva de novo para tirá-la do caderno de erros.</span></div>`:""}
     ${q.corrigiu===x.id&&resp&&sel===x.r?`<div class="qb-corr ok small">${ico("check")}<span><b>Corrigida!</b> Você acertou uma questão que tinha errado antes.</span></div>`:""}
@@ -3998,10 +4069,11 @@ function qbLigar(lista){
   const co=$("#qb-corrigir");if(co)co.onclick=()=>{q.refaz=q.refaz||{};q.refaz[x.id]=1;delete q.esc[x.id];q.mostrar=null;q.corrigiu=null;const y=scrollY;qbTela();scrollTo(0,y)};
   const rf=$("#qb-refazer");if(rf)rf.onclick=()=>{q.refaz=q.refaz||{};q.refaz[x.id]=1;delete q.esc[x.id];q.mostrar=null;qbTela()};
   const en=$("#qb-enviar");if(en)en.onclick=()=>qbEnviarModal(x);
+  const rp=$("#qb-reportar");if(rp)rp.onclick=()=>qbReportarModal(x);
   const ca=$("#qb-com-apagar");if(ca)ca.onclick=()=>{if(ca.dataset.ok!=="1"){ca.dataset.ok="1";ca.textContent="Toque de novo para apagar do banco";return}
     S.db.collection("bancoComunidadeFotos").doc(x.cid).delete().catch(()=>{});S.db.collection("bancoComunidade").doc(x.cid).delete().then(()=>{q.com=(q.com||[]).filter(c=>c.id!==x.cid);q.sel=null;toast("Questão apagada do banco.");qbTela()}).catch(e=>toast("Não foi possível apagar ("+(e&&e.code||"erro")+")."))};
   if(x.foto){const fq=$("#qb-foto-q"),pega=x.p==="comunidade"?S.db.collection("bancoComunidadeFotos").doc(x.cid).get().then(d=>d.exists?d.data().foto:null):qbFotoLer(x.id);
-    Promise.resolve(pega).then(u=>{if(!fq||!fq.isConnected)return;if(!u&&x.fotoTalvez){fq.remove();return}fq.innerHTML=u?`<img src="${u}" alt="Foto da questão (toque para ampliar)" class="qb-img-prova">`:`<p class="small muted">Não foi possível carregar a foto desta questão.</p>`}).catch(()=>{if(fq&&fq.isConnected)fq.innerHTML=`<p class="small muted">Não foi possível carregar a foto desta questão.</p>`})}
+    Promise.resolve(pega).then(u=>{if(!fq||!fq.isConnected)return;if(!u&&x.fotoTalvez){fq.remove();return}fq.innerHTML=u?`<img src="${esc(u)}" alt="Foto da questão (toque para ampliar)" class="qb-img-prova">`:`<p class="small muted">Não foi possível carregar a foto desta questão.</p>`}).catch(()=>{if(fq&&fq.isConnected)fq.innerHTML=`<p class="small muted">Não foi possível carregar a foto desta questão.</p>`})}
   if(x.p==="minhas"){
     const ap=$("#qb-apagar");if(ap)ap.onclick=()=>{if(ap.dataset.ok!=="1"){ap.dataset.ok="1";ap.textContent="Toque de novo para apagar";return}
       delete q.doc.m[x.id];delete q.doc.r[x.id];delete q.doc.s[x.id];if(q.doc.e)delete q.doc.e[x.id];qbSalvar();qbFotoApagar(x.id);q.sel=null;toast("Questão apagada do caderno.");qbTela()}}
@@ -4209,7 +4281,7 @@ function qbImportarRevisar(bg,qs){
       let g=ce?(/^e/i.test(x.gabarito||"")?1:0):letra(x.gabarito);if(g<0||g>=n)g=0;let mk=ce?(x.marcada?(/^e/i.test(x.marcada)?1:0):-1):letra(x.marcada);if(mk<0||mk>=n)mk=g;
       return `<div class="card flat stack sm qi-q" data-i="${i}" data-ce="${ce?1:0}" data-ac="${criadas?1:0}">
         <div class="row" style="justify-content:space-between"><b>Questão ${i+1}</b><label class="small row" style="gap:6px"><input type="checkbox" class="tg" data-qi-usar checked> Importar</label></div>
-        ${x._foto?`<img class="qi-foto" src="${x._foto}" alt="Foto recortada da questão ${i+1}">`:`<p class="small muted">Não foi possível recortar a foto desta questão; ela vai só com o texto.</p>`}
+        ${x._foto?`<img class="qi-foto" src="${esc(x._foto)}" alt="Foto recortada da questão ${i+1}">`:`<p class="small muted">Não foi possível recortar a foto desta questão; ela vai só com o texto.</p>`}
         <div class="grid2" style="gap:8px"><label class="field"><span class="small">Matéria</span><select data-qi-m>${Object.entries(QB_MAT).map(([k,nm])=>`<option value="${k}" ${x.materia===k?"selected":""}>${nm}</option>`).join("")}</select></label>
           <label class="field"><span class="small">Assunto</span><select data-qi-t data-ini="${esc(x.topico||"")}"></select></label></div>
         ${x.enunciado_criado&&(x.enunciado||"").trim()?`<label class="field"><span class="small">✏️ Enunciado criado pela IA (a questão não tinha; aparece acima da foto)</span><input type="text" data-qi-en maxlength="200" value="${esc(x.enunciado)}"></label>`:""}
@@ -5527,6 +5599,7 @@ async function verificarAppGithub(){const tag=APP_CANAL==="teste"?"apps-teste":"
     avisoAtualizar(`Há uma versão nova do app${ver?` (${ver[1]})`:""}. Atualize para ter as novidades.`,"Atualizar agora",()=>atualizarDentro(APK_URL(tag)),true)}
   return true}
 async function verificarVersao(){
+  if(PLAY)return;
   if(!navigator.onLine||location.protocol!=="https:")return;let v=null;
   if(APP_LOCAL&&APP_BUILD){try{if(await verificarAppGithub())return}catch(e){}}
   try{v=await (await fetch((APP_LOCAL?SITE_OFICIAL:"")+"versao.json?x="+Date.now(),{cache:"no-store"})).json()}catch(e){return}if(!v)return;
@@ -6231,13 +6304,17 @@ function renderAparencia(){
         ${linha("Tamanho do texto","Aumenta ou diminui todo o site.",seg("fonte",[["p","P"],["m","M"],["g","G"],["xg","GG"]]))}
         ${linha("Densidade","Compacto mostra mais conteúdo na tela.",seg("densidade",[["confortavel","Confortável"],["compacto","Compacto"]]))}
         ${linha("Cantos","Formato dos cartões e botões.",seg("cantos",[["reto","Retos"],["padrao","Padrão"],["arredondado","Arredondados"]]))}
+        ${linha("Animações","Desligue a abertura animada, a neve e os efeitos de movimento.",`<div class="seg" role="group"><button type="button" data-ap="sem_anim" data-v="0" class="${document.documentElement.dataset.semAnim?"":"on"}" aria-pressed="${!document.documentElement.dataset.semAnim}">Ligadas</button><button type="button" data-ap="sem_anim" data-v="1" class="${document.documentElement.dataset.semAnim?"on":""}" aria-pressed="${!!document.documentElement.dataset.semAnim}">Desligadas</button></div>`)}
+        ${linha("Leitura facilitada","Mais espaço entre letras, palavras e linhas (ajuda quem tem dislexia).",`<div class="seg" role="group"><button type="button" data-ap="leitura" data-v="0" class="${document.documentElement.dataset.leitura?"":"on"}" aria-pressed="${!document.documentElement.dataset.leitura}">Padrão</button><button type="button" data-ap="leitura" data-v="1" class="${document.documentElement.dataset.leitura?"on":""}" aria-pressed="${!!document.documentElement.dataset.leitura}">Ampliada</button></div>`)}
       </div>
       <div class="card stack"><div class="card-h" style="margin:0"><h3>Prévia</h3><span class="pill solid">Hoje</span></div>
         <div class="grid2"><div class="stat"><div class="eyebrow">Meta de hoje</div><div class="v">1h20</div><div class="prog" style="margin-top:8px"><i style="width:65%"></i></div></div>
           <div class="stack sm"><button class="btn primary" type="button">Começar a estudar</button><button class="btn" type="button">Abrir cronômetro</button></div></div></div>
     </div></div>`;
   $$("[data-ui]").forEach(b=>b.onclick=()=>mudarUI(b.dataset.ui,b.dataset.v));
-  $("#ap-reset").onclick=()=>{aplicarUI(UI_PADRAO);salvarUI({...UI_PADRAO});renderAparencia();toast("Aparência restaurada.")};
+  $$("[data-ap]").forEach(b=>b.onclick=()=>{const k=b.dataset.ap==="sem_anim"?"semAnim":"leitura",ls=b.dataset.ap==="sem_anim"?"la_sem_anim":"la_leitura";
+    try{if(b.dataset.v==="1"){document.documentElement.dataset[k]="1";localStorage.setItem(ls,"1")}else{delete document.documentElement.dataset[k];localStorage.removeItem(ls)}}catch(e){}renderAparencia()});
+  $("#ap-reset").onclick=()=>{aplicarUI(UI_PADRAO);salvarUI({...UI_PADRAO});try{delete document.documentElement.dataset.semAnim;delete document.documentElement.dataset.leitura;localStorage.removeItem("la_sem_anim");localStorage.removeItem("la_leitura")}catch(e){}renderAparencia();toast("Aparência restaurada.")};
 }
 
 /* ================= Perfil profissional ================= */
@@ -6248,7 +6325,7 @@ function cartaoPerfil(id,p,opts){
   p=p||{};const priv=p.privacidade||{};const mostrarHoras=SO_CONVERSA?id===S.uid:(priv.horas!==false||id===S.uid);
   if(SO_CONVERSA&&id!==S.uid)p={...p,nivel:0};
   const meta=[p.objetivo,p.instituicao,p.cidade].filter(Boolean).map(esc);
-  const foto=p.foto&&/^data:image\/(jpeg|png|webp);base64,/.test(p.foto)?`<img class="avatar lg" src="${p.foto}" alt="">`:`<span class="avatar lg" aria-hidden="true">${esc(((p.nome||"?").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2)).toUpperCase())}</span>`;
+  const foto=p.foto&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.foto)?`<img class="avatar lg" src="${p.foto}" alt="">`:`<span class="avatar lg" aria-hidden="true">${esc(((p.nome||"?").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2)).toUpperCase())}</span>`;
   return `<div class="perfil-card"><div class="capa" style="background:${capaDe(p)}"></div><div class="corpo"><div class="row" style="justify-content:space-between;align-items:flex-end">${comMoldura(p.moldura,foto)}${p.nivel?`<span class="pill solid" style="margin-bottom:6px">Nível ${p.nivel}</span>`:""}</div>
     <div><h2 style="overflow-wrap:anywhere">${esc(p.nome||"Seu nome")}${ponto(id)}</h2>${S.admins&&S.admins[id]?`<span class="pill admin-pill">🛡 Administrador</span>`:""}${p.usuario?`<div class="handle">@${esc(p.usuario)}</div>`:""}${p.titulo&&TITULOS[p.titulo]?`<span class="pill titulo-pill">${ib("crown",12)} ${esc(TITULOS[p.titulo])}</span>`:""}</div>
     ${(p.emblemas||[]).filter(k=>EMBLEMAS[k]).length?`<div class="emblemas">${p.emblemas.filter(k=>EMBLEMAS[k]).map(k=>`<span class="pill" style="gap:5px">${ib(EMBLEMAS[k][1],13)}${esc(EMBLEMAS[k][0])}</span>`).join("")}</div>`:""}
@@ -6330,6 +6407,7 @@ function renderPerfil(){
           ${email?`<div class="switch"><div><b>E-mail</b><div class="small muted">${esc(email)}</div></div><button class="btn sm" type="button" id="pf-senha">Redefinir senha</button></div>`:""}
           <div class="switch"><div><b>Aparência</b><div class="small muted">Estilo da interface, cor de destaque e tamanho do texto.</div></div><button class="btn sm" type="button" data-link="aparencia">Personalizar</button></div>
           <div class="switch"><div><b>Sair da conta</b><div class="small muted">Seus dados continuam salvos na nuvem.</div></div><button class="btn sm ghost danger" type="button" id="pf-sair">Sair</button></div>
+          <div class="switch"><div><b>Excluir minha conta</b><div class="small muted">Apaga seu perfil, plano e progresso. Não dá para desfazer.</div></div><button class="btn sm ghost danger" type="button" id="pf-excluir">Excluir</button></div>
         </div>
       </div>
     </div></div>`;
@@ -6344,7 +6422,7 @@ function renderPerfil(){
   $("#pf-foto").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{d.foto=await reduzirFoto(f,256);$("#pf-rm").hidden=false;prev()}catch(err){toast("Não consegui abrir essa imagem.")}};
   $("#pf-rm").onclick=()=>{d.foto="";$("#pf-rm").hidden=true;prev()};
   $$("[data-link]").forEach(a=>a.onclick=()=>go(a.dataset.link));
-  $("#pf-sair").onclick=sair;
+  $("#pf-sair").onclick=sair;const pfEx=$("#pf-excluir");if(pfEx)pfEx.onclick=excluirContaUI;
   const rs=$("#pf-senha");if(rs)rs.onclick=()=>enviarRedefinicao(email,rs,null);
   $("#pf-salvar").onclick=async()=>{
     if(!d.nome.trim()){$("#pf-nome").focus();toast("Digite seu nome de exibição.");return}
@@ -6865,7 +6943,7 @@ function renderConfig(){
     ${pageHead("Configurações")}
     <div class="stack">
       <div class="card small muted" id="cf-versao">Papiro ${APP_VERSAO}${APP_LOCAL?` · app de Android ${APP_CANAL==="teste"?"de testes":"oficial"} nº ${APP_BUILD||"?"}${window.LogicAndroid&&window.LogicAndroid.atualizarApp?" · atualiza por dentro ✅":" · versão antiga (instale o app novo uma vez)"}`:EH_APP?` · app ${esc(appVersao()||"")}`:""}</div>
-      ${ACESSO_PAGO&&S.mode==="nuvem"?`<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Assinatura</h3><p class="small muted">${ehAdmin()||ISENTOS.includes(S.uid)?"Acesso liberado sem cobrança nesta conta.":S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now()?`Ativa até ${new Date(tsMs(S.pro.ate)).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})} · ${PRECO_ACESSO}/mês`:`${PRECO_ACESSO}/mês`}</p></div>${ehAdmin()||ISENTOS.includes(S.uid)?"":`<button class="btn" type="button" id="cf-renovar">${ico("send")}Renovar pelo WhatsApp</button>`}</div>`:""}
+      ${ACESSO_PAGO&&S.mode==="nuvem"?`<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Assinatura</h3><p class="small muted">${ehAdmin()||ISENTOS.includes(S.uid)?"Acesso liberado sem cobrança nesta conta.":S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now()?`Ativa até ${new Date(tsMs(S.pro.ate)).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})} ${PLAY?"":" · "+PRECO_ACESSO+"/mês"}`:(PLAY?"Sem assinatura ativa.":`${PRECO_ACESSO}/mês`)}</p></div>${ehAdmin()||ISENTOS.includes(S.uid)||PLAY?"":`<button class="btn" type="button" id="cf-renovar">${ico("send")}Renovar pelo WhatsApp</button>`}</div>`:""}
       <div class="card row" style="justify-content:space-between"><div><h3>Aparência</h3><p class="small muted">Estilo ${esc((ESTILOS.find(e=>e.k===uiAtual().estilo)||ESTILOS[0]).n)} · modo ${({auto:"automático",claro:"claro",escuro:"escuro"})[uiAtual().modo]}</p></div><button class="btn" type="button" data-link="aparencia">${ico("palette")}Personalizar</button></div>
       ${(()=>{const T=garantirTotais(S.pomoLog).tot;const mats=Object.entries(T.mat).sort((a,b)=>b[1]-a[1]);const mx=mats.length?mats[0][1]:1;
         return `<div class="card"><div class="card-h"><div><h3>Tempo estudado no app</h3><p class="small muted">Soma do cronômetro e do pomodoro${S.mode==="nuvem"?", salva na sua conta":", não salva (modo visitante)"}.</p></div><button class="btn sm" type="button" id="cf-crono">${ico("watch")}Abrir cronômetro</button></div>

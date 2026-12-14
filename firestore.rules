@@ -44,6 +44,8 @@ service cloud.firestore {
 
     // Perfil público (nome, foto, bio, amigos): itens equipados precisam estar na coleção verificada da pessoa
     match /perfis/{uid} {
+      // a pessoa pode apagar o próprio registro (exclusão de conta)
+      allow delete: if eu(uid);
       function capaLivre(c) { return c in ['', 'grafite', 'oceano', 'floresta', 'aurora', 'entardecer', 'lavanda', 'areia', 'noite']; }
       function semItens() {
         let d = request.resource.data;
@@ -66,7 +68,11 @@ service cloud.firestore {
           && d.get('nivel', 1) == conqDe(uid).nivel;
       }
       allow read: if logado();
-      allow write: if eu(uid) && (semItens() || itensOk());
+      function fotoOk() {
+        let f = request.resource.data.get('foto', '');
+        return f is string && f.size() <= 200000 && (f == '' || f.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'));
+      }
+      allow write: if eu(uid) && fotoOk() && (semItens() || itensOk());
     }
     // Datas do servidor no horário de Brasília (UTC-3)
     function diaBR() { return math.floor((request.time.toMillis() - 10800000) / 86400000); }
@@ -76,6 +82,8 @@ service cloud.firestore {
     // Ranking: o servidor não aceita somar mais tempo do que o tempo real que passou desde a última vez que o total mudou,
     // e guarda o total no início do dia, da semana e do mês para conferir os desafios
     match /ranking/{uid} {
+      // a pessoa pode apagar o próprio registro (exclusão de conta)
+      allow delete: if eu(uid);
       function refAntes() { return resource.data.get('ref', resource.data.atualizado); }
       function folgaOk() {
         let novo = request.resource.data.total;
@@ -230,6 +238,8 @@ service cloud.firestore {
 
     // XP, nível e itens: só mudam junto com um resgate válido no mesmo envio
     match /conquistas/{uid} {
+      // a pessoa pode apagar o próprio registro (exclusão de conta)
+      allow delete: if eu(uid);
       function nivelOk() {
         let n = request.resource.data.nivel;
         let x = request.resource.data.xp;
@@ -305,7 +315,8 @@ service cloud.firestore {
     function cupomResgateOk(uid, d) {
       let c = /databases/$(database)/documents/cupons/$(d.cupom);
       let u = /databases/$(database)/documents/cuponsUsados/$(uid);
-      return d.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'cupom'])
+      return request.auth.token.email_verified == true
+        && d.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'cupom'])
         && d.plano == 'cupom' && d.status == 'ativo' && d.liberadoPor == 'cupom' && d.atualizado == request.time
         && d.cupom is string && exists(c) && get(c).data.ativo == true
         && d.ate is timestamp && d.ate > request.time && d.ate <= request.time + duration.value(get(c).data.dias, 'd') + duration.value(1, 'h')
@@ -396,6 +407,18 @@ service cloud.firestore {
 
     // Grupos de estudo: criador (dono), administradores, senha opcional, foto e papel de parede
     // denúncia de mensagem de grupo: qualquer pessoa logada cria; só o administrador do site lê e apaga
+    // erros reportados pelos alunos nas questões do banco (gabarito, matéria/assunto, imagem): só o administrador lê e resolve
+    match /reportes/{id} {
+      allow create: if logado() && request.resource.data.keys().hasOnly(['uid', 'qid', 'prova', 'ano', 'n', 'tipo', 'texto', 'em'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.qid is string && request.resource.data.qid.size() <= 80
+        && request.resource.data.prova is string && request.resource.data.prova.size() <= 20
+        && request.resource.data.ano is int && request.resource.data.n is int
+        && request.resource.data.tipo in ['gabarito', 'assunto', 'imagem', 'outro']
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 500
+        && request.resource.data.em == request.time;
+      allow read, delete: if ehAdmin();
+    }
     match /denuncias/{id} {
       allow create: if logado() && request.resource.data.de == request.auth.uid
         && request.resource.data.keys().hasOnly(['de', 'gid', 'mid', 'autor', 'texto', 'motivo', 'em'])
@@ -416,7 +439,7 @@ service cloud.firestore {
         return d.nome is string && d.nome.size() > 0 && d.nome.size() <= 60
           && d.get('desc', '') is string && d.get('desc', '').size() <= 160
           && d.get('bio', '') is string && d.get('bio', '').size() <= 1000
-          && d.get('foto', '') is string && d.get('foto', '').size() <= 120000
+          && d.get('foto', '') is string && d.get('foto', '').size() <= 120000 && (d.get('foto', '') == '' || d.get('foto', '').matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'))
           && d.get('fundo', '') is string && d.get('fundo', '').size() <= 40
           && d.get('admins', []) is list && d.get('admins', []).size() <= 20
           && d.get('temSenha', false) is bool;
@@ -510,6 +533,8 @@ service cloud.firestore {
 
     // Quem está online: cada pessoa só escreve a própria presença
     match /presenca/{uid} {
+      // a pessoa pode apagar o próprio registro (exclusão de conta)
+      allow delete: if eu(uid);
       allow read: if eu(uid);
       allow write: if eu(uid) && request.resource.data.keys().hasOnly(['visto', 'ativo'])
         && request.resource.data.visto is number && request.resource.data.ativo is bool;

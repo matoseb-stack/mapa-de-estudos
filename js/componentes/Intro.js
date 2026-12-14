@@ -24,7 +24,7 @@
   }
 
   function tocar(raiz, aoTerminar) {
-    const reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduz = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.dataset.semAnim === "1";
     let terminou = false;
     const fim = () => { if (terminou) return; terminou = true; try { sessionStorage.setItem("pp_intro", "1"); } catch (e) { } aoTerminar && aoTerminar(); };
     if (reduz) { fim(); return; }

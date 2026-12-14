@@ -1,0 +1,96 @@
+# Monta o app de Android para a Google Play Store (pacote AAB, versão "play": sem atualizador por APK, sem janelinha por cima
+# de outros apps, sem chamadas, só as permissões que o app usa). Roda sozinho quando a versão da Play muda e pode ser
+# iniciado à mão. O pacote fica em "Artifacts" desta execução (guardado por 30 dias).
+# Para assinar com a chave de envio da Play, crie os segredos PLAY_KEYSTORE_B64 (arquivo .jks em base64), PLAY_KEYSTORE_PASSWORD,
+# PLAY_KEY_ALIAS e PLAY_KEY_PASSWORD. Sem eles, o pacote sai sem assinatura (serve só para conferir).
+name: Android para a Play Store (AAB)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/android/nativo-play/**"
+      - "apps/android/capacitor.config.play.json"
+      - "apps/android/preparar-android.js"
+      - ".github/workflows/play.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Colocar o site dentro do app (sem as imagens das provas, que vêm do site oficial)
+        run: |
+          W=apps/android/www
+          rm -rf "$W" && mkdir -p "$W/questoes" "$W/vendor/firebasejs/10.12.2"
+          cp index.html firebase-config.js manifest.webmanifest versao.json "$W/"
+          cp -r js css icones idiomas sons midia simulados img "$W/"
+          cp icones-oficial/*.png "$W/icones/"
+          cp questoes/*.json "$W/questoes/"
+          mkdir -p "$W/biblioteca" "$W/provas"; cp provas/indice.json "$W/provas/"
+          for d in provas/*/; do n=$(basename "$d"); mkdir -p "$W/provas/$n"; cp "$d"*.json "$W/provas/$n/"; done
+          cp biblioteca/indice.json "$W/biblioteca/"
+          for f in firebase-app-compat.js firebase-auth-compat.js firebase-firestore-compat.js; do
+            curl -sSfL -o "$W/vendor/firebasejs/10.12.2/$f" "https://www.gstatic.com/firebasejs/10.12.2/$f"
+          done
+          sed -i "s/const APP_CANAL=\"oficial\",APP_BUILD=0;/const APP_CANAL=\"oficial\",APP_BUILD=${{ github.run_number }};/" "$W/index.html"
+          grep -q "APP_BUILD=${{ github.run_number }};" "$W/index.html"
+          echo "APP_VERSAO=$(grep -o 'APP_VERSAO="[0-9.]*"' index.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_ENV"
+      - name: Chave de envio da Play (se os segredos existirem)
+        env:
+          KS: ${{ secrets.PLAY_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/envio.jks"
+            echo "PLAY_KEYSTORE=$RUNNER_TEMP/envio.jks" >> "$GITHUB_ENV"
+            echo "Chave de envio encontrada: o pacote sai assinado."
+          else
+            echo "::warning::Sem a chave de envio (segredos PLAY_*): o pacote sai SEM assinatura."
+          fi
+      - name: Montar o projeto Android (versão Play)
+        working-directory: apps/android
+        env:
+          APP_CANAL: play
+        run: |
+          cp capacitor.config.play.json capacitor.config.json
+          npm pkg set dependencies.@capacitor/android=8.4.3 dependencies.@capacitor/cli=8.4.3 dependencies.@capacitor/core=8.4.3
+          npm install --no-audit --no-fund
+          npx cap add android
+          node preparar-android.js
+          npx cap sync android
+      - name: Gerar o pacote AAB e conferir
+        working-directory: apps/android/android
+        env:
+          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --no-daemon -q
+          mkdir -p "$GITHUB_WORKSPACE/saida"
+          cp app/build/outputs/bundle/release/app-release*.aab "$GITHUB_WORKSPACE/saida/Papiro-play.aab"
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1); cp "$APK" "$GITHUB_WORKSPACE/saida/Papiro-play-conferencia.apk"
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          echo "=== O que o pacote declara ==="
+          "$AAPT" dump badging "$APK" | grep -E "^package:|sdkVersion|targetSdkVersion|uses-permission|application-label:" | tee "$GITHUB_WORKSPACE/saida/declaracoes.txt"
+          if grep -q "REQUEST_INSTALL_PACKAGES\|SYSTEM_ALERT_WINDOW\|RECORD_AUDIO\|CAMERA" "$GITHUB_WORKSPACE/saida/declaracoes.txt"; then echo "::error::Permissão proibida na versão da Play"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: papiro-play
+          path: saida/*
+          retention-days: 30

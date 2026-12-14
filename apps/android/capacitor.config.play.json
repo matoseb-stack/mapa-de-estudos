@@ -1,0 +1,18 @@
+{
+  "appId": "app.logicacademy.estudos",
+  "appName": "Papiro",
+  "webDir": "www",
+  "android": {
+    "appendUserAgent": "LogicAcademyApp",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "logicacademy.web.app",
+      "mapa-de-estudos-d6eca.firebaseapp.com"
+    ]
+  }
+}
