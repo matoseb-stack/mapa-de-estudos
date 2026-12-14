@@ -2617,7 +2617,7 @@ function renderAssinar(){
       <div class="stack sm">
         <span class="pill solid" style="align-self:flex-start">Assinatura</span>
         <h1>${venceu?`${nome?esc(nome)+", sua":"Sua"} assinatura venceu`:`${nome?esc(nome)+", falta":"Falta"} só um passo`}</h1>
-        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":(PLAY?"Entre com uma conta que já tenha acesso ativo ou use um cupom de entrada. Seu plano e seu progresso ficam salvos na sua conta.":"Para usar o Papiro, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta.")}</p>
+        <p class="muted" style="font-size:1.02rem;max-width:50ch">${venceu?"Renove para voltar a estudar. Seu plano, seu progresso e suas conquistas continuam guardados.":(PLAY?(playTemCompra()?"Assine pelo Google Play para liberar o Papiro. Seu plano e seu progresso ficam salvos na sua conta.":"Entre com uma conta que já tenha acesso ativo ou use um cupom de entrada. Seu plano e seu progresso ficam salvos na sua conta."):"Para usar o Papiro, assine por "+PRECO_ACESSO+" por mês. Seu plano, seu progresso e suas conquistas ficam salvos na sua conta.")}</p>
       </div>
       <div class="card stack acesso-card" style="max-width:440px">
         ${PLAY?playAssinarHtml():`<div class="acesso-preco"><b>${PRECO_ACESSO}</b><span>/mês</span></div>

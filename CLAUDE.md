@@ -94,6 +94,11 @@ Quando o dono mandar um PDF de questões sem outra instrução:
 - **Reportar erro** em cada questão (`qbReportarModal` → coleção `reportes`, painel Administração → "Erros reportados"), rótulo "assunto aproximado" (`QB_APROX`: fuvest, unicamp, uerj, ita, ime) e em Aparência: "Animações" (liga/desliga) e "Leitura facilitada" (guardados no aparelho).
 - IDs do ENCCEJA que se repetiam entre áreas ganharam sufixo `-mat`/`-nat`. Testes das regras: `scratchpad/emu/teste.mjs` (emulador do Firestore; reiniciar o emulador entre execuções).
 
+## Assinatura pelo Google Play (v4.2)
+- App da Play: `apps/android/nativo-play/Compras.java` (Play Billing 8.0.0) + ponte `precoAssinatura`, `comprarAssinatura(id, idConta)`, `restaurarCompras`; eventos chegam em `window.appPlay(evento, json)` (`index.html`: `playAssinarHtml`, `playLigar`, `playValidar`). Produto `papiro_mensal` (R$ 10,00/mês, criado no Play Console). `obfuscatedAccountId` = `sha256("papiro:"+uid)` (32 primeiros caracteres), igual em `playIdConta` (site) e `idDaConta` (`functions/play.js`).
+- Servidor (`functions/play.js`, região `southamerica-east1`): `validarCompraPlay` (HTTP com login do aluno; consulta `purchases.subscriptionsv2`, confere a conta, reconhece a compra e grava `assinaturas/{uid}` com `plano:"google"`, `liberadoPor:"google-play"`; nunca encurta um acesso maior), `atualizarAssinaturaPlay` (o app chama ao abrir) e `playNotificacoes` (Pub/Sub `play-rtdn`). Guarda o token em `comprasPlay/{sha256(token)}` (sem acesso pelas regras). Teste sem rede: `LA_TESTE=1 node functions/teste-play.js`. Passo a passo do Console: `planos/google-play-assinatura.md`. O workflow `firebase.yml` publica essas funções (precisa do plano Blaze); as do Mercado Pago só com o segredo.
+- Cupom `matos` retirado (regras bloqueiam o código mesmo se o documento existir); `CUPONS_INICIAIS` vazio. Simulados voltou ao menu e à barra de baixo (6 botões). Cadastro pede data de nascimento (só guarda `faixaIdade` 13-17/18+ em `data/users/{uid}/conta`); menor de 13 não entra. Barra "Sem internet" e alvos de toque de 44 px (`pointer:coarse`).
+
 ## Segurança
 - Nunca peça nem receba a chave da conta de serviço ou segredos do reCAPTCHA: vão só nos segredos do GitHub/Firebase.
 - Nunca desligue a verificação TLS nem contorne captchas.
