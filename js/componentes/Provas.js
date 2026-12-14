@@ -200,7 +200,7 @@
       <div class="pr-anos-g">${lista.slice().reverse().map(p => { const s = SIM[id] && simDe(id, p.ano);
         return `<div class="card stack pr-ano-c"><div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(b.curto)} ${p.ano}</h3>${p.n ? `<span class="pill">${p.n} questões</span>` : ""}</div>
           ${p.obs ? `<span class="small muted">${esc(p.obs)}</span>` : ""}
-          <div class="row" style="gap:6px;flex-wrap:wrap">${(p.arq || []).map(([n, u]) => `<a class="btn sm" href="${(APP.base || "") + u}" target="_blank" rel="noopener">📄 ${esc(n)}</a>`).join("")}${p.link ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 Prova original</a>` : ""}
+          <div class="row" style="gap:6px;flex-wrap:wrap">${(p.arq || []).map(([n, u]) => `<a class="btn sm" href="${/^https?:/.test(u) ? u : (APP.base || "") + u}" target="_blank" rel="noopener">📄 ${esc(n)}</a>`).join("")}${p.link ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 Prova original</a>` : ""}
           ${s ? `<button class="btn sm" type="button" data-sim>⏱ Simulado</button>` : ""}${p.n ? `<button class="btn sm primary" type="button" data-treinar='${esc(JSON.stringify(["", "", String(p.ano)]))}'>Treinar ${p.ano}</button>` : ""}</div></div>`; }).join("")}</div>
       </div>`;
   }
