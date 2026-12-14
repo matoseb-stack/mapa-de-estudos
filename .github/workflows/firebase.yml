@@ -73,17 +73,22 @@ jobs:
       - name: Publicar regras
         # se a conta de serviço não tiver o papel "Administrador do Firebase", o site sai mesmo assim e fica só o aviso
         run: npx --yes firebase-tools@13 deploy --only firestore:rules --project mapa-de-estudos-d6eca --non-interactive --force || echo "::warning::Não consegui publicar as regras (sem permissão). Dê o papel Administrador do Firebase à conta de serviço no Google Cloud > IAM."
-      - name: Publicar pagamentos do Pro (Mercado Pago)
-        # precisa do plano Blaze no Firebase e do segredo MERCADOPAGO_ACCESS_TOKEN no GitHub; sem eles, o resto do site sai normalmente
+      - name: Publicar funções de pagamento (Google Play e, se houver segredo, Mercado Pago)
+        # precisa do plano Blaze no Firebase. As funções do Google Play não usam segredo; as do Mercado Pago só sobem com o segredo MERCADOPAGO_ACCESS_TOKEN.
         env:
           MP: ${{ secrets.MERCADOPAGO_ACCESS_TOKEN }}
         run: |
-          if [ -z "$MP" ]; then echo "::warning::Sem o segredo MERCADOPAGO_ACCESS_TOKEN: os pagamentos do Pro não foram publicados."; exit 0; fi
           (cd functions && npm ci --omit=dev)
-          printf '%s' "$MP" | npx --yes firebase-tools@13 functions:secrets:set MP_ACCESS_TOKEN --data-file=- --project mapa-de-estudos-d6eca --non-interactive --force \
-            || { echo "::warning::Não consegui guardar o token do Mercado Pago (a conta de serviço precisa do papel Administrador do Secret Manager)."; exit 0; }
-          npx --yes firebase-tools@13 deploy --only functions --project mapa-de-estudos-d6eca --non-interactive --force \
-            || echo "::warning::Não consegui publicar as funções de pagamento (o projeto precisa estar no plano Blaze e a conta de serviço precisa dos papéis de Cloud Functions)."
+          ALVO="functions:validarCompraPlay,functions:atualizarAssinaturaPlay,functions:playNotificacoes"
+          if [ -n "$MP" ]; then
+            printf '%s' "$MP" | npx --yes firebase-tools@13 functions:secrets:set MP_ACCESS_TOKEN --data-file=- --project mapa-de-estudos-d6eca --non-interactive --force \
+              && ALVO="functions" \
+              || echo "::warning::Não consegui guardar o token do Mercado Pago (a conta de serviço precisa do papel Administrador do Secret Manager): sobem só as funções do Google Play."
+          else
+            echo "::warning::Sem o segredo MERCADOPAGO_ACCESS_TOKEN: sobem só as funções do Google Play."
+          fi
+          npx --yes firebase-tools@13 deploy --only "$ALVO" --project mapa-de-estudos-d6eca --non-interactive --force \
+            || echo "::warning::Não consegui publicar as funções (o projeto precisa estar no plano Blaze e a conta de serviço precisa dos papéis de Cloud Functions, Pub/Sub e Service Account User)."
       - name: Apagar credencial
         if: always()
         run: rm -f "$RUNNER_TEMP/chave.json"

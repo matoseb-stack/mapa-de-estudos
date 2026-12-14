@@ -1039,3 +1039,10 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
 .pr-mais{display:flex;justify-content:center;padding:6px 0 4px}
 /* iPhone: sem transição nos cartões (cantos arredondados + movimento causavam telas pretas ao rolar) */
 .pr-cartao{transition:none}
+
+/* Alvos de toque de pelo menos 44 px em telas de toque (acessibilidade) */
+@media (pointer:coarse){
+  .btn,.btn.sm,.seg button,.qb-alt-b,.tabbar a,.tabbar button,.pill.btn,.switch .btn{min-height:44px}
+  .btn.icon{min-width:44px;min-height:44px}
+  a.fch-entrar,.fch-menu a,.fch-rodape nav a,.rodape a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+}

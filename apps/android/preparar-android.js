@@ -63,6 +63,11 @@ if (process.env.APP_CANAL === "teste") {
   fs.writeFileSync(str, fs.readFileSync(str, "utf8").replace(/<string name="app_name">[^<]*<\/string>/, '<string name="app_name">Papiro (testes)</string>')
     .replace(/<string name="title_activity_main">[^<]*<\/string>/, '<string name="title_activity_main">Papiro (testes)</string>'));
 }
+// versão da Play: biblioteca de cobrança do Google (assinatura dentro do app) e cópia do código do Compras.java
+if (PLAY) {
+  fs.copyFileSync(path.join(__dirname, "nativo-play", "Compras.java"), path.join(PACOTE, "Compras.java"));
+  if (!g.includes("com.android.billingclient")) g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'");
+}
 // versão da Play: assinatura com a chave de envio (segredos PLAY_*), usada no pacote AAB de lançamento
 if (PLAY && process.env.PLAY_KEYSTORE && fs.existsSync(process.env.PLAY_KEYSTORE)) {
   const ks = process.env.PLAY_KEYSTORE.replace(/\\/g, "/");

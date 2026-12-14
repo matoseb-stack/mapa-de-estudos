@@ -107,3 +107,6 @@ exports.mpWebhook = onRequest({ region: REGIAO, secrets: [MP_ACCESS_TOKEN] }, as
 });
 
 if (process.env.LA_TESTE) exports._teste = { PLANOS, processarPagamento };   // só nos testes locais
+
+// assinatura pelo Google Play (app da Play Store)
+Object.assign(exports, require("./play"));

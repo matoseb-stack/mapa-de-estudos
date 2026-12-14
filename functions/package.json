@@ -1,11 +1,14 @@
 {
   "name": "logicacademy-functions",
   "private": true,
-  "description": "Pagamentos do Papiro Pro (Mercado Pago)",
+  "description": "Pagamentos do Papiro: Mercado Pago (Pro) e assinatura pelo Google Play",
   "main": "index.js",
-  "engines": { "node": "20" },
+  "engines": {
+    "node": "22"
+  },
   "dependencies": {
     "firebase-admin": "^12.7.0",
-    "firebase-functions": "^6.1.1"
+    "firebase-functions": "^6.1.1",
+    "google-auth-library": "^9.15.0"
   }
 }

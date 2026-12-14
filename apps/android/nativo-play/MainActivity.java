@@ -17,11 +17,17 @@ import org.json.JSONObject;
  * A ponte com o site é pequena de propósito: só lembretes, widget, notificações, versão e abrir links.
  */
 public class MainActivity extends BridgeActivity {
+    private Compras compras;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WebView wv = getBridge().getWebView();
         wv.addJavascriptInterface(new Ponte(), "LogicAndroid");
+        // assinatura pelo Google Play: o app entrega o "purchaseToken" ao site, que confere no servidor
+        compras = new Compras(this, (ev, json) -> runOnUiThread(() -> {
+            try { getBridge().getWebView().evaluateJavascript("window.appPlay&&appPlay(" + JSONObject.quote(ev) + "," + JSONObject.quote(json) + ")", null); } catch (Exception e) { }
+        }));
         // Android 13+: pedir para mostrar notificações (lembretes de estudo)
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -76,6 +82,18 @@ public class MainActivity extends BridgeActivity {
         /** O site usa isto para saber que está no app da Play Store. */
         @JavascriptInterface
         public String canal() { return "play"; }
+
+        /** Preço da assinatura no Google Play (chega em window.appPlay("produto", ...)). */
+        @JavascriptInterface
+        public void precoAssinatura(String id) { if (compras != null) compras.produto(id); }
+
+        /** Abre a tela de compra do Google; idConta liga a compra a esta conta do Papiro. */
+        @JavascriptInterface
+        public void comprarAssinatura(String id, String idConta) { if (compras != null) runOnUiThread(() -> compras.comprar(id, idConta)); }
+
+        /** Procura assinaturas já feitas nesta conta Google (chega em window.appPlay("restauradas", ...)). */
+        @JavascriptInterface
+        public void restaurarCompras() { if (compras != null) compras.restaurar(); }
 
         @JavascriptInterface
         public String versao() {
