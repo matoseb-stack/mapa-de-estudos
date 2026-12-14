@@ -60,6 +60,7 @@
     const { anos, txt } = analisa(ST.q);
     let lista = ST.cat.filter(p => (!ST.grupo || grupoDe(p) === ST.grupo) && (!txt.length || casa(p, txt)));
     lista = ordenar(lista);
+    const pagina = !txt.length && !ST.grupo;   // só a lista completa é paginada: poucos cartões na tela por vez deixam o celular leve
     let html = "";
     if (anos.length && lista.length) {
       const linhas = [];
@@ -67,7 +68,7 @@
       if (linhas.length) html += `<div class="stack sm"><div class="pr-sec">Provas antigas</div><div class="pr-anos">${linhas.map(([p, b, a]) => `<div class="pr-ano"><span class="pr-ano-t"><b>${esc(b.curto)} ${a}</b><small>${esc(p.nome)}</small></span>
         <span class="row" style="gap:6px"><button class="btn sm" type="button" data-ver="${p.id}|${a}">Ver prova</button><button class="btn sm primary" type="button" data-treino="${p.id}|${a}">Treinar ${a}</button></span></div>`).join("")}</div></div>`;
     }
-    if (lista.length) html += `<div class="stack sm">${txt.length || ST.grupo ? `<div class="pr-sec">Provas · ${lista.length}</div>` : ""}<div class="pr-grade">${lista.map(cartao).join("")}</div></div>`;
+    if (lista.length) html += `<div class="stack sm">${txt.length || ST.grupo ? `<div class="pr-sec">Provas · ${lista.length}</div>` : ""}<div class="pr-grade">${(pagina ? lista.slice(0, ST.n || 12) : lista).map(cartao).join("")}</div>${pagina && lista.length > (ST.n || 12) ? `<div class="pr-mais"><button class="btn" type="button" id="pr-mais">Mostrar mais provas (${lista.length - (ST.n || 12)})</button></div>` : ""}</div>`;
     else if (!anos.length || !txt.length) html += `<div class="card pr-vazio"><b>Nenhuma prova com esse nome.</b><span class="small muted">Tente só uma parte do nome (por exemplo “naval”, “inss” ou “oab”). Se for um assunto, ele aparece logo abaixo.</span></div>`;
     if (txt.join("").length >= 3) html += `<div class="stack sm" id="pr-ass"></div>`;
     return html;
@@ -91,6 +92,7 @@
   function ligarResultados() {
     const r = CONT.querySelector("#pr-res");
     r.querySelectorAll("[data-prova]").forEach(b => b.onclick = () => abrir(b.dataset.prova));
+    const mais = r.querySelector("#pr-mais"); if (mais) mais.onclick = () => { ST.n = (ST.n || 12) + 12; r.innerHTML = resultados(); ligarResultados(); };
     r.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => { const [id] = b.dataset.ver.split("|"); ST.aba = "provas"; abrir(id, "provas"); });
     r.querySelectorAll("[data-treino]").forEach(b => b.onclick = () => { const [id, a] = b.dataset.treino.split("|"); abrirBanco(id, { ano: a }); });
     assuntos();

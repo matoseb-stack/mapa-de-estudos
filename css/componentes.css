@@ -1002,11 +1002,11 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
 .pr-grade{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .pr-cartao{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
 .pr-capa{display:block;aspect-ratio:16/8;background:var(--sunken);overflow:hidden}
-.pr-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.pr-cartao:hover .pr-capa img{transform:scale(1.05)}
+.pr-capa img{width:100%;height:100%;object-fit:cover;display:block}
+@media (hover:hover) and (pointer:fine){.pr-capa img{transition:transform .35s}.pr-cartao:hover .pr-capa img{transform:scale(1.05)}}
 .pr-capa.sem{display:grid;place-items:center;background:var(--grad)}
 :root[data-theme="dark"] .pr-capa.sem{background:linear-gradient(135deg,#23232b,#121216)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pr-capa.sem{background:linear-gradient(135deg,#23232b,#121216)}}.pr-capa.sem i{font-style:normal;font-size:2.4rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pr-capa.sem{background:linear-gradient(135deg,#23232b,#121216)}}.pr-capa.sem i{font-style:normal;font-size:2.4rem}
 .pr-cartao .pr-txt{padding:12px 14px 14px;width:100%}
 .pr-topo.com-foto{position:relative;display:block;min-height:clamp(170px,30vw,260px);border-radius:20px;overflow:hidden;color:#fff;background:var(--sunken)}
 .pr-topo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1035,3 +1035,7 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
 /* iPhone/Safari: sem camadas pesadas na lista de provas (evita telas pretas ao rolar) */
 .pr-page{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 @media (min-width:861px){.pr-page{padding-bottom:110px}}
+
+.pr-mais{display:flex;justify-content:center;padding:6px 0 4px}
+/* iPhone: sem transição nos cartões (cantos arredondados + movimento causavam telas pretas ao rolar) */
+.pr-cartao{transition:none}
