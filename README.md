@@ -1,4 +1,4 @@
-# Logic Academy
+# Papiro
 
 Organizador de estudos: triagem do aluno (colégio, vestibular, concurso, faculdade), plano semanal, pomodoro, banco de questões oficiais, catálogo de provas de todo o Brasil e leitura de editais em PDF.
 

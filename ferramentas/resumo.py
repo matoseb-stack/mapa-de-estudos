@@ -65,7 +65,7 @@ def main():
     curta = lista_provas(res)
     metas = {
         "banco-de-questoes.html": f"{mkM} questões oficiais com gabarito: {curta}. Filtros por matéria, assunto e ano, caderno de erros e resolução comentada.",
-        "index.html": f"Logic Academy: organizador de estudos com {mk} questões oficiais com gabarito ({curta}), plano semanal, pomodoro, simulados, revisões e estatísticas.",
+        "index.html": f"Papiro: organizador de estudos com {mk} questões oficiais com gabarito ({curta}), plano semanal, pomodoro, simulados, revisões e estatísticas.",
     }
     for arq in ["index.html", "banco-de-questoes.html", "sobre.html"] + sorted(glob.glob(f"{R}/guias/*.html")):
         p = arq if os.path.isabs(arq) else f"{R}/{arq}"

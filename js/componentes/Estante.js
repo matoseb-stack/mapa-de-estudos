@@ -251,8 +251,8 @@
     const temConta = !!nuv() && E.uid !== "visitante";
     const bg = modal(`<h3 style="margin:0">Compartilhar “${APP.esc(a.nome)}”</h3>
       <div class="opts opts-col">
-        <button type="button" class="opt" data-cp="aparelho"><b>📲 Enviar uma cópia pelo aparelho</b><span>WhatsApp, e-mail, Drive… ${a.tipo === "caderno" ? "Vai como arquivo .laest, que abre na estante do Logic Academy." : "Vai o arquivo original."}</span></button>
-        <button type="button" class="opt" data-cp="pessoa" ${temConta ? "" : "disabled"}><b>💬 Enviar uma cópia para alguém do Logic Academy</b><span>Chega nas Mensagens com as suas anotações; a pessoa aceita e guarda na estante dela.${temConta ? "" : " Entre com sua conta para usar."}</span></button>
+        <button type="button" class="opt" data-cp="aparelho"><b>📲 Enviar uma cópia pelo aparelho</b><span>WhatsApp, e-mail, Drive… ${a.tipo === "caderno" ? "Vai como arquivo .laest, que abre na estante do Papiro." : "Vai o arquivo original."}</span></button>
+        <button type="button" class="opt" data-cp="pessoa" ${temConta ? "" : "disabled"}><b>💬 Enviar uma cópia para alguém do Papiro</b><span>Chega nas Mensagens com as suas anotações; a pessoa aceita e guarda na estante dela.${temConta ? "" : " Entre com sua conta para usar."}</span></button>
         <button type="button" class="opt" data-cp="junto" ${temConta ? "" : "disabled"}><b>👥 Editar junto (arquivo conjunto)</b><span>A pessoa recebe um convite nas Mensagens. Depois de aceitar, vocês escrevem no mesmo arquivo e veem as mudanças na hora. Até ${tamTxt(MAX_CONJ)}; fica guardado na nuvem enquanto existir.${temConta ? "" : " Entre com sua conta para usar."}</span></button>
       </div>
       <div class="row" style="justify-content:flex-end"><button class="btn ghost" type="button" data-x>Cancelar</button></div>`);

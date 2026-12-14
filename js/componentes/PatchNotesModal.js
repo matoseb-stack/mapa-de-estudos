@@ -17,7 +17,7 @@
     bg.className = "modal-bg patch-bg";
     bg.innerHTML = `<div class="card stack modal patch" role="dialog" aria-modal="true" aria-labelledby="patch-t">
       <div class="patch-topo"><span class="patch-ver">v${esc(cfg.versao)}</span><span class="eyebrow">Atualização</span></div>
-      <h2 id="patch-t">${esc(cfg.titulo || "Novidades no Logic Academy")}</h2>
+      <h2 id="patch-t">${esc(cfg.titulo || "Novidades no Papiro")}</h2>
       <ul class="patch-lista">${(cfg.itens || []).map(i => `<li><b>${esc(i.t)}</b>${i.d ? `<span>${esc(i.d)}</span>` : ""}</li>`).join("")}</ul>
       <div class="row" style="justify-content:flex-end"><button class="btn primary" type="button" data-patch="ok">Entendi</button></div></div>`;
     document.body.appendChild(bg);

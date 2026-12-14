@@ -204,10 +204,10 @@
     try { ok = a.sobreposicaoPermitida(); lig = a.sobreposicaoLigada(); } catch (er) {}
     if (auto) {
       if (!ok && !PREF.pediuSobre && ultimo && ultimo.ativo) { PREF.pediuSobre = 1; salvar();
-        if (confirm("Quer que o tempo do pomodoro fique por cima de qualquer app enquanto você estuda? O Android vai pedir a permissão “Sobrepor a outros apps” para o Logic Academy.")) { try { a.pedirSobreposicao(); } catch (er) {} } }
+        if (confirm("Quer que o tempo do pomodoro fique por cima de qualquer app enquanto você estuda? O Android vai pedir a permissão “Sobrepor a outros apps” para o Papiro.")) { try { a.pedirSobreposicao(); } catch (er) {} } }
       return;
     }
-    if (!ok) { avisar("Ative “Sobrepor a outros apps” para o Logic Academy e volte para cá."); try { a.pedirSobreposicao(); } catch (er) {} return; }
+    if (!ok) { avisar("Ative “Sobrepor a outros apps” para o Papiro e volte para cá."); try { a.pedirSobreposicao(); } catch (er) {} return; }
     try { a.ligarSobreposicao(!lig); } catch (er) {}
     avisar(!lig ? "Pronto: ao sair do app, o tempo fica por cima dos outros apps." : "O tempo não vai mais aparecer por cima dos outros apps.");
     if (ultimo) atualizar(ultimo);
@@ -284,7 +284,7 @@
       c.font = "20px system-ui,sans-serif"; c.fillStyle = "rgba(255,255,255,.85)"; c.fillText((e.resumo || "") + (e.rodando ? "" : " · pausado"), W / 2, CH ? 228 : 248);
     } else if (CH) { c.fillStyle = "#fff"; c.font = "64px system-ui"; c.fillText("📞", W / 2, 120); }
     if (CH) { c.font = "600 19px system-ui,sans-serif"; c.fillStyle = "#4ade80"; c.fillText(`● ${CH.titulo}${CH.mudo ? " · mudo" : ""} · ${minDesde(CH.desde)}`, W / 2, e.ativo ? 258 : 190); }
-    c.font = "13px system-ui,sans-serif"; c.fillStyle = "rgba(255,255,255,.45)"; c.textAlign = "left"; c.fillText("Logic Academy", 12, 22);
+    c.font = "13px system-ui,sans-serif"; c.fillStyle = "rgba(255,255,255,.45)"; c.textAlign = "left"; c.fillText("Papiro", 12, 22);
   }
   const minDesde = t => { const m = Math.max(0, Math.floor((Date.now() - (t || Date.now())) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 
@@ -312,7 +312,7 @@
     let titulo, corpo, ts;
     if (e.ativo) {
       titulo = `${e.tipo === "pomodoro" ? "🍅" : "⏱"} ${e.resumo || e.texto}${e.rodando ? "" : " · pausado"}`;
-      corpo = `Logic Academy aberto · ${e.tipo === "pomodoro" ? (e.rodando && e.fim ? "termina às " + hhmm(e.fim) : "pomodoro") : (e.rodando ? "contando desde " + hhmm(e.inicio || Date.now()) : "cronômetro pausado")}${e.rotulo ? " · " + e.rotulo : ""}`;
+      corpo = `Papiro aberto · ${e.tipo === "pomodoro" ? (e.rodando && e.fim ? "termina às " + hhmm(e.fim) : "pomodoro") : (e.rodando ? "contando desde " + hhmm(e.inicio || Date.now()) : "cronômetro pausado")}${e.rotulo ? " · " + e.rotulo : ""}`;
       ts = e.tipo === "pomodoro" ? (e.rodando && e.fim ? e.fim : Date.now()) : (e.inicio || Date.now());
       if (CH) corpo += ` · 📞 ${CH.titulo}`;
     } else { titulo = `📞 ${CH.titulo}`; corpo = `Ligação ativa em segundo plano · ${minDesde(CH.desde)}${CH.mudo ? " · microfone desligado" : ""}`; ts = CH.desde || Date.now(); }

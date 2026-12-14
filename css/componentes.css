@@ -193,7 +193,7 @@
 .ex-acoes{justify-content:flex-end;gap:8px}
 @media (max-width:560px){.ex-ops{grid-template-columns:1fr}.idm-niveis{grid-template-columns:repeat(3,minmax(0,1fr))}.idm-meta-pct{font-size:1.6rem}}
 
-/* ---------- Logic Academy Pro ---------- */
+/* ---------- Papiro Pro ---------- */
 .pro-tag{display:inline-flex;align-items:center;font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:5px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;vertical-align:middle;line-height:1.3}
 .pro-ativo{display:flex;align-items:center;gap:14px;margin-bottom:16px;border-color:#f59e0b}
 .pro-ativo .pro-tag{font-size:.9rem;padding:6px 10px}
@@ -813,7 +813,7 @@ html,body{overflow-x:clip}
 .blk-mis>span.row{flex-direction:row;flex:0 0 auto}
 .blk-mis.reforco{background:color-mix(in srgb,#f59e0b 12%,var(--surface));border-color:color-mix(in srgb,#f59e0b 55%,var(--line))}
 .sem-parado{border-color:color-mix(in srgb,#f59e0b 60%,var(--line));background:color-mix(in srgb,#f59e0b 8%,var(--surface))}
-/* Nivelamento Logic (trilha das missões) */
+/* Nivelamento (trilha das missões) */
 .tr-niv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,#0ea5e9 55%,var(--line));background:color-mix(in srgb,#0ea5e9 9%,var(--surface))}
 .tr-niv>div{display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0}
 .tr-niv-ic{font-size:1.6rem}
@@ -968,17 +968,17 @@ a.btn{text-decoration:none}
   --bg:#f3f6ff;--surface:#ffffff;--sunken:#e9efff;--fg:#0e1a3f;--muted:#5c6c97;--line:#dbe3fa;--line-2:#c4d0f2;--hover:#eef3ff;--ring:rgba(33,80,214,.22);
   --inv-bg:#2150d6;--inv-fg:#ffffff;--brand-soft:#e4ecff;--brand-dark:#173a9e;
   --grad:linear-gradient(135deg,#4a7bff 0%,#2150d6 52%,#16348f 100%);
-  --sh-primary:0 10px 24px -12px rgba(33,80,214,.7);
+  --sh-primary:0 10px 24px -12px rgba(33,80,214,.7);--grad-fg:#fff;
   --side-bg:linear-gradient(180deg,#ffffff,#f0f5ff);
   --page-grad:radial-gradient(1100px 620px at 88% -8%,rgba(74,123,255,.20),transparent 62%),radial-gradient(900px 560px at -8% 4%,rgba(33,80,214,.12),transparent 58%),linear-gradient(180deg,#f6f8ff,#eef3ff 70%,#f6f8ff)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}}
-:root[data-theme="dark"]{--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--grad-fg:var(--inv-fg);--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}}
+:root[data-theme="dark"]{--grad-fg:var(--inv-fg);--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}
 body{background-color:var(--bg);background-image:var(--page-grad);background-attachment:fixed}
-.btn.primary{background:var(--grad);border-color:transparent;box-shadow:var(--sh-primary)}
+.btn.primary{background:var(--grad);color:var(--grad-fg,#fff);border-color:transparent;box-shadow:var(--sh-primary)}
 .btn.primary:hover{filter:brightness(1.07);opacity:1}
 .logo{background:var(--grad)!important}
 .prog i{background:var(--grad)}
-.mini-pomo{background:var(--grad)}
+.mini-pomo{background:var(--grad);color:var(--grad-fg,#fff)}
 .side,.topbar-m{background:var(--side-bg)}
 .nav a.on{background:var(--brand-soft);color:var(--inv-bg)}
 .nav a.on svg{color:var(--inv-bg)}
@@ -1012,3 +1012,16 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 .pr-topo.com-foto h1{color:#fff}.pr-topo.com-foto p{color:rgba(255,255,255,.82)}
 .pr-credito{margin:-6px 2px 0;font-size:.72rem}
 .pr-capa{aspect-ratio:auto;height:clamp(120px,30vw,150px)}
+
+/* ===== Papiro: tema de Natal (liga sozinho de 1/dez a 6/jan) ===== */
+.fch-pantera.natal{width:min(50vw,42svh*.85,440px)}
+@media (max-width:860px){.fch-pantera.natal{width:min(68vw,36svh*.85)}}
+.nat-neve{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.nat-neve i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;filter:blur(.4px);animation:natCai var(--t) linear var(--d) infinite}
+@keyframes natCai{to{transform:translate(var(--x),108svh)}}
+.nat-luzes{position:absolute;z-index:5;left:0;right:0;top:56px;height:28px;pointer-events:none}
+.nat-luzes svg{position:absolute;inset:0;width:100%;height:100%}
+.nat-luzes i{position:absolute;width:9px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:natPisca 1.8s ease-in-out var(--d) infinite}
+@keyframes natPisca{0%,100%{opacity:1}50%{opacity:.35}}
+.fch-espera .nat-neve,.fch-espera .nat-luzes{opacity:0}
+@media (prefers-reduced-motion:reduce){.nat-neve{display:none}.nat-luzes i{animation:none}}

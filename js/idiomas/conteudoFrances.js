@@ -75,7 +75,7 @@
   window.LA_FRANCES = {
     k: "frances", nome: "Francês", bandeira: "🇫🇷", prova: "DELF/DALF", provaCurta: "DELF/DALF", lang: "fr-FR", materia: "Francês",
     metaPadrao: "B2", placeholder: "Écrivez votre texte ici…",
-    aviso: "Curso no formato das provas DELF e DALF (A1 a C2). Conteúdo próprio do Logic Academy, sem vínculo com a France Éducation international nem com o Ministério da Educação da França.",
+    aviso: "Curso no formato das provas DELF e DALF (A1 a C2). Conteúdo próprio do Papiro, sem vínculo com a France Éducation international nem com o Ministério da Educação da França.",
     NIVEIS, EXAME, METAS, COMPETENCIAS, NIVELAMENTO, AULAS_POR_TRILHA, arquivo
   };
   (window.LA_IDIOMAS = window.LA_IDIOMAS || {}).frances = window.LA_FRANCES;

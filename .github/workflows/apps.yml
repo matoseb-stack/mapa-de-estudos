@@ -1,4 +1,4 @@
-# Monta os aplicativos do Logic Academy e publica para download em
+# Monta os aplicativos do Papiro e publica para download em
 # https://github.com/matoseb-stack/mapa-de-estudos/releases/tag/apps
 #  - Android: LogicAcademy.apk (instalar fora da Play Store)
 #  - Windows: LogicAcademy-Instalador.exe e LogicAcademy-Portatil.exe
@@ -140,7 +140,7 @@ jobs:
           TAG: ${{ github.ref_name == 'producao' && 'apps' || 'apps-teste' }}
         run: |
           ls -la saida
-          if [ "$TAG" = "apps" ]; then T="Aplicativos do Logic Academy"; X=""; else T="Aplicativos do Logic Academy (testes)"; X="--prerelease"; fi
+          if [ "$TAG" = "apps" ]; then T="Aplicativos do Papiro"; X=""; else T="Aplicativos do Papiro (testes)"; X="--prerelease"; fi
           # o app lê "versão X" e "nº N" deste título para saber se há app novo
           T="$T · versão ${{ needs.android.outputs.versao }} · nº ${{ github.run_number }}"
           gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true

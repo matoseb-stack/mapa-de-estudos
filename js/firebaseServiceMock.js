@@ -1,5 +1,5 @@
 /* =====================================================================
-   firebaseServiceMock.js — camada de serviços SIMULADA (Logic Academy)
+   firebaseServiceMock.js — camada de serviços SIMULADA (Papiro)
    ---------------------------------------------------------------------
    Todas as funções devolvem Promises e simulam a latência da rede com
    setTimeout. Os dados ficam no localStorage do aparelho, separados por
