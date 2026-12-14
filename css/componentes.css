@@ -923,7 +923,7 @@ a.btn{text-decoration:none}
 .ini-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ir-i{display:flex;flex-direction:column;gap:2px;min-width:0}.ir-i b{font-size:1.5rem;font-weight:800;line-height:1.1}.ir-i small{color:var(--muted)}.ir-i .prog{margin-top:6px}
 @media (max-width:520px){.ini-resumo{grid-template-columns:1fr 1fr}.ini-resumo .ir-i:nth-child(3){grid-column:1/-1}}
-@media (max-width:860px){.tabbar{grid-template-columns:repeat(6,1fr)!important}}
+@media (max-width:860px){.tabbar{grid-template-columns:repeat(5,1fr)!important}}
 @media (min-width:861px){
   .tabbar{display:flex!important;position:fixed;left:50%;right:auto;bottom:18px;transform:translateX(-50%);z-index:30;gap:4px;padding:8px;border:2px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px -12px rgba(20,35,90,.28)}
   .tabbar a,.tabbar button{background:none;border:0;cursor:pointer;font-family:inherit;text-decoration:none!important;display:flex;align-items:center;flex-direction:row!important;gap:8px!important;padding:11px 16px!important;border-radius:18px!important;font-size:.9rem!important;font-weight:700;color:var(--muted)}
@@ -973,7 +973,7 @@ a.btn{text-decoration:none}
   --page-grad:radial-gradient(1100px 620px at 88% -8%,rgba(74,123,255,.20),transparent 62%),radial-gradient(900px 560px at -8% 4%,rgba(33,80,214,.12),transparent 58%),linear-gradient(180deg,#f6f8ff,#eef3ff 70%,#f6f8ff)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--grad-fg:var(--inv-fg);--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}}
 :root[data-theme="dark"]{--grad-fg:var(--inv-fg);--grad:linear-gradient(var(--inv-bg),var(--inv-bg));--sh-primary:none;--side-bg:linear-gradient(var(--surface),var(--surface));--page-grad:linear-gradient(var(--bg),var(--bg));--brand-soft:var(--sunken);--brand-dark:var(--inv-bg)}
-body{background-color:var(--bg);background-image:var(--page-grad);background-attachment:fixed}
+body{background-color:var(--bg);background-image:var(--page-grad);background-repeat:no-repeat}
 .btn.primary{background:var(--grad);color:var(--grad-fg,#fff);border-color:transparent;box-shadow:var(--sh-primary)}
 .btn.primary:hover{filter:brightness(1.07);opacity:1}
 .logo{background:var(--grad)!important}
@@ -1004,7 +1004,9 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 .pr-capa{display:block;aspect-ratio:16/8;background:var(--sunken);overflow:hidden}
 .pr-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .pr-cartao:hover .pr-capa img{transform:scale(1.05)}
-.pr-capa.sem{display:grid;place-items:center;background:var(--grad)}.pr-capa.sem i{font-style:normal;font-size:2.4rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.pr-capa.sem{display:grid;place-items:center;background:var(--grad)}
+:root[data-theme="dark"] .pr-capa.sem{background:linear-gradient(135deg,#23232b,#121216)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pr-capa.sem{background:linear-gradient(135deg,#23232b,#121216)}}.pr-capa.sem i{font-style:normal;font-size:2.4rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .pr-cartao .pr-txt{padding:12px 14px 14px;width:100%}
 .pr-topo.com-foto{position:relative;display:block;min-height:clamp(170px,30vw,260px);border-radius:20px;overflow:hidden;color:#fff;background:var(--sunken)}
 .pr-topo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1029,3 +1031,7 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 .pr-fonte{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm,12px);background:var(--surface);text-decoration:none;color:var(--fg)}
 .pr-fonte:hover{border-color:var(--inv-bg)}
 .pr-fonte small{color:var(--muted);font-size:.8rem}
+
+/* iPhone/Safari: sem camadas pesadas na lista de provas (evita telas pretas ao rolar) */
+.pr-page{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media (min-width:861px){.pr-page{padding-bottom:110px}}

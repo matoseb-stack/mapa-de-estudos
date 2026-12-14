@@ -49,7 +49,7 @@
     return `<button type="button" class="pr-cartao pr-${g}" data-prova="${esc(p.id)}">
       <span class="pr-capa ${im ? "" : "sem"}" aria-hidden="true">${im ? `<img src="${esc(im)}" alt="" loading="lazy" decoding="async" width="480" height="270">` : `<i>${ICONE[g]}</i>`}</span>
       <span class="pr-txt"><b>${esc(p.nome)}</b><small>${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}</small>
-      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">${p.cai ? "Temas que mais caem e edital" : p.so_provas ? "Como ingressar" : "Só o resumo do edital"}</span>`}</span></button>`;
+      ${b ? `<span class="pr-meta">${fmtN(b.n)} questões · ${b.anos[0] === b.anos[1] ? b.anos[0] : b.anos[0] + "–" + b.anos[1]}</span>` : `<span class="pr-meta pr-so">${p.cai ? (p.cai.aba && p.cai.aba !== "O que mais cai" ? p.cai.aba + " e edital" : "Temas que mais caem e edital") : p.so_provas ? "Como ingressar" : "Só o resumo do edital"}</span>`}</span></button>`;
   }
   function casa(p, toks) { const alvo = " " + norm([p.nome, p.org, p.tipo].concat(p.al || []).join(" ")); return toks.every(t => alvo.includes(" " + t) || (t.length > 3 && alvo.includes(t))); }
   function analisa(q) {
