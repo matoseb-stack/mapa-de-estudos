@@ -1025,3 +1025,7 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-att
 @keyframes natPisca{0%,100%{opacity:1}50%{opacity:.35}}
 .fch-espera .nat-neve,.fch-espera .nat-luzes{opacity:0}
 @media (prefers-reduced-motion:reduce){.nat-neve{display:none}.nat-luzes i{animation:none}}
+
+.pr-fonte{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm,12px);background:var(--surface);text-decoration:none;color:var(--fg)}
+.pr-fonte:hover{border-color:var(--inv-bg)}
+.pr-fonte small{color:var(--muted);font-size:.8rem}

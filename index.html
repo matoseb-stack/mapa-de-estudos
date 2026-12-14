@@ -1118,7 +1118,7 @@ h3 .on-dot{margin-right:4px}
 :root{--brand-soft:var(--sunken);--brand-dark:var(--inv-bg);--f-num:var(--f-body)}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=8.6">
+<link rel="stylesheet" href="css/componentes.css?v=8.7">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1129,7 +1129,7 @@ h3 .on-dot{margin-right:4px}
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=5.1"></script>
 <script src="js/componentes/Simulados.js?v=1.4"></script>
-<script src="js/componentes/Provas.js?v=1.7"></script>
+<script src="js/componentes/Provas.js?v=1.8"></script>
 <script src="js/componentes/Intro.js?v=1.1"></script>
 <script src="js/componentes/Biblioteca.js?v=1.4"></script>
 <script src="js/componentes/Estante.js?v=5.10"></script>
@@ -5010,7 +5010,7 @@ const TELAS_FORA=new Set(["desafios","idiomas","estante","compartilhadas","pro",
 const GRUPOS_LIGADOS=false;
 const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set((GRUPOS_LIGADOS?[]:["grupos","buscarGrupos"]).concat(["voz","chat","amigos","ranking"]).concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
 const NAV=[
-  ["Estudar",[["inicio","Início","home"],["pomodoro","Pomodoro","timer"],["cronometro","Cronômetro","watch"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["provas","Provas","search"],["simulados","Simulados","target"]]],
+  ["Estudar",[["inicio","Início","home"],["pomodoro","Pomodoro","timer"],["cronometro","Cronômetro","watch"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["provas","Provas","search"]]],
   ["Comunidade",GRUPOS_LIGADOS?[["grupos","Grupos","users"],["buscarGrupos","Buscar grupos","search"]]:[]],
   ["Mais ferramentas",[["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
 ].concat(MENSAGENS_LIGADAS?[["Conversas",[["mensagens","Mensagens","send"]]]]:[]).concat([
@@ -5037,7 +5037,7 @@ function renderShell(){
       <main id="main"></main>
     </div>
     <div id="voz-flut" class="voz-flut mini-voz" hidden data-voz="abrir" role="button" tabindex="0" aria-label="Abrir canal de voz"></div>
-    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"],["simulados","Simulados","target"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
+    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
   </div>`;
   $$("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go)}));
   $("[data-theme-lbl]").onclick=trocarTema;

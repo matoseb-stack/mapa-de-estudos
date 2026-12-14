@@ -118,7 +118,7 @@
     if (ST.aberta !== id) { ST.mat = null; ST.tudo = false; ST.aba = "resumo"; }
     if (aba) ST.aba = aba;
     ST.aberta = id; const b = ST.idx[id];
-    const abas = ABAS.filter(([k]) => b ? (k !== "insights" || b.insights) : (k === "resumo" || (k === "raiox" && p.cai))).map(([k, n]) => (!b && k === "raiox" && p.cai.aba) ? [k, p.cai.aba] : [k, n]);
+    const abas = ABAS.filter(([k]) => b ? (k !== "insights" || b.insights) : (k === "resumo" || (k === "raiox" && p.cai) || (k === "provas" && p.antigas))).map(([k, n]) => (!b && k === "raiox" && p.cai.aba) ? [k, p.cai.aba] : [k, n]);
     if (!abas.some(([k]) => k === ST.aba)) ST.aba = "resumo";
     CONT.innerHTML = `<div class="page pr-page">
       <button class="btn ghost sm pr-voltar" type="button" id="pr-voltar">← Provas</button>
@@ -190,8 +190,13 @@
           ${x.topicos.map((t, i) => `<div class="rx-linha"><span class="rx-t"><b>${esc(t.t)}</b><small>${t.n} ${t.n === 1 ? "questão" : "questões"}${i === 0 ? " · o que mais cai" : ""}</small></span><span class="rx-p">${t.p}%</span><button class="btn sm" type="button" data-treinar='${esc(JSON.stringify([x.m, t.t, ""]))}'>Treinar</button></div>`).join("")}</div>`).join("")}
       </div></div>`;
   }
+  function fontesAntigas(id) {
+    const p = ST.cat.find(x => x.id === id), L = (p && p.antigas) || [];
+    return L.length ? `<div class="card stack"><h3>Onde achar as provas</h3><div class="stack sm">${L.map(([n, u, o]) => `<a class="pr-fonte" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b>${o ? `<small>${esc(o)}</small>` : ""}</a>`).join("")}</div><p class="small muted">Os arquivos ficam nesses sites; aqui o Papiro só indica o caminho.</p></div>` : "";
+  }
   function provas(id, b, lista) {
-    return `<div class="stack"><div class="card stack"><h2>Provas antigas</h2><p class="small muted">Treine as questões de cada ano já com o gabarito${lista.some(p => p.arq || p.link) ? ", ou abra a prova original" : ""}.</p></div>
+    if (!b) return `<div class="stack"><div class="card stack"><h2>Provas antigas</h2><p class="small muted">Ainda não temos as questões desta prova dentro do Papiro, mas estes são os melhores lugares para achar as provas e os gabaritos dos anos anteriores.</p></div>${fontesAntigas(id)}</div>`;
+    return `<div class="stack"><div class="card stack"><h2>Provas antigas</h2><p class="small muted">Treine as questões de cada ano já com o gabarito${lista.some(p => p.arq || p.link) ? ", ou abra a prova original" : ""}.</p></div>${fontesAntigas(id)}
       <div class="pr-anos-g">${lista.slice().reverse().map(p => { const s = SIM[id] && simDe(id, p.ano);
         return `<div class="card stack pr-ano-c"><div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(b.curto)} ${p.ano}</h3>${p.n ? `<span class="pill">${p.n} questões</span>` : ""}</div>
           ${p.obs ? `<span class="small muted">${esc(p.obs)}</span>` : ""}
