@@ -28,7 +28,8 @@ O código já está pronto (app da Play, site e funções do servidor). Falta s�
 1. Console → **Configurações → Acesso à API** (ou Usuários e permissões → Convidar) e convide a conta de serviço do projeto: `mapa-de-estudos-d6eca@appspot.gserviceaccount.com` (se não existir, use a conta de serviço padrão do Cloud Functions mostrada no Google Cloud → IAM).
 2. Permissão: **Ver dados financeiros, pedidos e respostas de pesquisas de cancelamento** e **Gerenciar pedidos e assinaturas**.
 3. No Google Cloud, ative a **Google Play Android Developer API** do projeto.
-4. O projeto Firebase precisa estar no plano **Blaze** (as funções do servidor exigem). Depois da publicação do site, as funções `validarCompraPlay`, `atualizarAssinaturaPlay` e `playNotificacoes` sobem sozinhas.
+4. O projeto Firebase precisa estar no plano **Blaze** (o plano gratuito não publica funções; a última publicação mostrou "Permissions denied enabling cloudfunctions.googleapis.com"). Depois de mudar o plano, ative no Google Cloud → APIs: Cloud Functions, Cloud Build, Artifact Registry, Cloud Run, Eventarc e Pub/Sub, e dê à conta de serviço do GitHub os papéis "Administrador do Cloud Functions", "Usuário da conta de serviço" e "Administrador do Pub/Sub". Depois rode de novo o fluxo "Publicar no Firebase" (aba Actions).
+Depois da publicação do site, as funções `validarCompraPlay`, `atualizarAssinaturaPlay` e `playNotificacoes` sobem sozinhas.
 
 ## 6. Avisos em tempo real (renovação, cancelamento, reembolso) — recomendado
 1. Console → **Monetizar → Configuração de monetização → Notificações do desenvolvedor em tempo real**.
