@@ -127,9 +127,14 @@ public class Compras implements PurchasesUpdatedListener {
         conectar(() -> cliente.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build(), (r, lista) -> {
             try {
                 JSONArray arr = new JSONArray();
-                if (r.getResponseCode() == BillingClient.BillingResponseCode.OK && lista != null) {
+                if (r.getResponseCode() != BillingClient.BillingResponseCode.OK || lista == null) {
+                    emitir("erro", "{\"msg\":\"consulta-" + r.getResponseCode() + "\"}");   // não confundir "não consegui consultar" com "não tem assinatura"
+                    return;
+                }
+                {
                     for (Purchase p : lista) {
                         if (p.getPurchaseState() != Purchase.PurchaseState.PURCHASED) continue;
+                        if (!p.isAcknowledged()) reconhecer(p.getPurchaseToken());
                         JSONObject o = new JSONObject();
                         o.put("token", p.getPurchaseToken());
                         o.put("produtos", new JSONArray(p.getProducts()));
@@ -141,7 +146,7 @@ public class Compras implements PurchasesUpdatedListener {
         }));
     }
 
-    /** Reconhece a compra no Google (o servidor também faz isso; fazer aqui evita o estorno automático em 3 dias se ele demorar). */
+    /** Reconhece a compra no Google. Sem isso, o Google cancela e devolve o dinheiro em 3 dias. Compras já reconhecidas são ignoradas. */
     public void reconhecer(String token) {
         conectar(() -> cliente.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build(), r -> { }));
     }

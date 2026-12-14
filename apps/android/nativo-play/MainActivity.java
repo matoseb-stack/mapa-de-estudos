@@ -91,6 +91,10 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void comprarAssinatura(String id, String idConta) { if (compras != null) runOnUiThread(() -> compras.comprar(id, idConta)); }
 
+        /** Reconhece a compra no Google (o Google devolve o dinheiro sozinho se a compra não for reconhecida em 3 dias). */
+        @JavascriptInterface
+        public void confirmarCompra(String token) { if (compras != null && token != null) compras.reconhecer(token); }
+
         /** Procura assinaturas já feitas nesta conta Google (chega em window.appPlay("restauradas", ...)). */
         @JavascriptInterface
         public void restaurarCompras() { if (compras != null) compras.restaurar(); }

@@ -1541,6 +1541,7 @@ function souAppInstalado(){return /LogicAcademyApp/.test(navigator.userAgent)||!
 /* App da Play Store: o app nativo diz "play" em LogicAndroid.canal(). Nele não há atualização por APK, janelinha por cima de outros apps, chamadas, login Google/Apple nem venda de assinatura (regras da Play). */
 try{const _d=document.documentElement;if(localStorage.getItem("la_sem_anim")==="1")_d.dataset.semAnim="1";if(localStorage.getItem("la_leitura")==="1")_d.dataset.leitura="1"}catch(e){}
 (function(){const aviso=()=>{let b=document.getElementById("barra-offline");if(navigator.onLine===false){if(!b){b=document.createElement("div");b.id="barra-offline";b.setAttribute("role","status");b.textContent="Sem internet — você pode continuar estudando com o que já está no aparelho.";b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:80;padding:6px 12px;text-align:center;font-size:.82rem;background:#1f2937;color:#fff";(document.body||document.documentElement).appendChild(b)}}else if(b)b.remove()};addEventListener("online",aviso);addEventListener("offline",aviso);document.addEventListener("DOMContentLoaded",aviso)})();
+const PLAY_URL="https://play.google.com/store/apps/details?id=app.logicacademy.estudos",PLAY_PUBLICADO=false;   // vira true quando o app estiver publicado na Google Play
 const PLAY=(()=>{try{return !!(window.LogicAndroid&&typeof window.LogicAndroid.canal==="function"&&window.LogicAndroid.canal()==="play")}catch(e){return false}})();
 function provavelLogado(){try{for(let i=0;i<localStorage.length;i++){if(String(localStorage.key(i)).indexOf("firebase:authUser:")===0)return true}}catch(e){}return false}
 function fachadaAtiva(erro){return STANDALONE&&!APP_LOCAL&&!S.verLogin&&S.authTab==null&&!erro&&!/[?&](criar|entrar)=1\b/.test(location.search)&&location.hash!=="#entrar"}
@@ -1552,17 +1553,17 @@ function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;
   const ICO_WIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v6.700H3V5.500zm8.500-1.100L21 3v8.200h-9.500V4.400zM3 12.800h7.500v6.700L3 18.500v-5.700zm8.500 0H21V21l-9.500-1.300v-6.900z"/></svg>';
   $("#root").innerHTML=`<main class="fch">
     <header class="fch-topo"><span class="fch-marca"><img src="${NATAL?"img/papiro-logo-natal.png?v=2":"icones/icone-192.png?v=5"}" alt="" width="30" height="30">papiro</span>
-      <nav><button type="button" id="fch-entrar">Entrar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav></header>
+      <nav>${souAppInstalado()?`<button type="button" id="fch-entrar">Entrar<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}</nav></header>
     <h1 class="fch-gigante" aria-label="Papiro"><span aria-hidden="true">PAPIRO</span></h1>
     ${NATAL?`<img class="fch-pantera natal" src="img/papiro-pantera-natal.webp?v=2" alt="Pantera de óculos e gorro de Natal escrevendo num caderno, mascote do Papiro" width="661" height="785" fetchpriority="high">`:`<img class="fch-pantera" src="img/papiro-pantera.webp" alt="Pantera de óculos escrevendo num caderno, mascote do Papiro" width="661" height="585" fetchpriority="high">`}
     ${NATAL?natalFachadaHtml():""}
     <div class="fch-fitas" aria-hidden="true">${fita(false)}${fita(true)}</div>
-    <div class="fch-acoes">${souAppInstalado()?`<button type="button" class="fch-pill" id="fch-entrar2"><span>Entrar</span></button><button type="button" class="fch-pill" id="fch-criar"><span>Criar conta</span></button>`:`<a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>
+    <div class="fch-acoes">${souAppInstalado()?`<button type="button" class="fch-pill" id="fch-entrar2"><span>Entrar</span></button><button type="button" class="fch-pill" id="fch-criar"><span>Criar conta</span></button>`:(PLAY_PUBLICADO?`<a class="fch-pill" href="${PLAY_URL}" rel="noopener">${ICO_AND}<span>Baixar na Google Play</span><em>Android</em></a>`:`<a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>`)+`
       <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a>`}
     </div>
     <footer class="fch-rodape"><span>${BANCO_MKT} questões oficiais · raio-x das provas · plano semanal</span><nav><a href="amostra">10 questões grátis</a>${souAppInstalado()?"":`<a href="${REL}LogicAcademy-Portatil.exe" download>Windows portátil</a>`}<a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav></footer>
   </main>`;
-  $("#fch-entrar").onclick=()=>{S.verLogin=true;renderLogin()};
+  const fe=$("#fch-entrar");if(fe)fe.onclick=()=>{S.verLogin=true;renderLogin()};
   const e2=$("#fch-entrar2");if(e2)e2.onclick=()=>{S.verLogin=true;renderLogin()};const cr=$("#fch-criar");if(cr)cr.onclick=()=>{S.verLogin=true;S.authTab="criar";renderLogin()};
   ["questoes/catalogo-provas.json","provas/indice.json"].forEach(u=>{try{fetch(u,{priority:"low"}).catch(()=>{})}catch(e){}});   // o app já vai se preparando por trás da abertura
   if(window.LAComp&&LAComp.Intro&&!S.introVista&&!LAComp.Intro.jaViu()){S.introVista=true;const fc=$("#root .fch");fc.classList.add("fch-espera");LAComp.Intro.tocar($("#root"),()=>{fc.classList.remove("fch-espera");fc.classList.add("fch-entrou")})}
@@ -2538,7 +2539,7 @@ const chaveAcesso=()=>"la_acesso_"+S.uid;
 function acessoLiberado(){
   if(!ACESSO_PAGO||S.sample)return true;
   if(S.mode!=="nuvem"||!FBM()||!S.uid)return false;
-  if(ehAdmin()||ISENTOS.includes(S.uid)||assinaturaAtiva()||testeAte()>Date.now())return true;
+  if(ehAdmin()||ISENTOS.includes(S.uid)||assinaturaAtiva()||testeAte()>Date.now()||playAtivo())return true;
   // sem internet: vale a última validade vista neste aparelho
   if(S.assinCache){let ate=0;try{ate=+localStorage.getItem(chaveAcesso())||0}catch(e){}return ate>Date.now()}
   return false}
@@ -2546,38 +2547,38 @@ const diasDeAcesso=()=>S.pro&&S.pro.ate?Math.ceil((tsMs(S.pro.ate)-Date.now())/8
 // confere o acesso sempre que a assinatura muda: libera na hora depois do pagamento e bloqueia quando vence
 function verificarAcesso(){
   if(!ACESSO_PAGO||S.mode!=="nuvem"||!S.assinOk)return;
-  if(PLAY&&!S.playAtualizado&&S.pro&&S.pro.plano==="google"){S.playAtualizado=true;playChamar("atualizarAssinaturaPlay").catch(()=>{})}
+  if(PLAY&&playTemCompra()&&!S.playRestOk&&!playAtivo()){if(!S.playConsultou){S.playConsultou=true;playConsultar()}clearTimeout(S.playEspera);S.playEspera=setTimeout(()=>{S.playRestOk=true;verificarAcesso()},3500);return}
+  if(PLAY&&playTemCompra()&&!S.playConsultou){S.playConsultou=true;playConsultar()}
   if(acessoLiberado()){if(S.bloqueado){S.bloqueado=false;const f=S.aposPagar;S.aposPagar=null;toast("Assinatura ativa! Bons estudos. 🎉");if(f)f()}}
   else{if(!S.bloqueado){S.bloqueado=true;if(!S.aposPagar)S.aposPagar=()=>{S.view="inicio";renderShell()}}renderAssinar()}}
 function esperarAssinatura(ms=9000){return new Promise(res=>{const t0=Date.now();(function v(){if(S.assinOk||Date.now()-t0>ms)res();else setTimeout(v,120)})()})}
-/* ===== Assinatura pelo Google Play (só no app da Play Store) =====
-   O app nativo mostra o preço e abre a compra do Google; o servidor (função validarCompraPlay) confere o "purchaseToken"
-   e grava assinaturas/{uid}. O site vê a assinatura mudar e libera o acesso sozinho. */
-const PLAY_PRODUTO="papiro_mensal",PLAY_FUNCOES="https://southamerica-east1-mapa-de-estudos-d6eca.cloudfunctions.net/";
+/* ===== Assinatura pelo Google Play (só no app da Play Store), sem servidor =====
+   O app pergunta ao Google Play, no próprio aparelho, se a conta Google tem a assinatura "papiro_mensal" ativa
+   (queryPurchasesAsync). Se tiver, o acesso vale; a cada abertura o app confirma de novo, e sem internet vale até 3 dias
+   depois da última confirmação. A assinatura segue a conta Google (vale em qualquer aparelho dela), não a conta do Papiro. */
+const PLAY_PRODUTO="papiro_mensal",PLAY_VALE_MS=3*864e5;
 const playTemCompra=()=>PLAY&&!!(window.LogicAndroid&&typeof window.LogicAndroid.comprarAssinatura==="function");
-const playUid=()=>S.uid||"";
-async function playChamar(fn,corpo){
-  const u=FB&&FB.auth&&FB.auth.currentUser;if(!u)throw new Error("login");
-  const r=await fetch(PLAY_FUNCOES+fn,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+await u.getIdToken()},body:JSON.stringify(corpo||{})});
-  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erro||("http"+r.status));e.codigo=j.erro||"";throw e}return j}
+function playAteLocal(){try{return +localStorage.getItem("la_play_ate")||0}catch(e){return 0}}
+const playAtivo=()=>PLAY&&playAteLocal()>Date.now();
+function playMarcar(ativo){try{if(ativo)localStorage.setItem("la_play_ate",String(Date.now()+PLAY_VALE_MS));else localStorage.removeItem("la_play_ate")}catch(e){}}
 function playMsg(t,erro){S.playMsg={t,erro:!!erro};const el=$("#ac-play-msg");if(el){el.textContent=t;el.className="small "+(erro?"err":"")}}
 function playBotoes(livre){["#ac-play-assinar","#ac-play-restaurar"].forEach(q=>{const b=$(q);if(b)b.disabled=!livre})}
-async function playValidar(token){
-  playMsg("Confirmando a sua assinatura…");playBotoes(false);
-  try{const r=await playChamar("validarCompraPlay",{token});
-    if(r.ativa){playMsg("Assinatura confirmada! Liberando o seu acesso…");toast("Assinatura ativa! Bons estudos. 🎉")}
-    else{playMsg("Encontramos a assinatura, mas ela não está ativa (pagamento pendente ou vencida). Se acabou de pagar, tente de novo em instantes.",true);playBotoes(true)}}
-  catch(e){const c=e&&e.codigo;
-    playMsg(c==="compra-de-outra-conta"?"Esta assinatura do Google Play pertence a outra conta do Papiro. Entre nela, ou assine com esta conta.":c==="produto-invalido"?"Esse produto não é uma assinatura do Papiro.":"Não consegui confirmar agora. Confira a internet e toque em “Já assinei”.",true);playBotoes(true)}}
+function playConsultar(){if(!playTemCompra()||!window.LogicAndroid.restaurarCompras)return;try{window.LogicAndroid.restaurarCompras()}catch(e){}}
 window.appPlay=function(ev,json){let d={};try{d=JSON.parse(json||"{}")}catch(e){}
   S.play=S.play||{};
   if(ev==="produto"){S.play.preco=d.preco;const el=$("#ac-play-preco");if(el)el.textContent=d.preco}
-  else if(ev==="indisponivel"){S.play.indisp=d.motivo||"x";const el=$("#ac-play-preco");if(el)el.textContent="—";playMsg("A assinatura pelo Google Play não está disponível neste aparelho agora. Atualize a Play Store e tente de novo.",true);playBotoes(true)}
-  else if(ev==="compra"){if(d.estado==="comprado")playValidar(d.token);else{playMsg("Pagamento em análise. Assim que o Google confirmar, o seu acesso é liberado.");playBotoes(true)}}
+  else if(ev==="indisponivel"){S.play.indisp=d.motivo||"x";const el=$("#ac-play-preco");if(el)el.textContent="—";playMsg("A assinatura pelo Google Play não está disponível neste aparelho agora. Atualize a Play Store e tente de novo.",true);playBotoes(true);S.playRestOk=true}
+  else if(ev==="compra"){
+    if(d.estado==="comprado"){playMarcar(true);S.playRestOk=true;try{window.LogicAndroid.confirmarCompra(d.token)}catch(e){}
+      playMsg("Assinatura confirmada! Liberando o seu acesso…");toast("Assinatura ativa! Bons estudos. 🎉");verificarAcesso()}
+    else{playMsg("Pagamento em análise. Assim que o Google confirmar, o seu acesso é liberado.");playBotoes(true)}}
   else if(ev==="cancelado"){playMsg("");playBotoes(true)}
-  else if(ev==="erro"){playMsg("Não foi possível concluir a compra ("+(d.msg||"erro")+"). Tente de novo.",true);playBotoes(true)}
-  else if(ev==="restauradas"){const c=(d.compras||[])[0];
-    if(c)playValidar(c.token);else{if(S.play.restManual)playMsg("Não encontramos uma assinatura do Papiro nesta conta Google.",true);playBotoes(true)}S.play.restManual=false}};
+  else if(ev==="erro"){S.playRestOk=true;if(S.play.restManual||S.play.comprando)playMsg("Não foi possível concluir agora ("+(d.msg||"erro")+"). Confira a internet e tente de novo.",true);S.play.restManual=S.play.comprando=false;playBotoes(true);verificarAcesso()}
+  else if(ev==="restauradas"){const tem=(d.compras||[]).some(c=>(c.produtos||[]).includes(PLAY_PRODUTO));
+    S.playRestOk=true;playMarcar(tem);
+    if(tem){(d.compras||[]).forEach(c=>{try{window.LogicAndroid.confirmarCompra(c.token)}catch(e){}});if(S.play.restManual)toast("Assinatura encontrada! Bons estudos. 🎉")}
+    else if(S.play.restManual)playMsg("Não encontramos uma assinatura do Papiro nesta conta Google.",true);
+    S.play.restManual=false;playBotoes(true);verificarAcesso()}};
 function playAssinarHtml(){
   if(!playTemCompra())return `<p class="small muted" style="margin:0">Seu acesso ainda não está ativo nesta conta.</p>`;
   return `<div class="acesso-preco"><b id="ac-play-preco">${esc((S.play&&S.play.preco)||"…")}</b><span>/mês</span></div>
@@ -2588,11 +2589,10 @@ function playAssinarHtml(){
 function playLigar(){
   if(!playTemCompra())return;
   const A=window.LogicAndroid,a=$("#ac-play-assinar"),r=$("#ac-play-restaurar");
-  if(a)a.onclick=()=>{playBotoes(false);playMsg("Abrindo o Google Play…");try{A.comprarAssinatura(PLAY_PRODUTO,playUid()?playIdConta(playUid()):"")}catch(e){playMsg("Não foi possível abrir a compra.",true);playBotoes(true)}};
-  if(r)r.onclick=()=>{S.play=S.play||{};S.play.restManual=true;playBotoes(false);playMsg("Procurando a sua assinatura…");try{A.restaurarCompras()}catch(e){playBotoes(true)}};
-  try{A.precoAssinatura(PLAY_PRODUTO)}catch(e){}
-  if(!S.playRestAuto){S.playRestAuto=true;try{A.restaurarCompras()}catch(e){}}}
-/* mesmo cálculo do servidor (functions/play.js → idDaConta): sha256("papiro:"+uid), 32 primeiros caracteres */
+  if(a)a.onclick=()=>{S.play=S.play||{};S.play.comprando=true;playBotoes(false);playMsg("Abrindo o Google Play…");try{A.comprarAssinatura(PLAY_PRODUTO,S.uid?playIdConta(S.uid):"")}catch(e){playMsg("Não foi possível abrir a compra.",true);playBotoes(true)}};
+  if(r)r.onclick=()=>{S.play=S.play||{};S.play.restManual=true;playBotoes(false);playMsg("Procurando a sua assinatura…");playConsultar()};
+  try{A.precoAssinatura(PLAY_PRODUTO)}catch(e){}}
+/* identificador da compra (o Google guarda junto da compra): sha256("papiro:"+uid), 32 primeiros caracteres */
 function playIdConta(uid){return sha256Hex("papiro:"+uid).slice(0,32)}
 function sha256Hex(t){
   const b=new TextEncoder().encode(t),K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
@@ -2664,7 +2664,7 @@ function excluirContaUI(){
   const u=FB&&FB.auth&&FB.auth.currentUser,comSenha=!!(u&&(u.providerData||[]).some(p=>p.providerId==="password"));
   const bg=document.createElement("div");bg.className="modal-bg";
   bg.innerHTML=`<div class="card stack" role="dialog" aria-modal="true" aria-labelledby="ex-t" style="max-width:420px;width:100%"><h3 id="ex-t">Excluir minha conta</h3>
-    <p class="small">Isso apaga seu perfil, plano de estudos, progresso e anotações do Papiro. <b>Não dá para desfazer.</b> Se você tem assinatura ativa, ela deixa de valer.</p>
+    <p class="small">Isso apaga seu perfil, plano de estudos, progresso e anotações do Papiro. <b>Não dá para desfazer.</b> Se você tem assinatura ativa, ela deixa de valer.${PLAY&&playAtivo()?" <b>A assinatura do Google Play não é cancelada sozinha:</b> cancele também em Play Store → Pagamentos e assinaturas → Assinaturas.":""}</p>
     <div class="field"><label for="ex-txt">Digite EXCLUIR para confirmar</label><input id="ex-txt" autocomplete="off" autocapitalize="characters"></div>
     ${comSenha?`<div class="field"><label for="ex-senha">Sua senha</label><input id="ex-senha" type="password" autocomplete="current-password"></div>`:""}
     <p class="small err" id="ex-msg" role="alert"></p>
@@ -7008,7 +7008,7 @@ function renderConfig(){
     ${pageHead("Configurações")}
     <div class="stack">
       <div class="card small muted" id="cf-versao">Papiro ${APP_VERSAO}${APP_LOCAL?` · app de Android ${APP_CANAL==="teste"?"de testes":"oficial"} nº ${APP_BUILD||"?"}${window.LogicAndroid&&window.LogicAndroid.atualizarApp?" · atualiza por dentro ✅":" · versão antiga (instale o app novo uma vez)"}`:EH_APP?` · app ${esc(appVersao()||"")}`:""}</div>
-      ${ACESSO_PAGO&&S.mode==="nuvem"?`<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Assinatura</h3><p class="small muted">${ehAdmin()||ISENTOS.includes(S.uid)?"Acesso liberado sem cobrança nesta conta.":S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now()?`Ativa até ${new Date(tsMs(S.pro.ate)).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})} ${PLAY?"":" · "+PRECO_ACESSO+"/mês"}`:(PLAY?"Sem assinatura ativa.":`${PRECO_ACESSO}/mês`)}</p></div>${PLAY&&S.pro&&S.pro.plano==="google"?`<button class="btn" type="button" id="cf-gerenciar-play">Gerenciar no Google Play</button>`:""}${ehAdmin()||ISENTOS.includes(S.uid)||PLAY?"":`<button class="btn" type="button" id="cf-renovar">${ico("send")}Renovar pelo WhatsApp</button>`}</div>`:""}
+      ${ACESSO_PAGO&&S.mode==="nuvem"?`<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Assinatura</h3><p class="small muted">${ehAdmin()||ISENTOS.includes(S.uid)?"Acesso liberado sem cobrança nesta conta.":PLAY&&playAtivo()&&!(S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now())?"Assinatura ativa pelo Google Play.":S.pro&&S.pro.ate&&tsMs(S.pro.ate)>Date.now()?`Ativa até ${new Date(tsMs(S.pro.ate)).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})} ${PLAY?"":" · "+PRECO_ACESSO+"/mês"}`:(PLAY?"Sem assinatura ativa.":`${PRECO_ACESSO}/mês`)}</p></div>${PLAY&&playAtivo()?`<button class="btn" type="button" id="cf-gerenciar-play">Gerenciar no Google Play</button>`:""}${ehAdmin()||ISENTOS.includes(S.uid)||PLAY?"":`<button class="btn" type="button" id="cf-renovar">${ico("send")}Renovar pelo WhatsApp</button>`}</div>`:""}
       <div class="card row" style="justify-content:space-between"><div><h3>Aparência</h3><p class="small muted">Estilo ${esc((ESTILOS.find(e=>e.k===uiAtual().estilo)||ESTILOS[0]).n)} · modo ${({auto:"automático",claro:"claro",escuro:"escuro"})[uiAtual().modo]}</p></div><button class="btn" type="button" data-link="aparencia">${ico("palette")}Personalizar</button></div>
       ${(()=>{const T=garantirTotais(S.pomoLog).tot;const mats=Object.entries(T.mat).sort((a,b)=>b[1]-a[1]);const mx=mats.length?mats[0][1]:1;
         return `<div class="card"><div class="card-h"><div><h3>Tempo estudado no app</h3><p class="small muted">Soma do cronômetro e do pomodoro${S.mode==="nuvem"?", salva na sua conta":", não salva (modo visitante)"}.</p></div><button class="btn sm" type="button" id="cf-crono">${ico("watch")}Abrir cronômetro</button></div>

@@ -74,6 +74,8 @@ jobs:
         # se a conta de serviço não tiver o papel "Administrador do Firebase", o site sai mesmo assim e fica só o aviso
         run: npx --yes firebase-tools@13 deploy --only firestore:rules --project mapa-de-estudos-d6eca --non-interactive --force || echo "::warning::Não consegui publicar as regras (sem permissão). Dê o papel Administrador do Firebase à conta de serviço no Google Cloud > IAM."
       - name: Publicar funções de pagamento (Google Play e, se houver segredo, Mercado Pago)
+        # DESLIGADO por padrão: a assinatura do Google Play é conferida dentro do próprio app (sem servidor). Para usar as funções, crie a variável FUNCOES=1 em Settings > Variables.
+        if: ${{ vars.FUNCOES == '1' }}
         # precisa do plano Blaze no Firebase. As funções do Google Play não usam segredo; as do Mercado Pago só sobem com o segredo MERCADOPAGO_ACCESS_TOKEN.
         env:
           MP: ${{ secrets.MERCADOPAGO_ACCESS_TOKEN }}

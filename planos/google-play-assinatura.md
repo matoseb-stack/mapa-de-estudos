@@ -1,5 +1,7 @@
 # Assinatura pelo Google Play — o que falta fazer no Console (passo a passo)
 
+**Decisão atual:** Android = assinatura pelo Google Play (conferida no app, sem servidor). PC (Windows) = Pix combinado pelo WhatsApp, como hoje.
+
 O código já está pronto (app da Play, site e funções do servidor). Falta só a parte que depende da sua conta Google. **Nunca envie chaves ou senhas por conversa**: arquivos de chave vão só nos segredos do GitHub.
 
 ## 1. Conta de desenvolvedor (quem tem 18 anos ou mais)
@@ -24,20 +26,11 @@ O código já está pronto (app da Play, site e funções do servidor). Falta s�
 3. Plano básico: renovação **mensal**, preço **R$ 10,00**, renovação automática, **cancelamento a qualquer momento**. Ative-o.
 4. (Opcional) crie uma oferta de teste grátis para novos assinantes.
 
-## 5. Liberar o servidor para conferir as compras
-1. Console → **Configurações → Acesso à API** (ou Usuários e permissões → Convidar) e convide a conta de serviço do projeto: `mapa-de-estudos-d6eca@appspot.gserviceaccount.com` (se não existir, use a conta de serviço padrão do Cloud Functions mostrada no Google Cloud → IAM).
-2. Permissão: **Ver dados financeiros, pedidos e respostas de pesquisas de cancelamento** e **Gerenciar pedidos e assinaturas**.
-3. No Google Cloud, ative a **Google Play Android Developer API** do projeto.
-4. O projeto Firebase precisa estar no plano **Blaze** (o plano gratuito não publica funções; a última publicação mostrou "Permissions denied enabling cloudfunctions.googleapis.com"). Depois de mudar o plano, ative no Google Cloud → APIs: Cloud Functions, Cloud Build, Artifact Registry, Cloud Run, Eventarc e Pub/Sub, e dê à conta de serviço do GitHub os papéis "Administrador do Cloud Functions", "Usuário da conta de serviço" e "Administrador do Pub/Sub". Depois rode de novo o fluxo "Publicar no Firebase" (aba Actions).
-Depois da publicação do site, as funções `validarCompraPlay`, `atualizarAssinaturaPlay` e `playNotificacoes` sobem sozinhas.
+## 5. Não precisa de servidor (nem do plano Blaze)
+O app pergunta ao Google Play, no próprio aparelho, se a conta Google tem a assinatura `papiro_mensal` ativa. A assinatura vale em qualquer aparelho da mesma conta Google (use "Já assinei: restaurar acesso" depois de reinstalar). A cada abertura o app confirma de novo; sem internet vale até 3 dias depois da última confirmação. Nada disso passa por servidor seu.
+(Se um dia quiser conferir as compras num servidor, o código pronto está em `functions/play.js`; ele exige o plano Blaze e é ligado criando a variável `FUNCOES=1` no GitHub. Não é necessário agora.)
 
-## 6. Avisos em tempo real (renovação, cancelamento, reembolso) — recomendado
-1. Console → **Monetizar → Configuração de monetização → Notificações do desenvolvedor em tempo real**.
-2. Tópico: `projects/mapa-de-estudos-d6eca/topics/play-rtdn`.
-3. No Google Cloud → Pub/Sub → tópico `play-rtdn` → Permissões: adicione `google-play-developer-notifications@system.gserviceaccount.com` como **Publicador do Pub/Sub**.
-4. Use "Enviar notificação de teste". Sem isso o acesso ainda se atualiza quando a pessoa abre o app, só que mais devagar.
-
-## 7. Testar antes de abrir ao público
+## 6. Testar antes de abrir ao público
 1. Console → **Configurações → Teste de licença**: adicione os e-mails dos testadores. Compras deles não cobram.
 2. Instale o app pelo link do **teste fechado**, crie uma conta, toque em **Assinar com o Google Play** e confira se a tela de acesso abre sozinha.
 3. Cancele em Play Store → Assinaturas e veja o acesso continuar até o fim do período.
