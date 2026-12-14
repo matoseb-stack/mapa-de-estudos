@@ -14,6 +14,7 @@ INFO = {  # nome, instituição, grupo
     "afa": ("AFA", "Força Aérea Brasileira", "Concursos militares"), "epcar": ("EPCAR", "Força Aérea Brasileira", "Concursos militares"),
     "eear": ("EEAR", "Força Aérea Brasileira", "Concursos militares"), "en": ("Escola Naval", "Marinha do Brasil", "Concursos militares"),
     "cn": ("Colégio Naval", "Marinha do Brasil", "Concursos militares"), "efomm": ("EFOMM", "Marinha do Brasil (Marinha Mercante)", "Concursos militares"),
+    "fuvest": ("Fuvest", "Fundação Universitária para o Vestibular (USP)", "Vestibulares"),
     "ita": ("ITA", "Instituto Tecnológico de Aeronáutica", "Concursos militares"), "ime": ("IME", "Instituto Militar de Engenharia", "Concursos militares"),
 }
 
