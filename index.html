@@ -527,7 +527,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 /* ===== Barra inferior no celular ===== */
 .tabbar{display:none}
 @media (max-width:860px){
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
   .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font:inherit;font-size:.68rem;color:var(--muted);text-decoration:none;background:none;border:0;border-radius:10px;cursor:pointer;position:relative;min-width:0}
   .tabbar .i{width:22px;height:22px}
   .tabbar .on{color:var(--fg);font-weight:600}
@@ -2722,7 +2722,7 @@ async function cancelarPro(uid){
 const nomeAdm=uid=>(S.soc&&S.soc.perfis&&S.soc.perfis[uid]&&S.soc.perfis[uid].nome)||"";
 const dataCurta=ms=>ms?new Date(ms).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"}):"—";
 // cupons para o painel; cria o primeiro cupom ("matos", pedido do dono) se ainda não existir. null = regras ainda não publicadas
-const CUPONS_INICIAIS=[["matos",{dias:31,limite:100,usados:0,ativo:true}]];
+const CUPONS_INICIAIS=[];   // o cupom "matos" foi retirado a pedido do dono; novos cupons só pelo painel → Cupons
 async function carregarCuponsAdm(){
   try{const q=await S.db.collection("cupons").get();let l=q.docs.map(d=>({id:d.id,...d.data()}));
     for(const [cod,v] of CUPONS_INICIAIS)if(!l.some(c=>c.id===cod)){await S.db.collection("cupons").doc(cod).set({...v,criado:firebase.firestore.FieldValue.serverTimestamp()});l.push({id:cod,...v})}
@@ -5085,7 +5085,7 @@ const TELAS_FORA=new Set(["desafios","idiomas","estante","compartilhadas","pro",
 const GRUPOS_LIGADOS=false;
 const SO_CONVERSA=true,MENSAGENS_LIGADAS=false,TELAS_SOCIAIS=new Set((GRUPOS_LIGADOS?[]:["grupos","buscarGrupos"]).concat(["voz","chat","amigos","ranking"]).concat(MENSAGENS_LIGADAS?[]:["mensagens","compartilhadas"]));
 const NAV=[
-  ["Estudar",[["inicio","Início","home"],["pomodoro","Pomodoro","timer"],["cronometro","Cronômetro","watch"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["provas","Provas","search"]]],
+  ["Estudar",[["inicio","Início","home"],["pomodoro","Pomodoro","timer"],["cronometro","Cronômetro","watch"],["semana","Minha semana","cal"],["questoes","Banco de questões","qbank"],["provas","Provas","search"],["simulados","Simulados","timer"]]],
   ["Comunidade",GRUPOS_LIGADOS?[["grupos","Grupos","users"],["buscarGrupos","Buscar grupos","search"]]:[]],
   ["Mais ferramentas",[["edital","Escanear edital","scan"],["topicos","Tópicos da prova","list"],["flashcards","Flashcards","cartas"],["biblioteca","Biblioteca","biblio"],["estante","Minha estante","bookmark"],["idiomas","Idiomas","book"],["estatisticas","Estatísticas","chart"],["desafios","Desafios","trophy"]]],
 ].concat(MENSAGENS_LIGADAS?[["Conversas",[["mensagens","Mensagens","send"]]]]:[]).concat([
@@ -5112,7 +5112,7 @@ function renderShell(){
       <main id="main"></main>
     </div>
     <div id="voz-flut" class="voz-flut mini-voz" hidden data-voz="abrir" role="button" tabindex="0" aria-label="Abrir canal de voz"></div>
-    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
+    <nav class="tabbar" aria-label="Navegação rápida">${[["inicio","Início","home"],["semana","Semana","cal"],["questoes","Questões","qbank"],["provas","Provas","search"],["simulados","Simulados","timer"]].map(([k,n,i])=>`<a data-go="${k}" href="#${k}">${ico(i)}<span>${n}</span></a>`).join("")}<button type="button" id="tab-mais">${ico("menu")}<span>Mais</span></button></nav>
   </div>`;
   $$("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.go)}));
   $("[data-theme-lbl]").onclick=trocarTema;

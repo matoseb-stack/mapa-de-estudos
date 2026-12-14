@@ -315,7 +315,8 @@ service cloud.firestore {
     function cupomResgateOk(uid, d) {
       let c = /databases/$(database)/documents/cupons/$(d.cupom);
       let u = /databases/$(database)/documents/cuponsUsados/$(uid);
-      return request.auth.token.email_verified == true
+      // o cupom "matos" foi retirado pelo dono: mesmo que o documento ainda exista, não vale mais
+      return request.auth.token.email_verified == true && d.cupom != 'matos'
         && d.keys().hasOnly(['ate', 'plano', 'status', 'liberadoPor', 'atualizado', 'cupom'])
         && d.plano == 'cupom' && d.status == 'ativo' && d.liberadoPor == 'cupom' && d.atualizado == request.time
         && d.cupom is string && exists(c) && get(c).data.ativo == true
