@@ -1122,13 +1122,13 @@ h3 .on-dot{margin-right:4px}
 :root{--brand-soft:var(--sunken);--brand-dark:var(--inv-bg);--f-num:var(--f-body)}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=8.9">
+<link rel="stylesheet" href="css/componentes.css?v=9.0">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
 <script src="js/idiomas/conteudoFrances.js?v=2.9"></script>
 <script src="js/componentes/PatchNotesModal.js?v=2.5"></script>
-<script src="js/componentes/FloatingTimer.js?v=5.8"></script>
+<script src="js/componentes/FloatingTimer.js?v=5.9"></script>
 <script src="js/componentes/ExercicioIdioma.js?v=5.0"></script>
 <script src="js/componentes/CambridgeTestView.js?v=2.9"></script>
 <script src="js/componentes/IdiomasView.js?v=5.1"></script>
@@ -2367,6 +2367,10 @@ async function verificarRegrasCrono(){
 const modoTeste=()=>/github\.io$/.test(location.hostname)||/[?&]teste=1\b/.test(location.search)||location.hostname==="localhost"||location.hostname==="127.0.0.1";
 /* ---- Mini-janela flutuante (js/componentes/FloatingTimer.js) ---- */
 // ao começar a estudar (toque num botão), o quadradinho com o tempo já abre por cima de tudo
+function janelinhaAvisoHtml(){const FT=window.LAComp&&LAComp.FloatingTimer;if(!FT||!FT.janelinhaPendente||!FT.janelinhaPendente())return"";
+  return `<div class="janelinha-av" data-janelinha-av role="note"><span>${ico("timer")} Para ver o tempo <b>por cima dos outros apps</b>, libere “Sobrepor a outros apps” para o Papiro.</span><button type="button" class="btn small" data-janelinha>Ligar janelinha</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-janelinha]");if(!b)return;const FT=window.LAComp&&LAComp.FloatingTimer;if(FT&&FT.janelinhaLigar)FT.janelinhaLigar()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;const FT=window.LAComp&&LAComp.FloatingTimer;if(FT&&FT.janelinhaPendente&&!FT.janelinhaPendente())document.querySelectorAll("[data-janelinha-av]").forEach(x=>x.remove())});
 function flutuanteAoIniciar(){const FT=window.LAComp&&LAComp.FloatingTimer;if(!FT||!FT.aoIniciar)return;if(navigator.userActivation&&!navigator.userActivation.isActive)return;atualizarFlutuante();FT.aoIniciar()}
 function atualizarFlutuante(){
   const FT=window.LAComp&&LAComp.FloatingTimer;if(!FT)return;
@@ -2392,6 +2396,7 @@ function renderCronometro(){
   const crono=L.hist.filter(h=>h.fonte==="cronometro").slice(0,8);
   $("#main").innerHTML=`<div class="page">
     ${pageHead("Cronômetro","Conte o tempo de estudo livremente, sem ciclos de foco e pausa. Ao finalizar, o tempo é salvo na sua conta.")}
+    ${janelinhaAvisoHtml()}
     <div class="pomo">
       <div class="card pomo-main">
         <span class="eyebrow" id="crono-st"></span>
@@ -2890,7 +2895,7 @@ async function renderAdmin(){
 }
 
 /* ---- Novidades da versão (js/componentes/PatchNotesModal.js): aparece uma vez por versão ---- */
-const APP_VERSAO="4.0";
+const APP_VERSAO="4.1";
 window.LA_PATCH_NOTES={versao:APP_VERSAO,titulo:"Novidades no Papiro",itens:[
   {t:"Agora é Papiro 🐆",d:"O Logic Academy virou Papiro, com uma pantera estudiosa de mascote. É o mesmo site, com a sua conta, seu plano e seu progresso de sempre."},
   {t:"Visual novo, mais limpo ✨",d:"Cores claras, cantos arredondados, letras mais fáceis de ler e nada de neon. Fica melhor no celular e no computador."},
@@ -5364,7 +5369,7 @@ function timerCartaoHtml(blocos,hojeK,proxB){
   if(INI.ref===null)INI.ref=proxB?hojeK+"|"+proxB.id:"";
   const bl=INI.ref?acharBloco(INI.ref):null;if(INI.ref&&!bl)INI.ref="";
   if(!INI.min)INI.min=bl?Math.max(5,Math.min(120,bl.min||P.dur.foco)):(P.dur.foco||25);
-  return `<section class="card ini-timer" id="ini-timer">
+  return `${janelinhaAvisoHtml()}<section class="card ini-timer" id="ini-timer">
     <div class="it-top"><div class="seg" id="it-modo" role="group"><button type="button" data-m="pomo">Pomodoro</button><button type="button" data-m="crono">Cronômetro</button></div>
       <select id="it-mat" aria-label="Matéria"><option value="">Estudo livre</option>${pend.map(b=>`<option value="${hojeK}|${b.id}"${INI.ref===hojeK+"|"+b.id?" selected":""}>${esc(b.materia)} · ${b.min||50} min</option>`).join("")}</select></div>
     <div class="it-rel mono" id="it-t" role="timer" aria-live="off">00:00</div>
@@ -5810,6 +5815,7 @@ function renderPomodoro(){
   const sem=[];for(let i=6;i>=0;i--){const d=diasAtras(i);sem.push({d,m:minutosDia(d)})}const mx=Math.max(60,...sem.map(x=>x.m));
   $("#main").innerHTML=`<div class="page">
     ${pageHead("Pomodoro","Ciclos de foco e pausa. Cada foco concluído entra no seu histórico e nas suas estatísticas.")}
+    ${janelinhaAvisoHtml()}
     <div class="pomo">
       <div class="card pomo-main">
         <div class="seg" role="group" aria-label="Modo">${Object.entries(MODOS).map(([k,n])=>`<button type="button" data-modo="${k}" class="${P.modo===k?"on":""}">${n}</button>`).join("")}</div>

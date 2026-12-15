@@ -203,13 +203,28 @@
     const a = AN(); let ok = false, lig = true;
     try { ok = a.sobreposicaoPermitida(); lig = a.sobreposicaoLigada(); } catch (er) {}
     if (auto) {
-      if (!ok && !PREF.pediuSobre && ultimo && ultimo.ativo) { PREF.pediuSobre = 1; salvar();
+      // pede de novo de tempos em tempos (a cada 6 h) enquanto a permissão não for dada; antes só perguntava uma vez na vida
+      if (!ok && (Date.now() - (PREF.pediuSobre || 0)) > 6 * 3600e3 && ultimo && ultimo.ativo) { PREF.pediuSobre = Date.now(); salvar();
         if (confirm("Quer que o tempo do pomodoro fique por cima de qualquer app enquanto você estuda? O Android vai pedir a permissão “Sobrepor a outros apps” para o Papiro.")) { try { a.pedirSobreposicao(); } catch (er) {} } }
       return;
     }
     if (!ok) { avisar("Ative “Sobrepor a outros apps” para o Papiro e volte para cá."); try { a.pedirSobreposicao(); } catch (er) {} return; }
     try { a.ligarSobreposicao(!lig); } catch (er) {}
     avisar(!lig ? "Pronto: ao sair do app, o tempo fica por cima dos outros apps." : "O tempo não vai mais aparecer por cima dos outros apps.");
+    if (ultimo) atualizar(ultimo);
+  }
+  /* aviso nas telas de tempo: no app de Android, a janelinha por cima dos outros apps precisa da permissão "Sobrepor a outros apps" */
+  function janelinhaPendente() {
+    const a = AN(); if (!a) return false;
+    try { return !a.sobreposicaoPermitida() || !a.sobreposicaoLigada(); } catch (er) { return false; }
+  }
+  function janelinhaLigar() {
+    const a = AN(); if (!a) return;
+    let ok = false;
+    try { ok = a.sobreposicaoPermitida(); } catch (er) {}
+    if (!ok) { avisar("Ative “Sobrepor a outros apps” para o Papiro e volte para cá."); try { a.pedirSobreposicao(); } catch (er) {} return; }
+    try { a.ligarSobreposicao(true); } catch (er) {}
+    avisar("Pronto: ao sair do app, o tempo fica por cima dos outros apps.");
     if (ultimo) atualizar(ultimo);
   }
   async function abrirPip(auto) {
@@ -350,5 +365,5 @@
   // a ligação informa aqui quando começa, muda e termina (para a janela por cima e a notificação)
   function chamada(info) { CH = info || null; if (!CH && !(ultimo && ultimo.ativo)) { fecharNotif(); ultimaNotif = ""; } desenharPip(estadoPip()); notificar(); }
 
-  (window.LAComp = window.LAComp || {}).FloatingTimer = { atualizar, chamada, abrirPip, aoIniciar, pipPossivel, pedirNotificacao, configurar(a) { acoes = Object.assign(acoes, a || {}); } };
+  (window.LAComp = window.LAComp || {}).FloatingTimer = { atualizar, chamada, abrirPip, aoIniciar, pipPossivel, pedirNotificacao, janelinhaPendente, janelinhaLigar, configurar(a) { acoes = Object.assign(acoes, a || {}); } };
 })();

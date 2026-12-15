@@ -1050,3 +1050,7 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
 /* cabeçalho da questão: botões quebram de linha em vez de estourar a tela; "Reportar erro" vira só o ícone em telas estreitas */
 .qb-det-top{flex-wrap:wrap;row-gap:6px}
 @media (max-width:520px){.qb-rep-t{display:none}}
+
+/* aviso: janelinha do tempo por cima dos outros apps (app Android) */
+.janelinha-av{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line,#d6dbe8);border-radius:14px;background:var(--card,#fff);font-size:.92rem;line-height:1.4}
+.janelinha-av span{flex:1 1 220px}.janelinha-av .btn{flex:0 0 auto}

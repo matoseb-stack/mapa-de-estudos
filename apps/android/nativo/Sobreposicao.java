@@ -1,5 +1,9 @@
 package app.logicacademy.estudos;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -111,8 +115,41 @@ public final class Sobreposicao {
     }
 
     private static void avaliar() {
-        boolean mostrar = ctx != null && ativo && !appNaFrente && ligada() && permitida(ctx) && !sessao.equals(escondidoPara);
-        if (mostrar) mostrar(); else remover();
+        boolean fora = ctx != null && ativo && !appNaFrente && !sessao.equals(escondidoPara);
+        boolean janela = fora && ligada() && permitida(ctx);
+        if (janela) mostrar(); else remover();
+        // plano B: sem a permissão de "sobrepor a outros apps", o tempo fica numa notificação fixa com o relógio correndo
+        avisoNotificacao(fora && ligada() && !permitida(ctx));
+    }
+
+    private static final int NOTIF_ID = 4177;
+    private static final String NOTIF_CANAL = "tempo_estudo";
+    private static boolean avisoAtivo = false;
+
+    private static void avisoNotificacao(boolean mostrar) {
+        if (ctx == null) return;
+        try {
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (!mostrar) { if (avisoAtivo) { nm.cancel(NOTIF_ID); avisoAtivo = false; } return; }
+            if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(new NotificationChannel(NOTIF_CANAL, "Tempo de estudo", NotificationManager.IMPORTANCE_LOW));
+            Intent abrir = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+            PendingIntent pi = abrir == null ? null : PendingIntent.getActivity(ctx, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+            long agora = System.currentTimeMillis();
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, NOTIF_CANAL) : new Notification.Builder(ctx);
+            b.setSmallIcon(ctx.getApplicationInfo().icon)
+                    .setContentTitle(pomodoro ? "Pomodoro" : "Cronômetro")
+                    .setContentText((rotulo.isEmpty() ? "" : rotulo + " · ") + (rodando ? "contando" : "pausado") + " · toque para voltar ao Papiro")
+                    .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(true);
+            if (pi != null) b.setContentIntent(pi);
+            if (rodando) {
+                b.setUsesChronometer(true);
+                if (pomodoro) { b.setWhen(fim > 0 ? fim : agora + restante); if (Build.VERSION.SDK_INT >= 24) b.setChronometerCountDown(true); }
+                else b.setWhen(inicio > 0 ? inicio : agora - ms);
+            } else { b.setUsesChronometer(false); b.setWhen(agora); }
+            nm.notify(NOTIF_ID, b.build());
+            avisoAtivo = true;
+        } catch (Exception e) { }
     }
 
     private static int dp(float v) {
