@@ -18,6 +18,7 @@ INFO = {  # nome, instituição, grupo
     "bb": ("Banco do Brasil", "Banco do Brasil (banca Cesgranrio)", "Concursos públicos"),
     "caixa": ("Caixa", "Caixa Econômica Federal (banca Cesgranrio)", "Concursos públicos"),
     "unicamp": ("Unicamp", "Comvest (Universidade Estadual de Campinas)", "Vestibulares"),
+    "unesp": ("Unesp", "Vunesp (Universidade Estadual Paulista)", "Vestibulares"),
     "fuvest": ("Fuvest", "Fundação Universitária para o Vestibular (USP)", "Vestibulares"),
     "ita": ("ITA", "Instituto Tecnológico de Aeronáutica", "Concursos militares"), "ime": ("IME", "Instituto Militar de Engenharia", "Concursos militares"),
 }
