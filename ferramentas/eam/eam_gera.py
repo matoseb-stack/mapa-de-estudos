@@ -28,12 +28,21 @@ def paginas(pdf, p1, p2):
 
 
 def colunas(im):
-    """Divide a página no filete vertical do meio (o ponto mais escuro entre 45% e 58% da largura)."""
+    """Divide a página no filete vertical do meio: a coluna (entre 40% e 60% da largura) com a maior sequência contínua de pixels escuros."""
     import numpy as np
     a = np.array(im.convert('L')) < 140; W = a.shape[1]
-    lo, hi = int(W * .45), int(W * .58)
-    xr = lo + int(a[:, lo:hi].sum(axis=0).argmax())
-    return [(0, xr - 4), (xr + 8, W)]
+    lo, hi = int(W * .40), int(W * .60)
+    melhor, xr = -1, W // 2
+    for x in range(lo, hi):
+        c = a[:, x]; run = best = gap = 0
+        for v in c:
+            if v: run += 1; gap = 0
+            else:
+                gap += 1
+                if gap > 4: best = max(best, run); run = 0
+        best = max(best, run)
+        if best > melhor: melhor, xr = best, x
+    return [(0, xr - 3), (xr + 3, W)]
 
 
 def gabarito(pdf):
@@ -77,25 +86,32 @@ def aparar(im, m=8):
     return im.crop((max(0, xs.min() - m), max(0, ys.min() - m), min(im.width, xs.max() + m), min(im.height, ys.max() + m)))
 
 
-def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14):
+def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14, tag=None, g=None, total=50):
+    """tag = nome da pasta de saída (padrão: o ano); g = gabarito já lido {n: letra}; total = nº de questões."""
     pdf = f'{EAM}/{prova}'
     base = paginas(pdf, p1, p2)
-    os.makedirs(f'{OUT}/{ano}', exist_ok=True)
+    tag = tag or ano
+    os.makedirs(f'{OUT}/{tag}', exist_ok=True)
     por = {}; apoios = []                # apoios: [(faixa (a,b), [imagens])]
     atual = None; atual_ok = True; buf = None
     for p in range(p1, p2 + 1):
         im = Image.open(f'{base}-{p:02d}.png').convert('RGB'); W, H = im.size
         for (x0, x1) in colunas(im):
-            col = sem_filetes(im.crop((x0, 0, x1, H))); ls = ocr_col(col.convert('L'))
-            rod = [l['top'] for l in ls if re.search(r'^(Prova:|Portugu[eê]s, Matem|CPAEAM|P[aá]gina)', l['t'], re.I) and l['top'] > H * 0.88]
+            col = sem_filetes(im.crop((x0, 0, x1, H)))
+            from PIL import ImageDraw
+            dr = ImageDraw.Draw(col)                                   # sobra do filete entre as colunas, na borda da coluna
+            if x0 == 0: dr.rectangle((col.width - 9, 0, col.width, col.height), fill=(255, 255, 255))
+            else: dr.rectangle((0, 0, 9, col.height), fill=(255, 255, 255))
+            ls = ocr_col(col.convert('L'))
+            rod = [l['top'] for l in ls if re.search(r'^(Prova:|Portugu[eê]s,|Matem[aá]tica e|CPA\w+/\d{4}|P[aá]gina)', l['t'], re.I) and l['top'] > H * 0.88]
             limite = min(rod) - 4 if rod else int(H * 0.95)
             ls = [l for l in ls if l['top'] < limite and l['top'] > H * 0.03]
             mk = []
             for l in ls:
-                m = re.match(r'^[\s|!\[]*QUEST[ÃA]O\s+(\d{1,2})\b', l['t'], re.I)
+                m = re.match(r'^[\s|!\[]*QUEST[ÃA]O\W{0,2}\s*(\d{1,2})\b', l['t'], re.I)
                 if m: mk.append((l['top'], 'Q', int(m.group(1)))); continue
-                m = re.match(r'^[\s|!\[]*Texto\s+(\d+)\s*\(?\s*quest', l['t'], re.I)
-                if m: mk.append((l['top'], 'T', int(m.group(1))))
+                m = re.match(r'^[\s|!\[]*Texto\s+(\d+)\s*\(?\s*quest', l['t'], re.I) or re.match(r'^[\s|!\[]*(TEXTO|Read text)', l['t'])
+                if m: mk.append((l['top'], 'T', len(apoios) + sum(1 for x in mk if x[1] == 'T') + 1))
             fins = [l['bot'] for l in ls if re.match(r'^[\s|!]*\(?E[\)\]]', l['t'])]
             tem_texto = sum(len(l['t']) for l in ls if l['top'] < (mk[0][0] if mk else limite)) 
             c1 = mk[0][0] if mk else limite
@@ -124,12 +140,12 @@ def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14):
         if j is None: continue
         if j.width > 1000: j = j.resize((1000, int(j.height * 1000 / j.width)), Image.LANCZOS)
         if j.height > 16000: j = j.crop((0, 0, j.width, 16000))
-        nome = f'apoio-{n}'; j.save(f'{OUT}/{ano}/{nome}.webp', quality=80, method=6)
+        nome = f'apoio-{n}'; j.save(f'{OUT}/{tag}/{nome}.webp', quality=80, method=6)
         cab = pytesseract.image_to_string(j.crop((0, 0, j.width, min(j.height, 120))), lang='por', config='--psm 6')
-        m = re.search(r'quest[õo]es\s+(?:de\s+)?(\d+)\s+a\s+(\d+)', cab, re.I)
+        m = re.search(r'quest[õo]es\s+(?:de\s+)?(\d+)\s+a\s+(\d+)', cab, re.I) or re.search(r'questions?\s+(\d+)\s+(?:to|and|a)\s+(\d+)', cab, re.I)
         if m:
             for q in range(int(m.group(1)), int(m.group(2)) + 1): faixa.setdefault(q, []).append(nome)
-    g = gabarito(f'{EAM}/{pdfg}') if pdfg else {}
+    g = g if g is not None else (gabarito(f'{EAM}/{pdfg}') if pdfg else {})
     recs = []
     for n in sorted(por):
         partes = por[n]; w = max(i.width for i in partes); h = sum(i.height for i in partes)
@@ -138,15 +154,15 @@ def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14):
         j = aparar(j)
         if j is None: continue
         if j.width > 1000: j = j.resize((1000, int(j.height * 1000 / j.width)), Image.LANCZOS)
-        j.save(f'{OUT}/{ano}/{n}.webp', quality=80, method=6)
+        j.save(f'{OUT}/{tag}/{n}.webp', quality=80, method=6)
         txt = pytesseract.image_to_string(j, lang='por', config='--psm 6')
         sh = list(faixa.get(n, []))
         for mm in re.finditer(r'textos?\s+0?(\d)\s+e\s+0?(\d)', txt, re.I):
             for k in mm.groups():
-                if f'apoio-{k}' not in sh and os.path.exists(f'{OUT}/{ano}/apoio-{k}.webp'): sh.append(f'apoio-{k}')
+                if f'apoio-{k}' not in sh and os.path.exists(f'{OUT}/{tag}/apoio-{k}.webp'): sh.append(f'apoio-{k}')
         recs.append(dict(ano=ano, n=n, g=g.get(n), txt=re.sub(r'\s+', ' ', txt).strip(), sh=sorted(sh)))
-    json.dump(recs, open(f'{OUT}/eam_{ano}.json', 'w'), ensure_ascii=False)
-    print(ano, 'questões', len(recs), 'sem gabarito', [r['n'] for r in recs if not r['g']], 'faltando', [n for n in range(1, 51) if n not in por], 'apoios', [a[0] for a in apoios], flush=True)
+    json.dump(recs, open(f'{OUT}/eam_{tag}.json', 'w'), ensure_ascii=False)
+    print(ano, 'questões', len(recs), 'sem gabarito', [r['n'] for r in recs if not r['g']], 'faltando', [n for n in range(1, total + 1) if n not in por], 'apoios', [a[0] for a in apoios], flush=True)
 
 
 if __name__ == '__main__':
