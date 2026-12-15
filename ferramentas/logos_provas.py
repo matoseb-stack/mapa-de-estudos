@@ -11,7 +11,7 @@ W = 'https://pt.wikipedia.org/wiki/'
 M = {
  'enem': ('enem', 'Logotipo do Enem (Inep/MEC)', W + 'Exame_Nacional_do_Ensino_Médio'),
  'encceja': ('enem', 'Logotipo do Enem (Inep/MEC)', W + 'Exame_Nacional_do_Ensino_Médio'),
- 'fuvest': ('fuvest', 'Logotipo da Fuvest', W + 'Fundação_Universitária_para_o_Vestibular'),
+ 'fuvest': ('usp', 'Brasão da USP (a Fuvest é a fundação do vestibular da USP)', W + 'Universidade_de_São_Paulo'),
  'unicamp': ('unicamp', 'Logotipo da Unicamp', W + 'Universidade_Estadual_de_Campinas'),
  'unesp': ('unesp', 'Logotipo da Unesp', W + 'Universidade_Estadual_Paulista'),
  'uerj': ('uerj', 'Logotipo da UERJ', W + 'Universidade_do_Estado_do_Rio_de_Janeiro'),
