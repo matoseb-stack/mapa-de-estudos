@@ -1046,3 +1046,7 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
   .btn.icon{min-width:44px;min-height:44px}
   a.fch-entrar,.fch-menu a,.fch-rodape nav a,.rodape a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 }
+
+/* cabeçalho da questão: botões quebram de linha em vez de estourar a tela; "Reportar erro" vira só o ícone em telas estreitas */
+.qb-det-top{flex-wrap:wrap;row-gap:6px}
+@media (max-width:520px){.qb-rep-t{display:none}}

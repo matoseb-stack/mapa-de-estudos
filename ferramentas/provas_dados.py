@@ -9,15 +9,16 @@ import json, glob, os, collections
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAT = {"mat": "Matemática", "fis": "Física", "qui": "Química", "bio": "Biologia", "his": "História", "geo": "Geografia", "fil": "Filosofia",
        "soc": "Sociologia", "por": "Língua Portuguesa", "lit": "Literatura", "art": "Artes", "edf": "Educação Física",
-       "tic": "Tecnologias da informação", "ing": "Inglês", "esp": "Espanhol"}
+       "tic": "Informática", "ing": "Inglês", "esp": "Espanhol",
+       "mfin": "Matemática Financeira", "atu": "Atualidades do Mercado Financeiro", "ban": "Conhecimentos Bancários", "ven": "Vendas e Negociação"}
 # id da prova (igual ao do catálogo) → (código no banco, filtro, nome curto)
 EXAMES = [
     ("enem", "enem", None, "ENEM"), ("pism1", "pism", ("mo", "I"), "PISM 1"), ("pism2", "pism", ("mo", "II"), "PISM 2"),
     ("pism3", "pism", ("mo", "III"), "PISM 3"), ("pas1", "pas", ("et", 1), "PAS 1"), ("pas2", "pas", ("et", 2), "PAS 2"),
     ("pas3", "pas", ("et", 3), "PAS 3"), ("espcex", "espcex", None, "EsPCEx"), ("esa", "esa", None, "ESA"), ("eear", "eear", None, "EEAR"),
     ("afa", "afa", None, "AFA"), ("epcar", "epcar", None, "EPCAR"), ("en", "en", None, "Escola Naval"), ("efomm", "efomm", None, "EFOMM"),
-    ("cn", "cn", None, "Colégio Naval"), ("ita", "ita", None, "ITA"), ("ime", "ime", None, "IME"), ("fuvest", "fuvest", None, "Fuvest"), ("uerj", "uerj", None, "UERJ"), ("unicamp", "unicamp", None, "Unicamp"), ("encceja", "encceja", None, "Encceja")]
-OFICIAL = {"unicamp": "https://www.comvest.unicamp.br/vestibulares-anteriores/", "uerj": "https://www.vestibular.uerj.br/", "fuvest": "https://www.fuvest.br/acervo-vestibular-2002/", "ita": "https://vestibular.ita.br/provas.htm", "ime": "https://eumilitar.com/concursos/ime/provas-anteriores/", "enem": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"}
+    ("cn", "cn", None, "Colégio Naval"), ("ita", "ita", None, "ITA"), ("ime", "ime", None, "IME"), ("fuvest", "fuvest", None, "Fuvest"), ("uerj", "uerj", None, "UERJ"), ("unicamp", "unicamp", None, "Unicamp"), ("bb", "bb", None, "Banco do Brasil"), ("encceja", "encceja", None, "Encceja")]
+OFICIAL = {"bb": "https://www.cesgranrio.org.br/concursos/", "unicamp": "https://www.comvest.unicamp.br/vestibulares-anteriores/", "uerj": "https://www.vestibular.uerj.br/", "fuvest": "https://www.fuvest.br/acervo-vestibular-2002/", "ita": "https://vestibular.ita.br/provas.htm", "ime": "https://eumilitar.com/concursos/ime/provas-anteriores/", "enem": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"}
 catalogo = {p["id"]: p for p in json.load(open(os.path.join(R, "questoes", "catalogo-provas.json")))["provas"]}
 banco = collections.defaultdict(list)
 for f in glob.glob(os.path.join(R, "questoes", "*-*.json")):
