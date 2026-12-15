@@ -16,6 +16,7 @@ INFO = {  # nome, instituição, grupo
     "cn": ("Colégio Naval", "Marinha do Brasil", "Concursos militares"), "efomm": ("EFOMM", "Marinha do Brasil (Marinha Mercante)", "Concursos militares"),
     "uerj": ("UERJ", "Universidade do Estado do Rio de Janeiro", "Vestibulares"),
     "bb": ("Banco do Brasil", "Banco do Brasil (banca Cesgranrio)", "Concursos públicos"),
+    "eam": ("EAM", "Marinha do Brasil (Escolas de Aprendizes-Marinheiros)", "Concursos militares"),
     "caixa": ("Caixa", "Caixa Econômica Federal (banca Cesgranrio)", "Concursos públicos"),
     "unicamp": ("Unicamp", "Comvest (Universidade Estadual de Campinas)", "Vestibulares"),
     "unesp": ("Unesp", "Vunesp (Universidade Estadual Paulista)", "Vestibulares"),

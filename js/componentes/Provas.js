@@ -124,7 +124,7 @@
     if (!abas.some(([k]) => k === ST.aba)) ST.aba = "resumo";
     CONT.innerHTML = `<div class="page pr-page">
       <button class="btn ghost sm pr-voltar" type="button" id="pr-voltar">← Provas</button>
-      <header class="pr-topo pr-${grupoDe(p)} ${foto(p) ? "com-foto" : ""}">${foto(p) ? `<img class="pr-topo-img" src="${esc(foto(p))}" alt="" decoding="async">` : `<span class="pr-ic pr-ic-g" aria-hidden="true">${ICONE[grupoDe(p)]}</span>`}
+      <header class="pr-topo pr-${grupoDe(p)} ${foto(p) ? "com-foto" : ""} ${foto(p) && /Marca de seu titular/.test((ST.fotos[p.id] || {}).credito || "") ? "capa-logo" : ""}">${foto(p) ? `<img class="pr-topo-img" src="${esc(foto(p))}" alt="" decoding="async">` : `<span class="pr-ic pr-ic-g" aria-hidden="true">${ICONE[grupoDe(p)]}</span>`}
         <div class="pr-topo-t" style="min-width:0"><h1>${esc(p.nome)}</h1><p class="muted">${esc(p.org || "")}${p.tipo ? " · " + esc(p.tipo) : ""}${b ? ` · ${fmtN(b.n)} questões no banco` : ""}</p></div></header>
       ${foto(p) ? `<p class="pr-credito small muted">${esc(ST.fotos[p.id].credito)}</p>` : ""}
       <div class="pr-acoes">${b ? `<button class="btn primary" type="button" id="pr-treinar">Treinar questões</button>` : ""}<span id="pr-sim"></span>${p.fonte ? `<a class="btn" href="${esc(p.fonte)}" target="_blank" rel="noopener">${p.so_provas ? "Site oficial" : "Edital oficial"} ↗</a>` : ""}</div>
