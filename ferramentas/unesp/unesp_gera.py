@@ -96,29 +96,31 @@ def gabarito(pdf):
     return {int(a): b for a, b in re.findall(r'(?<!\d)(\d{1,2})\s*-\s*([A-E])\b', t)}
 
 
-def ano_(ano):
-    pdf = f'{UN}/p{ano}.pdf'; pgs = r.paginas(pdf)
-    Q, SH = segmenta(pgs); g = gabarito(f'{UN}/g{ano}.pdf')
+def ano_(key):
+    """key = '2025' (vestibular regular) ou '2025ma' (meio de ano); arquivos p<key>.pdf e g<key>.pdf"""
+    ano = int(key[:4]); mo = key[4:].upper() or None
+    pdf = f'{UN}/p{key}.pdf'; pgs = r.paginas(pdf)
+    Q, SH = segmenta(pgs); g = gabarito(f'{UN}/g{key}.pdf')
     pags = set(s[0] for q in list(Q.values()) + list(SH.values()) for s in q['segs']); imgs = r.renderiza(pdf, DPI, pags)
-    os.makedirs(f'{OUT}/{ano}', exist_ok=True); recs = []
+    os.makedirs(f'{OUT}/{key}', exist_ok=True); recs = []
     for n, q in sorted(Q.items()):
         im = corta(q['segs'], imgs)
         if im is None: continue
         if im.height > 3200: print('  ALERTA recorte muito alto', ano, n, im.height); im = im.crop((0, 0, im.width, 3200))
         if im.width > 1000: im = im.resize((1000, int(im.height * 1000 / im.width)), Image.LANCZOS)
-        im.save(f'{OUT}/{ano}/{n}.webp', quality=78, method=6)
+        im.save(f'{OUT}/{key}/{n}.webp', quality=78, method=6)
         sh = [k for k in SH if k[0] <= n <= k[1]]
-        recs.append(dict(ano=ano, n=n, g=g.get(n), txt=' '.join(q['lines']), sh=sh))
+        recs.append(dict(ano=ano, mo=mo, key=key, n=n, g=g.get(n), txt=' '.join(q['lines']), sh=sh))
     for k, s in SH.items():
         im = corta(s['segs'], imgs)
         if im is None: continue
         if im.height > 4200: print('  ALERTA texto de apoio muito alto', ano, k, im.height)
         if im.width > 1000: im = im.resize((1000, int(im.height * 1000 / im.width)), Image.LANCZOS)
-        im.save(f'{OUT}/{ano}/texto-{k[0]}-{k[1]}.webp', quality=78, method=6)
-    json.dump(recs, open(f'{OUT}/unesp_{ano}.json', 'w'), ensure_ascii=False)
+        im.save(f'{OUT}/{key}/texto-{k[0]}-{k[1]}.webp', quality=78, method=6)
+    json.dump(recs, open(f'{OUT}/unesp_{key}.json', 'w'), ensure_ascii=False)
     falta = [n for n in range(1, 91) if n not in Q]; sg = [n for n in Q if g.get(n) is None]
-    print(ano, 'questões', len(Q), 'faltam', falta, 'sem gabarito', sg, 'textos', sorted(SH), flush=True)
+    print(key, 'questões', len(Q), 'faltam', falta, 'sem gabarito', sg, 'textos', sorted(SH), flush=True)
 
 
 if __name__ == '__main__':
-    for a in sys.argv[1:]: ano_(int(a))
+    for a in sys.argv[1:]: ano_(a)

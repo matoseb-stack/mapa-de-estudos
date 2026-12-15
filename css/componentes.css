@@ -1054,3 +1054,9 @@ body{background-color:var(--bg);background-image:var(--page-grad);background-rep
 /* aviso: janelinha do tempo por cima dos outros apps (app Android) */
 .janelinha-av{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line,#d6dbe8);border-radius:14px;background:var(--card,#fff);font-size:.92rem;line-height:1.4}
 .janelinha-av span{flex:1 1 220px}.janelinha-av .btn{flex:0 0 auto}
+
+/* Início enxuto: resumo em 2 itens e cartão de concursos */
+.ini-resumo{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.conc-card .list{display:flex;flex-direction:column;gap:2px}
+.conc-it{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line,#e2e6f0);text-decoration:none;color:inherit}
+.conc-it:first-child{border-top:0}.conc-it b{font-size:.95rem;line-height:1.3}.conc-ate{font-weight:600;color:var(--brand,#2150d6)}

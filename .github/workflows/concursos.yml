@@ -1,0 +1,23 @@
+name: Buscar concursos
+# Todo dia busca a lista pública de concursos abertos e salva em concursos/proximos.json (o Início do app lê esse arquivo).
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Buscar a lista
+        run: python3 ferramentas/concursos_busca.py
+      - name: Guardar se mudou
+        run: |
+          git config user.name "papiro-bot"
+          git config user.email "papiro-bot@users.noreply.github.com"
+          git add concursos/proximos.json
+          git diff --cached --quiet || (git commit -m "Concursos: lista atualizada" && git push origin HEAD:main)

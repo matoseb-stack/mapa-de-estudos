@@ -74,19 +74,20 @@ def main():
             g = q['g']
             if not g or g not in 'ABCDE': continue
             q['r'] = 'ABCDE'.index(g); q['txt'] = mb.limpa(q['txt'])
-            ap = ' '.join(ocr_texto(f"{UN}/out/{q['ano']}/texto-{k[0]}-{k[1]}.webp") for k in q['sh'] if os.path.exists(f"{UN}/out/{q['ano']}/texto-{k[0]}-{k[1]}.webp"))
+            q.setdefault('key', str(q['ano']))
+            ap = ' '.join(ocr_texto(f"{UN}/out/{q['key']}/texto-{k[0]}-{k[1]}.webp") for k in q['sh'] if os.path.exists(f"{UN}/out/{q['key']}/texto-{k[0]}-{k[1]}.webp"))
             q['ap'] = re.sub(r'\s+', ' ', ap); q['tk'] = mb.toks(q['txt'] + ' ' + q['ap']); itens.append(q)
     B, AREA = banco_todas(); classifica(itens, B)
     shutil.rmtree(REPO + '/questoes/unesp', ignore_errors=True)
     por = collections.defaultdict(list)
     for q in itens:
-        a = q['ano']; n = q['n']; base = f'questoes/unesp/{a}'; c = []
+        a = q['ano']; n = q['n']; kk = q['key']; base = f'questoes/unesp/{kk}'; c = []
         for k in q['sh']:
-            if os.path.exists(f'{UN}/out/{a}/texto-{k[0]}-{k[1]}.webp'): c.append(f'![Texto de apoio]({base}/texto-{k[0]}-{k[1]}.webp)')
+            if os.path.exists(f'{UN}/out/{kk}/texto-{k[0]}-{k[1]}.webp'): c.append(f'![Texto de apoio]({base}/texto-{k[0]}-{k[1]}.webp)')
         c.append(f'![Questão {n}]({base}/{n}.webp)')
-        rec = dict(id=f'unesp{a}-{n}', p='unesp', ano=a, n=n, dia=1, m=q['m'], t=q['t'], c='\n\n'.join(c), i='', a=[['', ''] for _ in range(5)], r=q['r'], d=0, x=0, b=q['txt'], o=f'{base}/{n}.webp')
+        rec = dict(id=f'unesp{kk}-{n}', p='unesp', ano=a, mo=q.get('mo'), n=n, dia=1, m=q['m'], t=q['t'], c='\n\n'.join(c), i='', a=[['', ''] for _ in range(5)], r=q['r'], d=0, x=0, b=q['txt'], o=f'{base}/{n}.webp')
         por[AREA.get(q['m'], 'humanas')].append(rec)
-        for src in [f'{UN}/out/{a}/{n}.webp'] + [f'{UN}/out/{a}/texto-{k[0]}-{k[1]}.webp' for k in q['sh']]:
+        for src in [f'{UN}/out/{kk}/{n}.webp'] + [f'{UN}/out/{kk}/texto-{k[0]}-{k[1]}.webp' for k in q['sh']]:
             if os.path.exists(src):
                 dst = f'{REPO}/{base}/' + os.path.basename(src); os.makedirs(os.path.dirname(dst), exist_ok=True)
                 if not os.path.exists(dst): shutil.copy(src, dst)
