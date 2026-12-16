@@ -13,6 +13,16 @@ PRF21 = [(9, 14, 'por', 'Interpretação de texto'), (15, 21, 'por', 'Gramática
          (56, 85, 'ltr', 'Código de Trânsito e resoluções do CONTRAN'), (86, 92, 'dad', 'Atos administrativos e legislação da PRF'),
          (93, 99, 'dco', 'Direitos fundamentais e estado de defesa'), (100, 104, 'dpe', 'Crimes de trânsito e contra a fé pública'),
          (105, 109, 'dpp', 'Prisão em flagrante e processo penal'), (110, 115, 'dpe', 'Leis penais especiais (drogas, armas e tortura)'), (116, 120, 'ddh', 'Direitos humanos')]
+PRF13 = [(1, 15, 'por', 'Interpretação e gramática de texto'), (16, 17, 'mat', 'Razão, proporção e regra de três'), (18, 20, 'mat', 'Estatística e leitura de gráficos'), (21, 22, 'mat', 'Função afim e modelos lineares'),
+         (23, 25, 'mat', 'Função quadrática'), (26, 34, 'dco', 'Princípios e direitos fundamentais'), (35, 40, 'dco', 'Organização do Estado e dos Poderes'), (41, 45, 'eti', 'Ética no serviço público'),
+         (46, 48, 'tic', 'Editor de texto e planilha'), (49, 50, 'tic', 'Segurança da informação'), (51, 62, 'dad', 'Responsabilidade do Estado, servidores e improbidade'), (63, 74, 'dpe', 'Código Penal: parte geral e parte especial'),
+         (75, 84, 'dpp', 'Inquérito, ação penal, prisão e provas'), (85, 96, 'dpe', 'Legislação penal especial'), (97, 108, 'ddh', 'Cidadania, conflitos e direitos humanos'),
+         (109, 114, 'dad', 'Legislação da PRF'), (115, 120, 'fis', 'Mecânica e ondas (efeito Doppler)')]
+PRF18 = [(1, 20, 'por', 'Interpretação e gramática de texto'), (21, 23, 'mat', 'Sequências e progressões'), (24, 26, 'mat', 'Geometria espacial: vistas de sólidos'), (27, 28, 'mat', 'Funções e modelos'),
+         (29, 34, 'tic', 'Internet, redes, segurança e nuvem'), (35, 40, 'fis', 'Mecânica: lançamento e movimento circular'), (41, 44, 'eti', 'Ética no serviço público'),
+         (45, 48, 'geo', 'Rede rodoviária e globalização'), (49, 50, 'his', 'História da PRF'), (51, 64, 'ltr', 'Crimes e infrações de trânsito'), (65, 90, 'ltr', 'Código de Trânsito e resoluções do CONTRAN'),
+         (91, 95, 'dad', 'Servidores, atos e poderes administrativos'), (96, 100, 'dco', 'Direitos fundamentais e defesa do Estado'), (101, 108, 'dpe', 'Teoria do crime e crimes em espécie'),
+         (109, 110, 'dpp', 'Prova e cadeia de custódia'), (111, 115, 'dpe', 'Legislação penal especial'), (116, 120, 'ddh', 'Direitos humanos')]
 PF21 = [(1, 5, 'por', 'Interpretação de texto'), (6, 8, 'por', 'Gramática (texto 2A1-I)'), (9, 18, 'por', 'Interpretação e gramática (texto 2A1-II)'), (19, 24, 'por', 'Redação oficial (Manual da Presidência)'),
         (25, 27, 'dad', 'Regime disciplinar do servidor'), (28, 30, 'dco', 'Competência da Polícia Federal e direitos fundamentais'), (31, 33, 'dpp', 'Cadeia de custódia e flagrante'),
         (34, 36, 'dpe', 'Legislação penal especial (drogas, migração e meio ambiente)'), (37, 48, 'est', 'Variáveis aleatórias, estimação e regressão'), (49, 51, 'mat', 'Análise combinatória'),
@@ -21,8 +31,11 @@ PF21 = [(1, 5, 'por', 'Interpretação de texto'), (6, 8, 'por', 'Gramática (te
         (84, 85, 'tic', 'Programação em Python e R'), (86, 88, 'tic', 'Mineração de dados, aprendizado de máquina e big data'), (89, 96, 'tic', 'Banco de dados, modelagem e API'),
         (97, 101, 'cont', 'Patrimônio e situação líquida'), (102, 103, 'cont', 'Fatos contábeis'), (104, 109, 'cont', 'Escrituração contábil'), (110, 112, 'cont', 'NBC TSP Estrutura Conceitual'),
         (113, 114, 'cont', 'Recebíveis e perdas estimadas'), (115, 117, 'cont', 'Demonstração do resultado do exercício'), (118, 120, 'cont', 'Pronunciamentos do CPC')]
-PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cebraspe), edital de 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
-                      exames=[dict(rot='578_PRF_001_01', ano=2021, mo='Edital 2021', ordem=1, ranges=PRF21)]),
+PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cespe/Cebraspe), editais de 2013, 2018 e 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
+                      exames=[dict(rot='prf13', ano=2013, mo='Edital 2013', ordem=1, ranges=PRF13), dict(rot='prf18', ano=2018, mo='Edital 2018 (prova de 3/2/2019)', ordem=1, ranges=PRF18),
+                              dict(rot='578_PRF_001_01', ano=2021, mo='Edital 2021', ordem=1, ranges=PRF21),
+                              dict(rot='prf21_ing', ano=2021, mo='Edital 2021 · inglês', ordem=2, ranges=[(1, 8, 'ing', 'Interpretação de texto em inglês')]),
+                              dict(rot='prf21_esp', ano=2021, mo='Edital 2021 · espanhol', ordem=3, ranges=[(1, 8, 'esp', 'Interpretação de texto em espanhol')])]),
           'pf': dict(nome='PF', fonte='Polícia Federal — Agente de Polícia Federal (Cebraspe), edital de 2021 (prova de 23/05/2021): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
                      exames=[dict(rot='pf21_agente', ano=2021, mo='Agente 2021', ordem=1, ranges=PF21)])}
 
