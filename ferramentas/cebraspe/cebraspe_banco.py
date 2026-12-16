@@ -42,11 +42,18 @@ PF21_DEL = [(1, 15, 'dad', 'Improbidade, responsabilidade do Estado, controle e 
             (106, 107, 'dpr', 'Seguridade social'), (108, 113, 'dad', 'Direito administrativo e situações hipotéticas'), (114, 120, 'dtb', 'Direito financeiro e tributário')]
 PF21_ESC = PF_COMUM + [(97, 114, 'cont', 'Contabilidade geral e pública'), (115, 120, 'arq', 'Arquivologia')]
 PF21_PAP = PF_COMUM + [(97, 104, 'bio', 'Biologia celular, metabolismo e genética'), (105, 112, 'fis', 'Ondas, eletrostática e óptica'), (113, 120, 'qui', 'Química geral e reações')]
+INSS16 = [(1, 14, 'por', 'Interpretação e gramática de texto'), (15, 15, 'por', 'Redação oficial (Manual da Presidência)'), (16, 21, 'eti', 'Ética no serviço público'),
+          (22, 27, 'dad', 'Regime jurídico dos servidores (Lei n.º 8.112/1990)'), (28, 31, 'dad', 'Administração pública'), (32, 34, 'dco', 'Direitos fundamentais'),
+          (35, 39, 'dad', 'Atos administrativos e concessão de serviço'), (40, 44, 'tic', 'Informática'), (45, 45, 'dpr', 'Seguridade social (Lei n.º 8.212/1991)'),
+          (46, 50, 'mat', 'Raciocínio lógico e operações com conjuntos'), (51, 95, 'dpr', 'Seguridade social, RGPS, segurados e custeio'), (96, 115, 'ass', 'Assistência social (LOAS e SUAS)'),
+          (116, 120, 'dpr', 'Regulamento da Previdência Social')]
 PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cespe/Cebraspe), editais de 2008, 2013, 2018 e 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
                       exames=[dict(rot='prf2008-prova', ano=2008, mo='Aplicação 14/9/2008', ordem=1, ranges=PRF08, mc=True), dict(rot='prf13', ano=2013, mo='Edital 2013', ordem=1, ranges=PRF13), dict(rot='prf18', ano=2018, mo='Edital 2018 (prova de 3/2/2019)', ordem=1, ranges=PRF18),
                               dict(rot='578_PRF_001_01', ano=2021, mo='Edital 2021', ordem=1, ranges=PRF21),
                               dict(rot='prf21_ing', ano=2021, mo='Edital 2021 · inglês', ordem=2, ranges=[(1, 8, 'ing', 'Interpretação de texto em inglês')]),
                               dict(rot='prf21_esp', ano=2021, mo='Edital 2021 · espanhol', ordem=3, ranges=[(1, 8, 'esp', 'Interpretação de texto em espanhol')])]),
+          'inss': dict(nome='INSS', fonte='INSS — Técnico do Seguro Social (Cespe/Cebraspe), concurso de 2016 (prova de 15/5/2016, caderno ALGA): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; matéria e assunto pela posição (aproximado)',
+                      exames=[dict(rot='inss16_tec', ano=2016, mo='Técnico 2016', ordem=1, ranges=INSS16)]),
           'pf': dict(nome='PF', fonte='Polícia Federal — Polícia Federal (Cebraspe), edital de 2021 (provas de 23/05/2021 de Agente, Delegado, Escrivão e Papiloscopista): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
                      exames=[dict(rot='pf13_delegado', ano=2013, mo='Delegado 2013', ordem=1, ranges='auto'), dict(rot='pf13_escrivao', ano=2013, mo='Escrivão 2013', ordem=2, ranges='auto'), dict(rot='pf13_basico', ano=2013, mo='Conhecimentos básicos 2013', ordem=3, ranges='auto'),
                               dict(rot='pf14_agente', ano=2014, mo='Agente 2014', ordem=1, ranges='auto'),

@@ -13,11 +13,16 @@ JUNK = re.compile(r'^(Espaço livre|BLOCO [IVX]+|CEBRASPE|RASCUNHO|Cargo: |– \
 ANEXA = re.compile(r'^(Assunto:|campanha PRF)')
 
 
+def _dig(t):
+    """Cadernos do Cespe de 2016 trazem o número do item em fonte própria (dígito d = código 0x12 + d); troca por dígitos normais."""
+    return ''.join(chr(48 + ord(ch) - 0x12) for ch in t) if t and len(t) <= 3 and all(0x12 <= ord(ch) <= 0x1b for ch in t) else t
+
+
 def palavras(pdf):
     h = subprocess.run(['pdftotext', '-bbox', pdf, '-'], capture_output=True, text=True).stdout
     out = []
     for pg in re.findall(r'<page width="([\d.]+)" height="([\d.]+)">(.*?)</page>', h, re.S):
-        ws = [(float(a), float(b), float(c), float(d), html.unescape(t)) for a, b, c, d, t in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', pg[2])]
+        ws = [(float(a), float(b), float(c), float(d), _dig(html.unescape(t))) for a, b, c, d, t in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', pg[2])]
         out.append(dict(W=float(pg[0]), H=float(pg[1]), w=ws))
     return out
 
