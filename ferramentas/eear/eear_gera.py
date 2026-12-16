@@ -44,6 +44,10 @@ def gabarito(pdf):
     t = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
     g = {}
     for m in re.finditer(r'(?<!\d)(\d{2})\s+([A-D])\s+Solicitar', t): g[int(m.group(1))] = m.group(2)
+    if not g:                                   # gabarito OFICIAL: "NN  X" em 4 colunas; ANULADA fica sem letra
+        i = t.find('GABARITO OFICIAL')
+        for m in re.finditer(r'(?<!\d)(\d{2})\s+(ANULADA|[A-D])\b', t[i:] if i >= 0 else t):
+            if m.group(2) != 'ANULADA': g[int(m.group(1))] = m.group(2)
     return g
 
 
@@ -78,8 +82,10 @@ def gera(rot):
     def monta(tr):
         parts = []
         for pi, y0, y1, xa, xb in tr:
-            im = imgs[pi]; c = im.crop((int((20 if xa == 0 else xa + 1) * k), int(max(0, y0) * k), int((xb + 1 if xa == 0 else pgs[pi]['W'] - 14) * k), int(min(limite(pgs[pi]), y1 + 4) * k)))
+            if min(limite(pgs[pi]), y1 - 1) - max(0, y0) < 4: continue
+            im = imgs[pi]; c = im.crop((int((20 if xa == 0 else xa + 1) * k), int(max(0, y0) * k), int((xb + 1 if xa == 0 else pgs[pi]['W'] - 14) * k), int(min(limite(pgs[pi]), y1 - 1) * k)))
             parts.append(c)
+        if not parts: return None
         w = max(p.width for p in parts); h = sum(p.height for p in parts)
         j = Image.new('RGB', (w, h), (255, 255, 255)); y = 0
         for p in parts: j.paste(p, (0, y)); y += p.height
@@ -95,11 +101,15 @@ def gera(rot):
     ap_n = 0
     for it in itens:
         if it['tipo'] == 'a' and it['tr']:
-            ap_n += 1; nome = f'apoio-{ap_n}'; monta(it['tr']).save(f'{out}/{nome}.webp', quality=80, method=6)
+            im0 = monta(it['tr'])
+            if im0 is None: continue
+            ap_n += 1; nome = f'apoio-{ap_n}'; im0.save(f'{out}/{nome}.webp', quality=80, method=6)
             apoios.append((nome, it['lista']))
     for it in itens:
         if it['tipo'] != 'q' or not it['tr']: continue
-        n = it['n']; im = monta(it['tr']); im.save(f'{out}/{n}.webp', quality=80, method=6)
+        n = it['n']; im = monta(it['tr'])
+        if im is None: continue
+        im.save(f'{out}/{n}.webp', quality=80, method=6)
         partes = []
         for pi, y0, y1, xa, xb in it['tr']:
             ws = sorted([w for w in pgs[pi]['w'] if xa <= (w[0] + w[2]) / 2 < xb and y0 - 2 <= w[1] < y1 + 1], key=lambda w: (round(w[3] / 3), w[0]))

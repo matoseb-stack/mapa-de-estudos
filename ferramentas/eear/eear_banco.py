@@ -13,7 +13,12 @@ AREA = {'por': 'linguagens', 'lit': 'linguagens', 'ing': 'linguagens', 'mat': 'm
 
 EXAMES = {'cfs1-2023': dict(ano=2023, dia=1, mo='CFS 1/2023', ordem=['por', 'ing', 'mat', 'fis']),
           'cfs1-2024': dict(ano=2024, dia=2, mo='CFS 1/2024', ordem=['por', 'ing', 'mat', 'fis']),
-          'cfs2-2027': dict(ano=2027, dia=1, mo='CFS 2/2027', ordem=['por', 'mat', 'fis', 'ing'])}
+          'cfs2-2027': dict(ano=2027, dia=1, mo='CFS 2/2027', ordem=['por', 'mat', 'fis', 'ing']),
+          'cfs2-2023': dict(ano=2023, dia=2, mo='CFS 2/2023', ordem=['por', 'ing', 'mat', 'fis']),
+          'cfs1-2025': dict(ano=2025, dia=1, mo='CFS 1/2025', ordem=['por', 'mat', 'fis', 'ing']),
+          'cfs2-2025': dict(ano=2025, dia=2, mo='CFS 2/2025', ordem=['por', 'mat', 'fis', 'ing']),
+          'cfs1-2026': dict(ano=2026, dia=1, mo='CFS 1/2026', ordem=['por', 'mat', 'fis', 'ing']),
+          'cfs2-2026': dict(ano=2026, dia=2, mo='CFS 2/2026', ordem=['por', 'mat', 'fis', 'ing'])}
 
 
 def materia(ex, n):
