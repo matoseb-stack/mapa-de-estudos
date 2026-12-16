@@ -17,6 +17,8 @@ INFO = {  # nome, instituição, grupo
     "uerj": ("UERJ", "Universidade do Estado do Rio de Janeiro", "Vestibulares"),
     "bb": ("Banco do Brasil", "Banco do Brasil (banca Cesgranrio)", "Concursos públicos"),
     "eam": ("EAM", "Marinha do Brasil (Escolas de Aprendizes-Marinheiros)", "Concursos militares"),
+    "trib": ("Tribunais", "Tribunais e órgãos de controle (banca Cebraspe)", "Concursos públicos"),
+    "analista": ("Analista", "Analistas e auditores (banca Cebraspe)", "Concursos públicos"),
     "inss": ("INSS", "Instituto Nacional do Seguro Social (banca Cebraspe)", "Concursos públicos"),
     "pf": ("PF", "Polícia Federal (banca Cebraspe)", "Concursos públicos"),
     "prf": ("PRF", "Polícia Rodoviária Federal (banca Cebraspe)", "Concursos públicos"),
