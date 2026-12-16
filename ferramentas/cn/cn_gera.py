@@ -13,13 +13,16 @@ from PIL import Image
 def gabarito(pdf, cor):
     """{secao: {n: letra}} lendo as tabelas por posição (4 pares número-letra por linha: 2 da AMARELA, 2 da AZUL)."""
     txt = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
-    sec = 0; out = {1: {}, 2: {}}
+    sec = 0; out = {1: {}, 2: {}}; cores = ['amarela', 'azul']
     for l in txt.splitlines():
-        if re.search(r'Matem[aá]tica e Ingl', l): sec = 1; continue
-        if re.search(r'Portugu[eê]s,', l): sec = 2; continue
-        pares = re.findall(r'(\d{2})\s*-\s*(Anulada|[A-E]\b)', l)
+        achou = re.findall(r'AMARELA|AZUL|ROSA|VERDE|BRANCA', l, re.I)
+        if len(achou) >= 2 and not re.search(r'\d{2}\s*-', l): cores = [x.lower() for x in achou]; continue
+        if re.search(r'Matem[aá]tica e Ingl|1º\s*DIA', l, re.I): sec = 1; continue
+        if re.search(r'Portugu[eê]s,|F[ií]sica e Portugu|2º\s*DIA', l, re.I): sec = 2; continue
+        pares = [(n, g.capitalize() if g.lower() == 'anulada' else g) for n, g in re.findall(r'(\d{2})\s*-\s*(Anulada|ANULADA|[A-E]\b)', l)]
         if sec and len(pares) == 4:
-            ps = pares[:2] if cor.lower().startswith('am') else pares[2:]
+            k = cores.index(cor.lower()) if cor.lower() in cores else 0
+            ps = pares[2 * k:2 * k + 2]
             for n, g in ps:
                 if g != 'Anulada': out[sec][int(n)] = g             # anulada fica de fora
     return out

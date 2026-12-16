@@ -110,7 +110,7 @@ def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14, tag=None, g=Non
             for l in ls:
                 m = re.match(r'^[\s|!\[]*QUEST[ÃA]O\W{0,2}\s*(\d{1,2})\b', l['t'], re.I)
                 if m: mk.append((l['top'], 'Q', int(m.group(1)))); continue
-                m = re.match(r'^[\s|!\[]*Texto\s+(\d+)\s*\(?\s*quest', l['t'], re.I) or re.match(r'^[\s|!\[]*(TEXTO|Read text)', l['t'])
+                m = re.match(r'^[\s|!\[]*Texto\s+(\d+)\s*\(?\s*quest', l['t'], re.I) or re.match(r'^[\s|!\[]*(TEXTO|Read text|Read the text)', l['t'])
                 if m: mk.append((l['top'], 'T', len(apoios) + sum(1 for x in mk if x[1] == 'T') + 1))
             fins = [l['bot'] for l in ls if re.match(r'^[\s|!]*\(?E[\)\]]', l['t'])]
             tem_texto = sum(len(l['t']) for l in ls if l['top'] < (mk[0][0] if mk else limite)) 
@@ -141,10 +141,16 @@ def ano_(ano, prova='prova-amarela.pdf', pdfg=None, p1=2, p2=14, tag=None, g=Non
         if j.width > 1000: j = j.resize((1000, int(j.height * 1000 / j.width)), Image.LANCZOS)
         if j.height > 16000: j = j.crop((0, 0, j.width, 16000))
         nome = f'apoio-{n}'; j.save(f'{OUT}/{tag}/{nome}.webp', quality=80, method=6)
-        cab = pytesseract.image_to_string(j.crop((0, 0, j.width, min(j.height, 120))), lang='por', config='--psm 6')
-        m = re.search(r'quest[õo]es\s+(?:de\s+)?(\d+)\s+a\s+(\d+)', cab, re.I) or re.search(r'questions?\s+(\d+)\s+(?:to|and|a)\s+(\d+)', cab, re.I)
+        cab = pytesseract.image_to_string(j.crop((0, 0, j.width, min(j.height, 170))), lang='eng+por', config='--psm 6')
+        m = re.search(r'quest[õo]es\s+(?:de\s+)?(\d+)\s+a\s+(\d+)', cab, re.I)
         if m:
             for q in range(int(m.group(1)), int(m.group(2)) + 1): faixa.setdefault(q, []).append(nome)
+        else:
+            m = re.search(r'questions?\s+((?:\d+\s*(?:,|and|to|a)?\s*)+)', cab.replace('\n', ' '), re.I)
+            if m:
+                nums = [int(x) for x in re.findall(r'\d+', m.group(1))]
+                if re.search(r'\bto\b', m.group(1)) and len(nums) == 2: nums = list(range(nums[0], nums[1] + 1))
+                for q in nums: faixa.setdefault(q, []).append(nome)
     g = g if g is not None else (gabarito(f'{EAM}/{pdfg}') if pdfg else {})
     recs = []
     for n in sorted(por):
