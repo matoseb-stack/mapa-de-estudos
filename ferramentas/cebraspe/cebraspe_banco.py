@@ -48,8 +48,64 @@ PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviá
                               dict(rot='prf21_ing', ano=2021, mo='Edital 2021 · inglês', ordem=2, ranges=[(1, 8, 'ing', 'Interpretação de texto em inglês')]),
                               dict(rot='prf21_esp', ano=2021, mo='Edital 2021 · espanhol', ordem=3, ranges=[(1, 8, 'esp', 'Interpretação de texto em espanhol')])]),
           'pf': dict(nome='PF', fonte='Polícia Federal — Polícia Federal (Cebraspe), edital de 2021 (provas de 23/05/2021 de Agente, Delegado, Escrivão e Papiloscopista): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
-                     exames=[dict(rot='pf21_agente', ano=2021, mo='Agente 2021', ordem=1, ranges=PF21), dict(rot='pf21_delegado', ano=2021, mo='Delegado 2021', ordem=2, ranges=PF21_DEL),
+                     exames=[dict(rot='pf13_delegado', ano=2013, mo='Delegado 2013', ordem=1, ranges='auto'), dict(rot='pf13_escrivao', ano=2013, mo='Escrivão 2013', ordem=2, ranges='auto'), dict(rot='pf13_basico', ano=2013, mo='Conhecimentos básicos 2013', ordem=3, ranges='auto'),
+                              dict(rot='pf14_agente', ano=2014, mo='Agente 2014', ordem=1, ranges='auto'),
+                              dict(rot='pf18_agente', ano=2018, mo='Agente 2018', ordem=1, ranges='auto'), dict(rot='pf18_delegado', ano=2018, mo='Delegado 2018', ordem=2, ranges='auto'),
+                              dict(rot='pf18_escrivao', ano=2018, mo='Escrivão 2018', ordem=3, ranges='auto'), dict(rot='pf18_papilo', ano=2018, mo='Papiloscopista 2018', ordem=4, ranges='auto'),
+                              dict(rot='pf21_agente', ano=2021, mo='Agente 2021', ordem=1, ranges=PF21), dict(rot='pf21_delegado', ano=2021, mo='Delegado 2021', ordem=2, ranges=PF21_DEL),
                               dict(rot='pf21_escrivao', ano=2021, mo='Escrivão 2021', ordem=3, ranges=PF21_ESC), dict(rot='pf21_papilo', ano=2021, mo='Papiloscopista 2021', ordem=4, ranges=PF21_PAP)])}
+
+
+import unicodedata
+# classificação automática por palavras-chave do comando do grupo + texto dos itens (provas sem estrutura fixa conhecida; aproximado)
+AUTO = [('tic', 'Informática', ['internet', 'intranet', 'navegador', 'word', 'excel', 'writer', 'calc', 'planilha', 'nuvem', 'cloud', 'firewall', 'antivirus', 'malware', 'vírus', 'phishing', 'backup', 'sistema operacional', 'windows', 'linux', 'rede de computadores', 'banco de dados', 'sql', 'python', 'e-mail', 'correio eletrônico', 'criptografia', 'segurança da informação', 'software', 'hardware', 'big data', 'bigdata', 'metadados', 'protocolo']),
+        ('cont', 'Contabilidade', ['patrimônio', 'contábil', 'contabil', 'balanço', 'ativo', 'passivo', 'escrituração', 'demonstração do resultado', 'lançamento', 'depreciação', 'custos', 'nbc']),
+        ('arq', 'Arquivologia', ['arquivo', 'arquivologia', 'documento arquivístico', 'gestão documental']),
+        ('est', 'Probabilidade e estatística', ['variável aleatória', 'probabilidade', 'estatística', 'desvio padrão', 'regressão', 'média amostral', 'amostra', 'distribuição', 'esperança', 'correlação']),
+        ('mat', 'Raciocínio lógico e matemática', ['proposição', 'premissa', 'conclusão', 'sequência', 'combinação', 'equipes', 'conjunto', 'função', 'porcentagem', 'probabilidade condicional', 'raciocínio lógico', 'tabela-verdade', 'p1', 'p2']),
+        ('dpp', 'Direito processual penal', ['processo penal', 'inquérito', 'prisão', 'flagrante', 'habeas corpus', 'prova ilícita', 'denúncia', 'ação penal', 'interceptação', 'cadeia de custódia', 'cpp', 'competência criminal', 'busca e apreensão']),
+        ('dpe', 'Direito penal', ['crime', 'código penal', 'pena', 'dolo', 'culpa', 'tentativa', 'tráfico', 'furto', 'roubo', 'homicídio', 'lei penal', 'legislação especial', 'estatuto do desarmamento', 'lavagem', 'organização criminosa', 'contra a administração pública', 'tortura', 'drogas']),
+        ('dco', 'Direito constitucional', ['constituição', ' cf ', 'direitos fundamentais', 'poder legislativo', 'poder executivo', 'poder judiciário', 'stf', 'controle de constitucionalidade', 'mandado de segurança', 'habeas data', 'federação', 'segurança pública', 'estado de defesa', 'estado de sítio']),
+        ('dad', 'Direito administrativo', ['administração pública', 'administrativ', 'servidor público', 'licitação', 'improbidade', 'ato administrativo', '8.112', 'poder de polícia', 'responsabilidade civil do estado', 'agente público', 'servidor']),
+        ('dtb', 'Direito financeiro e tributário', ['tributo', 'tributár', 'imposto', 'financeiro', 'orçamento', 'contribuinte']),
+        ('dci', 'Direito civil', ['código civil', 'contrato', 'obrigaç', 'posse', 'propriedade', 'sucessão', 'pessoa jurídica', 'prescrição']),
+        ('dpc', 'Direito processual civil', ['processo civil', 'cpc', 'tutela', 'sentença', 'recurso', 'litisconsórcio']),
+        ('din', 'Direito internacional e migração', ['extradição', 'migração', 'estrangeiro', 'tratado', 'refúgio', 'expulsão']),
+        ('ddh', 'Direitos humanos', ['direitos humanos', 'convenção americana', 'tráfico de pessoas', 'pacto', 'declaração universal']),
+        ('eti', 'Ética no serviço público', ['ética', 'código de ética', 'decoro']),
+        ('por', 'Língua Portuguesa', ['texto', 'linguístic', 'coesão', 'redação oficial', 'manual de redação', 'sentido', 'verbal', 'pronome', 'vírgula', 'gramatical', 'ortografia', 'crase']),
+        ('fis', 'Física', ['velocidade', 'aceleração', 'energia', 'força', 'campo elétrico', 'carga elétrica', 'onda', 'óptica']),
+        ('qui', 'Química', ['reação', 'molécula', 'ácido', 'átomo', 'elemento químico', 'ligação química', 'mol']),
+        ('bio', 'Biologia', ['célula', 'dna', 'proteína', 'organismo', 'metabólic', 'genét'])]
+
+
+def _n(t): return unicodedata.normalize('NFC', t.lower())
+
+
+def auto_ranges(rot):
+    d = json.load(open(f'{CEB}/out/ceb_{rot}.json')); apo = d['apoio']; por_g = collections.OrderedDict()
+    for it in d['itens']: por_g.setdefault(tuple(it['ap']), []).append(it)
+    saida = []; ult = ('por', 'Língua Portuguesa')
+    for k, its in por_g.items():
+        cab = ' '.join(apo.get(str(g), '') for g in k)[-260:]; corpo = ' '.join(i['txt'] for i in its)
+        t = _n(cab) + ' ' + _n(cab) + ' ' + _n(corpo); best = (0, None)
+        for m, nome, ws in AUTO:
+            sc = sum(t.count(w) for w in ws)
+            if sc > best[0]: best = (sc, (m, nome))
+        c = best[1] or ult; ult = c
+        for i in its: saida.append((i['n'], c))
+    saida.sort(); cls = [c for _, c in saida]
+    for _ in range(2):                              # filtro de moda (janela de 7) tira os "ilhotas" de 1–3 itens
+        novo = []
+        for i in range(len(cls)):
+            jan = cls[max(0, i - 3): i + 4]; novo.append(max(set(jan), key=lambda c: (jan.count(c), c == cls[i])))
+        cls = novo
+    saida = [(n, c) for (n, _), c in zip(saida, cls)]
+    rs = []
+    for n, (m, nome) in saida:
+        if rs and rs[-1][2] == m and rs[-1][1] == n - 1 or (rs and rs[-1][2] == m and n - rs[-1][1] <= 3): rs[-1] = (rs[-1][0], n, m, nome)
+        else: rs.append((n, n, m, nome))
+    return rs
 
 
 def main(prova):
@@ -61,7 +117,7 @@ def main(prova):
             g = it['g']
             if g not in (('A', 'B', 'C', 'D', 'E') if e.get('mc') else ('C', 'E')): continue
             n = it['n']; m = t = None
-            for (x0, x1, mm, tt) in e['ranges']:
+            for (x0, x1, mm, tt) in (e['ranges'] if e['ranges'] != 'auto' else e.setdefault('_r', auto_ranges(e['rot']))):
                 if x0 <= n <= x1: m, t = mm, tt
             if not m: continue
             shutil.copy(f"{CEB}/out/{e['rot']}/{n}.webp", f'{REPO}/{base}/{n}.webp')
