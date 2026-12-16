@@ -17,6 +17,7 @@ INFO = {  # nome, instituição, grupo
     "uerj": ("UERJ", "Universidade do Estado do Rio de Janeiro", "Vestibulares"),
     "bb": ("Banco do Brasil", "Banco do Brasil (banca Cesgranrio)", "Concursos públicos"),
     "eam": ("EAM", "Marinha do Brasil (Escolas de Aprendizes-Marinheiros)", "Concursos militares"),
+    "pf": ("PF", "Polícia Federal (banca Cebraspe)", "Concursos públicos"),
     "prf": ("PRF", "Polícia Rodoviária Federal (banca Cebraspe)", "Concursos públicos"),
     "oab": ("OAB", "Ordem dos Advogados do Brasil (banca FGV)", "Concursos públicos"),
     "caixa": ("Caixa", "Caixa Econômica Federal (banca Cesgranrio)", "Concursos públicos"),

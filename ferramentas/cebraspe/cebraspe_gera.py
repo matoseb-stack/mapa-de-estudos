@@ -2,7 +2,7 @@
 O item começa com o número colado ao texto ("15 O pronome…") na margem da coluna; as linhas seguintes do item têm recuo.
 Linhas sem recuo entre dois itens = texto de apoio / comando ("Com relação…, julgue os itens a seguir"); o grupo vale para os itens seguintes
 (um comando curto que cita "texto" mantém o texto longo anterior). Linhas "Assunto:…" e "campanha PRF @twitter" pertencem ao item anterior.
-Uso: CEB=/pasta python3 cebraspe_gera.py <rótulo> <primeiro> <último> [<gabarito.pdf>]  (caderno em $CEB/<rótulo>.pdf; saída em $CEB/out/<rótulo>/)"""
+Uso: CEB=/pasta python3 cebraspe_gera.py <rótulo> <primeiro> <último> [<gabarito.pdf> [<regex da 1ª linha útil>]]  (caderno em $CEB/<rótulo>.pdf; saída em $CEB/out/<rótulo>/)"""
 import sys, os, re, json, subprocess, html
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ita_ime'))
 import ita_recorta as r
@@ -45,14 +45,17 @@ def gabarito(pdf):
     return g
 
 
-def segmenta(pgs, n0, n1):
+def segmenta(pgs, n0, n1, ini=None):
     """Lê as linhas em ordem de leitura; devolve itens [{n, tr:[(pg,y0,y1,xa,xb)]}] e grupos de apoio [{ls:[...]}] com o grupo vigente de cada item."""
-    itens = []; grupos = []; atual = None; gcur = None; prox = n0; em_item = False
+    itens = []; grupos = []; atual = None; gcur = None; prox = n0; em_item = False; pulando = bool(ini)
     for pi, pg in enumerate(pgs):
         for xa, xb, cs in ((0, pg['W'] / 2, 28), (pg['W'] / 2, pg['W'], 303)):
             ls = [l for l in linhas(pg, xa, xb) if not JUNK.match(l['t'])]
             for i, l in enumerate(ls):
                 fim = ls[i + 1]['y0'] - 1 if i + 1 < len(ls) else BASE
+                if pulando:
+                    if re.match(ini, l['t']): pulando = False
+                    else: continue
                 w0 = l['w'][0]
                 if re.fullmatch(r'\d{1,3}', w0[4]) and int(w0[4]) == prox and prox <= n1 and abs(w0[0] - cs) < 6 and len(l['w']) > 1 and l['w'][1][0] > w0[0] + 8:
                     if gcur: grupos.append(gcur); gcur = None
@@ -107,10 +110,10 @@ def texto(pgs, frags):
     return re.sub(r'\s+', ' ', ' '.join(t)).strip()
 
 
-def gera(rot, n0, n1, gab=None):
+def gera(rot, n0, n1, gab=None, ini=None):
     pdf = f'{CEB}/{rot}.pdf'; out = f'{CEB}/out/{rot}'; os.makedirs(out, exist_ok=True)
     pgs = palavras(pdf); k = DPI / 72.0; imgs = r.renderiza(pdf, DPI, range(len(pgs)))
-    itens, grupos = segmenta(pgs, n0, n1); vig = apoios(grupos)
+    itens, grupos = segmenta(pgs, n0, n1, ini); vig = apoios(grupos)
     g = gabarito(f'{CEB}/{gab}') if gab else {}
     # os fragmentos "Assunto:…" ficam no item anterior; o apoio de cada grupo
     usados = {}
@@ -137,4 +140,4 @@ def gera(rot, n0, n1, gab=None):
 
 
 if __name__ == '__main__':
-    gera(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else None)
+    gera(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else None, sys.argv[5] if len(sys.argv) > 5 else None)
