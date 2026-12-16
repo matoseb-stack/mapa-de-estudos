@@ -37,7 +37,7 @@ def paginas(pdf):
 
 def faixa(ls, i):
     t = ls[i]['t']
-    if not re.match(r'^(Directions|Leia|Texto|Instru|Considere|Com base)', t, re.I): return None
+    if not re.match(r'^(Directions?|Leia|Texto|Instru|Considere|Com base)', t, re.I): return None
     j = t + ' ' + (ls[i + 1]['t'] if i + 1 < len(ls) else '')
     m = re.search(r'quest(?:ões|oes|ions?)\s+(.*)', j, re.I)
     if not m: return None
@@ -115,9 +115,22 @@ def gabarito(pdf):
     return g
 
 
-def ano_(ano):
-    pdf = f'{AFA}/afa{ano}.pdf'; pgs = paginas(pdf)
-    Q, SH = segmenta(pgs); g = gabarito(pdf)
+def gabarito_externo(pdf, versao='A'):
+    """Gabarito em PDF à parte: três colunas (VERSÃO A | B | C), cada linha "NN  X  NN  X  NN  X"; 'ANULADA' fica de fora."""
+    t = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    k = 'ABC'.index(versao.upper()); g = {}
+    for ln in t.splitlines():
+        trios = re.findall(r'(\d{2})\s+(ANULADA|[A-D])\b', ln)
+        if len(trios) >= k + 1:
+            n, v = trios[k]
+            if int(n) not in g: g[int(n)] = v
+    return g
+
+
+def ano_(ano, gab_pdf=None, versao='A', arq=None):
+    """arq = nome do PDF em $AFA (padrão afa<ano>.pdf); gab_pdf = gabarito à parte (se não, a tabela no fim do próprio PDF)."""
+    pdf = f'{AFA}/{arq or f"afa{ano}.pdf"}'; pgs = paginas(pdf)
+    Q, SH = segmenta(pgs); g = gabarito_externo(f'{AFA}/{gab_pdf}', versao) if gab_pdf else gabarito(pdf)
     pags = set(s[0] for q in list(Q.values()) + list(SH.values()) for s in q['segs']); imgs = r.renderiza(pdf, DPI, pags)
     os.makedirs(f'{OUT}/{ano}', exist_ok=True); recs = []
     for n, q in sorted(Q.items()):
