@@ -13,6 +13,10 @@ PRF21 = [(9, 14, 'por', 'Interpretação de texto'), (15, 21, 'por', 'Gramática
          (56, 85, 'ltr', 'Código de Trânsito e resoluções do CONTRAN'), (86, 92, 'dad', 'Atos administrativos e legislação da PRF'),
          (93, 99, 'dco', 'Direitos fundamentais e estado de defesa'), (100, 104, 'dpe', 'Crimes de trânsito e contra a fé pública'),
          (105, 109, 'dpp', 'Prisão em flagrante e processo penal'), (110, 115, 'dpe', 'Leis penais especiais (drogas, armas e tortura)'), (116, 120, 'ddh', 'Direitos humanos')]
+PRF08 = [(1, 10, 'por', 'Interpretação, coesão e gramática'), (11, 12, 'mat', 'Raciocínio lógico'), (13, 19, 'mat', 'Estatística, porcentagem e tabelas'), (20, 20, 'mat', 'Geometria espacial'),
+         (21, 30, 'geo', 'Brasil: Norte, Centro-Oeste e atualidades'), (31, 40, 'tic', 'Editor de texto, navegador, vírus e correio eletrônico'), (41, 70, 'ltr', 'Código de Trânsito e resoluções do CONTRAN'),
+         (71, 72, 'dco', 'Segurança pública e administração pública na Constituição'), (73, 74, 'dpe', 'Crimes contra a administração, o patrimônio e legislação penal especial'),
+         (75, 77, 'dpp', 'Inquérito policial e prisão em flagrante'), (78, 79, 'dad', 'Carreira de PRF e bens públicos'), (80, 80, 'dci', 'Responsabilidade civil')]
 PRF13 = [(1, 15, 'por', 'Interpretação e gramática de texto'), (16, 17, 'mat', 'Razão, proporção e regra de três'), (18, 20, 'mat', 'Estatística e leitura de gráficos'), (21, 22, 'mat', 'Função afim e modelos lineares'),
          (23, 25, 'mat', 'Função quadrática'), (26, 34, 'dco', 'Princípios e direitos fundamentais'), (35, 40, 'dco', 'Organização do Estado e dos Poderes'), (41, 45, 'eti', 'Ética no serviço público'),
          (46, 48, 'tic', 'Editor de texto e planilha'), (49, 50, 'tic', 'Segurança da informação'), (51, 62, 'dad', 'Responsabilidade do Estado, servidores e improbidade'), (63, 74, 'dpe', 'Código Penal: parte geral e parte especial'),
@@ -31,8 +35,8 @@ PF21 = [(1, 5, 'por', 'Interpretação de texto'), (6, 8, 'por', 'Gramática (te
         (84, 85, 'tic', 'Programação em Python e R'), (86, 88, 'tic', 'Mineração de dados, aprendizado de máquina e big data'), (89, 96, 'tic', 'Banco de dados, modelagem e API'),
         (97, 101, 'cont', 'Patrimônio e situação líquida'), (102, 103, 'cont', 'Fatos contábeis'), (104, 109, 'cont', 'Escrituração contábil'), (110, 112, 'cont', 'NBC TSP Estrutura Conceitual'),
         (113, 114, 'cont', 'Recebíveis e perdas estimadas'), (115, 117, 'cont', 'Demonstração do resultado do exercício'), (118, 120, 'cont', 'Pronunciamentos do CPC')]
-PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cespe/Cebraspe), editais de 2013, 2018 e 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
-                      exames=[dict(rot='prf13', ano=2013, mo='Edital 2013', ordem=1, ranges=PRF13), dict(rot='prf18', ano=2018, mo='Edital 2018 (prova de 3/2/2019)', ordem=1, ranges=PRF18),
+PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cespe/Cebraspe), editais de 2008, 2013, 2018 e 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
+                      exames=[dict(rot='prf2008-prova', ano=2008, mo='Aplicação 14/9/2008', ordem=1, ranges=PRF08, mc=True), dict(rot='prf13', ano=2013, mo='Edital 2013', ordem=1, ranges=PRF13), dict(rot='prf18', ano=2018, mo='Edital 2018 (prova de 3/2/2019)', ordem=1, ranges=PRF18),
                               dict(rot='578_PRF_001_01', ano=2021, mo='Edital 2021', ordem=1, ranges=PRF21),
                               dict(rot='prf21_ing', ano=2021, mo='Edital 2021 · inglês', ordem=2, ranges=[(1, 8, 'ing', 'Interpretação de texto em inglês')]),
                               dict(rot='prf21_esp', ano=2021, mo='Edital 2021 · espanhol', ordem=3, ranges=[(1, 8, 'esp', 'Interpretação de texto em espanhol')])]),
@@ -47,7 +51,7 @@ def main(prova):
         os.makedirs(f'{REPO}/{base}', exist_ok=True)
         for it in d['itens']:
             g = it['g']
-            if g not in ('C', 'E'): continue
+            if g not in (('A', 'B', 'C', 'D', 'E') if e.get('mc') else ('C', 'E')): continue
             n = it['n']; m = t = None
             for (x0, x1, mm, tt) in e['ranges']:
                 if x0 <= n <= x1: m, t = mm, tt
@@ -56,7 +60,7 @@ def main(prova):
             ap = [k for k in it['ap'] if os.path.exists(f"{CEB}/out/{e['rot']}/apoio-{k}.webp")]
             for k in ap: shutil.copy(f"{CEB}/out/{e['rot']}/apoio-{k}.webp", f'{REPO}/{base}/a{k}.webp')
             c = ''.join(f'![Texto de apoio]({base}/a{k}.webp)\n\n' for k in ap) + f'![Item {n}]({base}/{n}.webp)'
-            rec = dict(id=f'{prova}{a}-{e["ordem"]}-{n}', p=prova, ano=a, n=n, dia=0, mo=e['mo'], m=m, t=t, c=c, i='', d=0, x=0, b=it['txt'], o=f'{base}/{n}.webp', ce=1, a=[['Certo', ''], ['Errado', '']], r=0 if g == 'C' else 1)
+            rec = dict(id=f'{prova}{a}-{e["ordem"]}-{n}', p=prova, ano=a, n=n, dia=0, mo=e['mo'], m=m, t=t, c=c, i='', d=0, x=0, b=re.sub(r'^QUEST[ÃA]O\s*\d+\s*', '', it['txt']), o=f'{base}/{n}.webp', **(dict(a=[['', ''] for _ in range(5)], r='ABCDE'.index(g)) if e.get('mc') else dict(ce=1, a=[['Certo', ''], ['Errado', '']], r=0 if g == 'C' else 1)))
             if ap: rec['oa'] = f'{base}/a{ap[0]}.webp'; rec['bt'] = ' '.join(apo[str(k)] for k in ap)[:6000]
             novos.append(rec)
     f = f'{REPO}/questoes/{prova}-concursos.json'
