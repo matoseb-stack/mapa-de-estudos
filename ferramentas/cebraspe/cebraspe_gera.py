@@ -2,13 +2,16 @@
 O item começa com o número colado ao texto ("15 O pronome…") na margem da coluna; as linhas seguintes do item têm recuo.
 Linhas sem recuo entre dois itens = texto de apoio / comando ("Com relação…, julgue os itens a seguir"); o grupo vale para os itens seguintes
 (um comando curto que cita "texto" mantém o texto longo anterior). Linhas "Assunto:…" e "campanha PRF @twitter" pertencem ao item anterior.
-Uso: CEB=/pasta python3 cebraspe_gera.py <rótulo> <primeiro> <último> [<gabarito.pdf> [<regex da 1ª linha útil|-> [<pagina:y_esq[:y_dir] de corte|-> [<itens só com o número, ex. 24,25,26>]]]]  (caderno em $CEB/<rótulo>.pdf; saída em $CEB/out/<rótulo>/)"""
+Uso: CEB=/pasta python3 cebraspe_gera.py <rótulo> <primeiro> <último> [<gabarito.pdf> [<regex da 1ª linha útil|-> [<pagina:y_esq[:y_dir] de corte|-> [<itens só com o número, ex. 24,25,26|-> [<margem esq:dir das colunas, ex. 37:303> [<tolerância> [<pág=margem direita,...>]]]]]]]  (caderno em $CEB/<rótulo>.pdf; saída em $CEB/out/<rótulo>/)"""
 import sys, os, re, json, subprocess, html
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ita_ime'))
 import ita_recorta as r
 from PIL import Image
 CEB = os.environ.get('CEB', '/tmp/ceb'); DPI = 170
 TOPO, BASE = 42, 800
+TOL = [2.6]          # tolerância do alinhamento do número do item
+CSP = {}             # margem da coluna direita por página (índice) quando ela muda
+CS = [28, 303]      # margem esquerda das colunas (onde o número do item começa)
 JUNK = re.compile(r'^(Espaço livre|BLOCO [IVX]+|CEBRASPE|RASCUNHO|Cargo: |– \d+ –)', re.I)
 ANEXA = re.compile(r'^(Assunto:|campanha PRF)')
 
@@ -54,7 +57,7 @@ def segmenta(pgs, n0, n1, ini=None, corte=None, sozinhos=()):
     """Lê as linhas em ordem de leitura; devolve itens [{n, tr:[(pg,y0,y1,xa,xb)]}] e grupos de apoio [{ls:[...]}] com o grupo vigente de cada item."""
     itens = []; grupos = []; atual = None; gcur = None; prox = n0; em_item = False; pulando = bool(ini)
     for pi, pg in enumerate(pgs):
-        for xa, xb, cs in ((0, pg['W'] / 2, 28), (pg['W'] / 2, pg['W'], 303)):
+        for xa, xb, cs in ((0, pg['W'] / 2, CS[0]), (pg['W'] / 2, pg['W'], CSP.get(pi, CS[1]))):
             todas = linhas(pg, xa, xb)
             if corte:
                 cp, cy = corte[0], (corte[1] if xa == 0 else corte[-1])
@@ -68,7 +71,7 @@ def segmenta(pgs, n0, n1, ini=None, corte=None, sozinhos=()):
                 w0 = l['w'][0]
                 if JUNK.match(l['t']): em_item = False; continue
                 if i > 0 and em_item and l['y0'] - ls[i - 1]['y1'] > 18: em_item = False      # vão grande = acabou o item
-                if re.fullmatch(r'\d{1,3}', w0[4]) and int(w0[4]) == prox and prox <= n1 and abs(w0[0] - cs) < 2.6 and ((len(l['w']) > 1 and l['w'][1][0] > w0[0] + 8) or int(w0[4]) in sozinhos):
+                if re.fullmatch(r'\d{1,3}', w0[4]) and int(w0[4]) == prox and prox <= n1 and abs(w0[0] - cs) < TOL[0] and ((len(l['w']) > 1 and l['w'][1][0] > w0[0] + 8) or int(w0[4]) in sozinhos):
                     if gcur: grupos.append(gcur); gcur = None
                     atual = dict(n=prox, tr=[], g=len(grupos) - 1); itens.append(atual); prox += 1; em_item = True
                 elif em_item and ANEXA.match(l['t']):
@@ -102,7 +105,7 @@ def frag_img(imgs, k, frags, pgs):
     parts = []
     for pi, y0, y1, xa, xb in frags:
         if y1 - y0 < 4: continue
-        cs = 28 if xa == 0 else 303
+        cs = CS[0] if xa == 0 else CSP.get(pi, CS[1])
         parts.append(imgs[pi].crop((int((cs - 5 if xa == 0 else cs - 3) * k), int(max(0, y0) * k), int((cs + 267 if xa == 0 else cs + 270) * k), int(min(BASE + 6, y1) * k))))
     if not parts: return None
     w = max(p.width for p in parts); h = sum(p.height for p in parts)
@@ -151,4 +154,7 @@ def gera(rot, n0, n1, gab=None, ini=None, corte=None, sozinhos=()):
 
 
 if __name__ == '__main__':
-    gera(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else None, sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None, tuple(float(x) for x in sys.argv[6].split(':')) if len(sys.argv) > 6 and sys.argv[6] != '-' else None, tuple(int(x) for x in sys.argv[7].split(',')) if len(sys.argv) > 7 else ())
+    if len(sys.argv) > 8: CS[:] = [float(x) for x in sys.argv[8].split(':')]
+    if len(sys.argv) > 9: TOL[0] = float(sys.argv[9])
+    if len(sys.argv) > 10: CSP.update({int(a): float(b) for a, b in (x.split('=') for x in sys.argv[10].split(','))})
+    gera(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else None, sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] != '-' else None, tuple(float(x) for x in sys.argv[6].split(':')) if len(sys.argv) > 6 and sys.argv[6] != '-' else None, tuple(int(x) for x in sys.argv[7].split(',')) if len(sys.argv) > 7 and sys.argv[7] != '-' else ())
