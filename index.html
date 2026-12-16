@@ -3961,9 +3961,12 @@ function qbLista(){
   const q=qbEstado(),f=q.f,doc=q.doc||{r:{},s:{},e:{}};if(!qbEscolheu(f))return [];
   const areas=f.area?[f.area]:QB_AREAS.map(a=>a[0]);let l=qbMinhas().concat(qbComunidade()).filter(x=>!f.area||x.area===f.area);areas.forEach(a=>{if(q.dados[a])l=l.concat(q.dados[a])});
   const ed=f.edital?qbTopicosEdital():null,b=qbNorm(f.busca).trim();
-  return l.filter(x=>(!f.prova||qbProva(x)===f.prova)&&(!f.nivel||x.d===f.nivel)&&(!f.m||x.m===f.m)&&(!f.mo||x.mo===f.mo)&&(!f.et||x.et===+f.et)&&(!f.t||x.t===f.t)&&(!f.ano||x.ano===+f.ano)&&(!ed||ed.has(qbNorm(x.t)))
+  const res=l.filter(x=>(!f.prova||qbProva(x)===f.prova)&&(!f.nivel||x.d===f.nivel)&&(!f.m||x.m===f.m)&&(!f.mo||x.mo===f.mo)&&(!f.et||x.et===+f.et)&&(!f.t||x.t===f.t)&&(!f.ano||x.ano===+f.ano)&&(!ed||ed.has(qbNorm(x.t)))
     &&(!f.sit||x.id===q.sel||(f.sit==="nao"&&!doc.r[x.id])||(f.sit==="erradas"&&qbPendente(doc,x.id))||(f.sit==="corrigidas"&&qbCorrigida(doc,x.id))||(f.sit==="certas"&&doc.r[x.id]&&doc.r[x.id][1])||(f.sit==="salvas"&&doc.s[x.id]))
-    &&(!b||qbNorm(x.c+" "+x.i+" "+(x.b||"")+" "+x.a.map(a=>a[0]).join(" ")+" "+x.t+" "+(x.p||"enem")).includes(b)||String(x.ano)===b))}
+    &&(!b||qbNorm(x.c+" "+x.i+" "+(x.b||"")+" "+x.a.map(a=>a[0]).join(" ")+" "+x.t+" "+(x.p||"enem")).includes(b)||String(x.ano)===b));
+  return f.prova&&!f.m&&!f.t&&!f.busca?qbOrdemProva(res):res}
+// ordem da prova (ano, dia, número): sem isso a lista de uma prova saía em blocos por área e o ITA/IME mostravam só Matemática nas primeiras páginas
+function qbOrdemProva(l){return l.slice().sort((a,b)=>(b.ano-a.ano)||((a.dia||0)-(b.dia||0))||String(a.mo||"").localeCompare(String(b.mo||""))||((a.et||0)-(b.et||0))||((a.n||0)-(b.n||0)))}
 const QB_APROX=new Set(["fuvest","unicamp","uerj","ita","ime","bb","caixa","unesp","eam","eear","oab","prf","pf","inss","trib","analista","penal"]);
 const qbRotulo=x=>x.p==="outras"?`${x.banca||"Concurso"}${x.ano?" "+x.ano:""}${x.adapt?" (adaptada)":""}`:x.p==="minhas"||x.p==="comunidade"?"Banco de questões":x.p==="espcex"?`EsPCEx ${x.ano}`:x.p==="en"?`Escola Naval ${x.ano}`:x.p==="efomm"?`EFOMM ${x.ano}`:x.p==="ita"?`ITA ${x.ano}`:x.p==="fuvest"?`Fuvest ${x.ano}`:x.p==="uerj"?`UERJ ${x.ano}`:x.p==="unicamp"?`Unicamp ${x.ano}`:x.p==="bb"?`Banco do Brasil ${x.ano}`:x.p==="caixa"?`Caixa ${x.ano}`:x.p==="oab"?`OAB ${x.mo||x.ano}`:x.p==="prf"?`PRF ${x.ano}`:x.p==="pf"?`PF ${x.mo||x.ano}`:x.p==="analista"?`${x.mo||x.ano}`:x.p==="penal"?`${x.mo||x.ano}`:x.p==="inss"?`INSS ${x.mo||x.ano}`:x.p==="trib"?`${x.mo||x.ano}`:x.p==="eam"?`EAM ${x.ano}`:x.p==="unesp"?`Unesp ${x.ano}${x.mo==="MA"?" (meio de ano)":""}`:x.p==="ime"?`IME ${x.ano}`:x.p==="afa"?`AFA ${x.ano}`:x.p==="epcar"?`EPCAR ${x.ano}`:x.p==="eear"?`EEAR ${x.ano}${x.mo?" · "+x.mo:""}`:x.p==="esa"?`ESA ${x.ano}`:x.p==="encceja"?`ENCCEJA ${x.ano} · ${x.nv==="EF"?"Fundamental":"Médio"}`:x.p==="cn"?`Colégio Naval ${x.ano}`:x.p==="pism"?`PISM ${x.ano} · Módulo ${x.mo}`:x.p==="pas"?`PAS ${x.ano} · ${x.et}ª etapa`:`ENEM ${x.ano}`;
 const qbDia=x=>x.p==="uerj"?({EQ1:"1º exame",EQ2:"2º exame",EU:"Exame único"}[x.mo]||""):x.p==="unicamp"||x.p==="bb"||x.p==="caixa"||x.p==="analista"||x.p==="penal"||x.p==="oab"||x.p==="prf"||x.p==="pf"||x.p==="inss"||x.p==="trib"||x.p==="eam"||x.p==="eear"||x.p==="unesp"||x.p==="pas"||x.p==="minhas"||x.p==="comunidade"||x.p==="outras"?"":`${x.dia}º dia`;
@@ -3985,7 +3988,8 @@ async function renderQuestoes(){
 function qbTela(){
   const q=qbEstado(),f=q.f,doc=q.doc,lista=qbLista();
   const pvM=QB_NOME_CURTO[f.prova]&&f.prova!=="minhas"&&f.prova!=="comunidade"?f.prova:"",M=qbMetricas(pvM),feitas=M.resolvidas,salvas=Object.keys(doc.s).length;
-  const mats=(f.area?QB_AREA_MAT[f.area]:Object.keys(QB_MAT));
+  const matsProva=f.prova?new Set(Object.values(qbIndiceDe(f.prova).areas).flatMap(x=>x.topicos.map(t=>t[0]))):null;   // só as matérias que a prova escolhida tem
+  const mats=(f.area?QB_AREA_MAT[f.area]:Object.keys(QB_MAT)).filter(m=>!matsProva||!matsProva.size||matsProva.has(m));
   const tops=[];Object.entries(qbIndiceDe(f.prova).areas).forEach(([a,x])=>{if(f.area&&a!==f.area)return;x.topicos.forEach(([m,t,n])=>{if((!f.m||m===f.m)&&!tops.some(o=>o[1]===t&&o[0]===m))tops.push([m,t,n])})});
   tops.sort((a,b)=>a[0]===b[0]?(a[1]==="Outros temas")-(b[1]==="Outros temas")||a[1].localeCompare(b[1]):QB_MAT[a[0]].localeCompare(QB_MAT[b[0]]));
   const anos=[];for(let a=f.prova==="enem"?2025:2027;a>=(f.prova==="pism"?2009:f.prova==="pas"?2016:f.prova==="en"?2017:2009);a--)anos.push(a);
