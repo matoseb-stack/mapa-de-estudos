@@ -1,2 +1,7 @@
 __pycache__/
 node_modules/
+
+# gerados pelas ferramentas de recorte (não vão para o Git)
+ferramentas/ita_ime/out/
+ferramentas/ita_ime/ime/
+ferramentas/ita_ime/ita/

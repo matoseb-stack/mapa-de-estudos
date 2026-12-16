@@ -33,7 +33,7 @@ def ocr_linhas(pdf,pi,W,H,dpi=200):
         l['x0']=min(l['x0'],x0*k); l['y0']=min(l['y0'],y0*k); l['x1']=max(l['x1'],(x0+w)*k); l['y1']=max(l['y1'],(y0+h)*k); l['w'].append((x0,c[11]))
     out=[]
     for l in ls.values():
-        l['t']=' '.join(w for _,w in sorted(l['w'])); del l['w']; out.append(l)
+        l['ws']=[(x*k,w) for x,w in sorted(l['w'])]; l['t']=' '.join(w for _,w in sorted(l['w'])); del l['w']; out.append(l)
     return sorted(out,key=lambda z:(z['y0'],z['x0']))
 def segmentos(pgs):
     """devolve {n:{'segs':[(pag,y0,y1)],'m':mat,'txt':...}}, apoio:{mat:[segs]}"""
