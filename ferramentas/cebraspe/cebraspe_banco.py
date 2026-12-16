@@ -35,13 +35,21 @@ PF21 = [(1, 5, 'por', 'Interpretação de texto'), (6, 8, 'por', 'Gramática (te
         (84, 85, 'tic', 'Programação em Python e R'), (86, 88, 'tic', 'Mineração de dados, aprendizado de máquina e big data'), (89, 96, 'tic', 'Banco de dados, modelagem e API'),
         (97, 101, 'cont', 'Patrimônio e situação líquida'), (102, 103, 'cont', 'Fatos contábeis'), (104, 109, 'cont', 'Escrituração contábil'), (110, 112, 'cont', 'NBC TSP Estrutura Conceitual'),
         (113, 114, 'cont', 'Recebíveis e perdas estimadas'), (115, 117, 'cont', 'Demonstração do resultado do exercício'), (118, 120, 'cont', 'Pronunciamentos do CPC')]
+PF_COMUM = [r for r in PF21 if r[1] <= 96]
+PF21_DEL = [(1, 15, 'dad', 'Improbidade, responsabilidade do Estado, controle e servidores'), (16, 30, 'dco', 'Direito constitucional e segurança pública'), (31, 33, 'dem', 'Sociedades e direito empresarial'),
+            (34, 39, 'dpc', 'Processo civil e responsabilidade civil'), (40, 43, 'din', 'Lei de Migração e cooperação internacional'), (44, 46, 'ddh', 'Tráfico de pessoas'),
+            (47, 85, 'dpe', 'Direito penal: teoria do crime, pena, crimes em espécie e legislação especial'), (86, 102, 'dpp', 'Processo penal: competência e prova'), (103, 105, 'dpe', 'Criminologia'),
+            (106, 107, 'dpr', 'Seguridade social'), (108, 113, 'dad', 'Direito administrativo e situações hipotéticas'), (114, 120, 'dtb', 'Direito financeiro e tributário')]
+PF21_ESC = PF_COMUM + [(97, 114, 'cont', 'Contabilidade geral e pública'), (115, 120, 'arq', 'Arquivologia')]
+PF21_PAP = PF_COMUM + [(97, 104, 'bio', 'Biologia celular, metabolismo e genética'), (105, 112, 'fis', 'Ondas, eletrostática e óptica'), (113, 120, 'qui', 'Química geral e reações')]
 PROVAS = {'prf': dict(nome='PRF', fonte='PRF — Concurso para Policial Rodoviário Federal (Cespe/Cebraspe), editais de 2008, 2013, 2018 e 2021: prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
                       exames=[dict(rot='prf2008-prova', ano=2008, mo='Aplicação 14/9/2008', ordem=1, ranges=PRF08, mc=True), dict(rot='prf13', ano=2013, mo='Edital 2013', ordem=1, ranges=PRF13), dict(rot='prf18', ano=2018, mo='Edital 2018 (prova de 3/2/2019)', ordem=1, ranges=PRF18),
                               dict(rot='578_PRF_001_01', ano=2021, mo='Edital 2021', ordem=1, ranges=PRF21),
                               dict(rot='prf21_ing', ano=2021, mo='Edital 2021 · inglês', ordem=2, ranges=[(1, 8, 'ing', 'Interpretação de texto em inglês')]),
                               dict(rot='prf21_esp', ano=2021, mo='Edital 2021 · espanhol', ordem=3, ranges=[(1, 8, 'esp', 'Interpretação de texto em espanhol')])]),
-          'pf': dict(nome='PF', fonte='Polícia Federal — Agente de Polícia Federal (Cebraspe), edital de 2021 (prova de 23/05/2021): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
-                     exames=[dict(rot='pf21_agente', ano=2021, mo='Agente 2021', ordem=1, ranges=PF21)])}
+          'pf': dict(nome='PF', fonte='Polícia Federal — Polícia Federal (Cebraspe), edital de 2021 (provas de 23/05/2021 de Agente, Delegado, Escrivão e Papiloscopista): prova objetiva (itens certo/errado) e gabarito definitivo; itens anulados ficam de fora; a matéria e o assunto vêm da posição do item na prova (aproximado)',
+                     exames=[dict(rot='pf21_agente', ano=2021, mo='Agente 2021', ordem=1, ranges=PF21), dict(rot='pf21_delegado', ano=2021, mo='Delegado 2021', ordem=2, ranges=PF21_DEL),
+                              dict(rot='pf21_escrivao', ano=2021, mo='Escrivão 2021', ordem=3, ranges=PF21_ESC), dict(rot='pf21_papilo', ano=2021, mo='Papiloscopista 2021', ordem=4, ranges=PF21_PAP)])}
 
 
 def main(prova):
