@@ -124,9 +124,10 @@ def auto_ranges(rot):
 
 def main(prova):
     P = PROVAS[prova]; novos = []; anos = {e['ano'] for e in P['exames']}
+    shutil.rmtree(f'{REPO}/questoes/{prova}', ignore_errors=True)   # tira as imagens antigas (nomes sem prefixo)
     for e in P['exames']:
         d = json.load(open(f"{CEB}/out/ceb_{e['rot']}.json")); apo = d['apoio']; a = e['ano']; base = f'questoes/{prova}/{a}'
-        os.makedirs(f'{REPO}/{base}', exist_ok=True)
+        os.makedirs(f'{REPO}/{base}', exist_ok=True); pre = f"{e['ordem']}-"   # prefixo da ordem: cargos/cadernos do mesmo ano não podem repartir o mesmo arquivo
         for it in d['itens']:
             g = it['g']
             if g not in (('A', 'B', 'C', 'D', 'E') if e.get('mc') else ('C', 'E')): continue
@@ -134,12 +135,12 @@ def main(prova):
             for (x0, x1, mm, tt) in (e['ranges'] if e['ranges'] != 'auto' else e.setdefault('_r', auto_ranges(e['rot']))):
                 if x0 <= n <= x1: m, t = mm, tt
             if not m: continue
-            shutil.copy(f"{CEB}/out/{e['rot']}/{n}.webp", f'{REPO}/{base}/{n}.webp')
+            shutil.copy(f"{CEB}/out/{e['rot']}/{n}.webp", f'{REPO}/{base}/{pre}{n}.webp')
             ap = [k for k in it['ap'] if os.path.exists(f"{CEB}/out/{e['rot']}/apoio-{k}.webp")]
-            for k in ap: shutil.copy(f"{CEB}/out/{e['rot']}/apoio-{k}.webp", f'{REPO}/{base}/a{k}.webp')
-            c = ''.join(f'![Texto de apoio]({base}/a{k}.webp)\n\n' for k in ap) + f'![Item {n}]({base}/{n}.webp)'
-            rec = dict(id=f'{prova}{a}-{e["ordem"]}-{n}', p=prova, ano=a, n=n, dia=0, mo=e['mo'], m=m, t=t, c=c, i='', d=0, x=0, b=re.sub(r'^QUEST[ÃA]O\s*\d+\s*', '', it['txt']), o=f'{base}/{n}.webp', **(dict(a=[['', ''] for _ in range(5)], r='ABCDE'.index(g)) if e.get('mc') else dict(ce=1, a=[['Certo', ''], ['Errado', '']], r=0 if g == 'C' else 1)))
-            if ap: rec['oa'] = f'{base}/a{ap[0]}.webp'; rec['bt'] = ' '.join(apo[str(k)] for k in ap)[:6000]
+            for k in ap: shutil.copy(f"{CEB}/out/{e['rot']}/apoio-{k}.webp", f'{REPO}/{base}/{pre}a{k}.webp')
+            c = ''.join(f'![Texto de apoio]({base}/{pre}a{k}.webp)\n\n' for k in ap) + f'![Item {n}]({base}/{pre}{n}.webp)'
+            rec = dict(id=f'{prova}{a}-{e["ordem"]}-{n}', p=prova, ano=a, n=n, dia=0, mo=e['mo'], m=m, t=t, c=c, i='', d=0, x=0, b=re.sub(r'^QUEST[ÃA]O\s*\d+\s*', '', it['txt']), o=f'{base}/{pre}{n}.webp', **(dict(a=[['', ''] for _ in range(5)], r='ABCDE'.index(g)) if e.get('mc') else dict(ce=1, a=[['Certo', ''], ['Errado', '']], r=0 if g == 'C' else 1)))
+            if ap: rec['oa'] = f'{base}/{pre}a{ap[0]}.webp'; rec['bt'] = ' '.join(apo[str(k)] for k in ap)[:6000]
             novos.append(rec)
     f = f'{REPO}/questoes/{prova}-concursos.json'
     velhas = [x for x in (json.load(open(f)) if os.path.exists(f) else []) if int(x['ano']) not in anos]

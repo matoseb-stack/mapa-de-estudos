@@ -39,8 +39,11 @@ function criarJanela() {
   win.webContents.on("did-fail-load", (_e, _c, _d, _u, principal) => { if (principal) win.loadFile(path.join(__dirname, "offline.html")); });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (permitidoDentro(url)) return { action: "allow", overrideBrowserWindowOptions: { autoHideMenuBar: true, icon: ICONE } };
-    shell.openExternal(url); return { action: "deny" };
+    if (/^https?:\/\//i.test(String(url))) shell.openExternal(url);   // só links web: nada de file:, ms-*: ou outros protocolos
+    return { action: "deny" };
   });
+  // a janela principal nunca sai do Papiro (nem do login Google/Apple): qualquer outro endereço abre no navegador
+  win.webContents.on("will-navigate", (e, url) => { if (!permitidoDentro(url) && !/^file:/.test(url)) { e.preventDefault(); if (/^https?:\/\//i.test(url)) shell.openExternal(url); } });
   win.webContents.on("did-create-window", w => w.webContents.setUserAgent(ua()));
   win.on("close", e => {
     if (saindo) return;

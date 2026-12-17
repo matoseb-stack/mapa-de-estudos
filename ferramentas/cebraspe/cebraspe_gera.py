@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import ita_recorta as r
 from PIL import Image
 CEB = os.environ.get('CEB', '/tmp/ceb'); DPI = 170
-TOPO, BASE = 42, 800
+TOPO, BASE = 42, 804     # os rodapés começam em ~805; a última linha do corpo chega a y0 ≈ 802 (com 800 ela era cortada e o item saía truncado)
 TOL = [2.6]          # tolerância do alinhamento do número do item
 CSP = {}             # margem da coluna direita por página (índice) quando ela muda
 CS = [28, 303]      # margem esquerda das colunas (onde o número do item começa)
@@ -106,7 +106,7 @@ def frag_img(imgs, k, frags, pgs):
     for pi, y0, y1, xa, xb in frags:
         if y1 - y0 < 4: continue
         cs = CS[0] if xa == 0 else CSP.get(pi, CS[1])
-        parts.append(imgs[pi].crop((int((cs - 5 if xa == 0 else cs - 3) * k), int(max(0, y0) * k), int((cs + 267 if xa == 0 else cs + 270) * k), int(min(BASE + 6, y1) * k))))
+        parts.append(imgs[pi].crop((int((cs - 5 if xa == 0 else cs - 3) * k), int(max(0, y0) * k), int((cs + 267 if xa == 0 else cs + 270) * k), int(min(BASE + 2, y1) * k))))
     if not parts: return None
     w = max(p.width for p in parts); h = sum(p.height for p in parts)
     j = Image.new('RGB', (w, h), (255, 255, 255)); y = 0
