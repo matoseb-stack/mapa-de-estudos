@@ -3880,7 +3880,7 @@ const QB_PROVAS_ARQ=["enem","espcex","en","efomm","cn","ita","ime","fuvest","uer
 // baixa só os arquivos pedidos (prova + área) e guarda cada um; q.dados[area] junta os que já chegaram
 async function qbCarregar(area,provas){const q=qbEstado();q.arq=q.arq||{};
   const pega=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-  await Promise.all((provas||QB_PROVAS_ARQ).map(pv=>{const k=pv+"-"+area;if(q.arq[k])return q.arq[k];if(pv!=="enem"&&QB_IDX[pv]&&!QB_IDX[pv].areas[area]){q.arq[k]=[];return q.arq[k]}
+  await Promise.all((provas||QB_PROVAS_ARQ).map(pv=>{const k=pv+"-"+area;if(q.arq[k])return q.arq[k];if(QB_IDX[pv]&&!QB_IDX[pv].areas[area]){q.arq[k]=[];return q.arq[k]}
     if(!q.carregando[k])q.carregando[k]=pega("questoes/"+k+".json").catch(e=>{if(pv==="enem")throw e;return []})
       .then(l=>{l.forEach(x=>x.area=area);q.arq[k]=l;return l}).catch(e=>{delete q.carregando[k];throw e});
     return q.carregando[k]}));
@@ -4130,7 +4130,7 @@ function qbLigar(lista){
   $$("[data-qarea]").forEach(b=>b.onclick=()=>{f.area=b.dataset.qarea;if(f.m&&f.area&&!QB_AREA_MAT[f.area].includes(f.m)){f.m="";f.t=""}q.lim=QB_POR_PAGINA;q.sel=null;renderQuestoes()});
   $("#qb-m").onchange=e=>{f.m=e.target.value;f.t="";q.lim=QB_POR_PAGINA;if(f.m&&!f.area){const a=Object.keys(QB_AREA_MAT).find(k=>QB_AREA_MAT[k].includes(f.m));f.area=a}renderQuestoes()};
   $("#qb-t").onchange=e=>{f.t=e.target.value;if(f.t&&!f.m){const o=Object.entries(qbIndiceDe(f.prova).areas).flatMap(([a,x])=>x.topicos.map(t=>[a,...t])).find(t=>t[2]===f.t);if(o&&o[2]!=="Outros temas"){f.m=o[1];f.area=o[0]}}q.lim=QB_POR_PAGINA;renderQuestoes()};
-  $("#qb-prova").onchange=e=>{f.prova=e.target.value;if(f.prova==="enem"&&+f.ano>2025)f.ano="";if(f.t&&!qbIndiceDe(f.prova).areas[f.area||"matematica"])f.t="";if(!QB_COM_NIVEL.has(f.prova))f.nivel=0;if(f.t&&f.prova&&!Object.values(qbIndiceDe(f.prova).areas).some(a=>a.topicos.some(t=>t[1]===f.t)))f.t="";q.lim=QB_POR_PAGINA;q.sel=null;qbAtualizar()};
+  $("#qb-prova").onchange=e=>{f.prova=e.target.value;if(f.prova&&!qbSoLocal(f.prova)){const ix=qbIndiceDe(f.prova).areas;if(f.area&&!ix[f.area]){f.area="";f.m="";f.t=""}else if(f.m&&!Object.values(ix).some(x=>x.topicos.some(t=>t[0]===f.m)))f.m=""}if(f.prova==="enem"&&+f.ano>2025)f.ano="";if(f.t&&!qbIndiceDe(f.prova).areas[f.area||"matematica"])f.t="";if(!QB_COM_NIVEL.has(f.prova))f.nivel=0;if(f.t&&f.prova&&!Object.values(qbIndiceDe(f.prova).areas).some(a=>a.topicos.some(t=>t[1]===f.t)))f.t="";q.lim=QB_POR_PAGINA;q.sel=null;qbAtualizar()};
   $("#qb-ano").onchange=e=>{f.ano=e.target.value;q.lim=QB_POR_PAGINA;qbAtualizar()};
   const td=$("#qb-tudo");if(td)td.onclick=()=>{q.tudo=true;q.lim=QB_POR_PAGINA;renderQuestoes()};
   const bx=$("#qb-baixar");if(bx)bx.onclick=async()=>{bx.disabled=true;bx.textContent="Guardando…";await baixarBancoNoAparelho(true);bx.textContent="📥 Banco guardado";};
