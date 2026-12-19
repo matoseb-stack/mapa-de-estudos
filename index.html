@@ -3891,7 +3891,7 @@ function qbEscolheu(f){return !!(f.area||f.m||f.t||f.prova||f.busca||f.ano||f.si
 function qbNecessario(f){
   if(!qbEscolheu(f)||qbSoLocal(f.prova))return [];
   let areas=QB_AREAS.map(a=>a[0]);
-  if(f.area)areas=[f.area];else if(f.m)areas=[qbAreaDaMat(f.m)];
+  if(f.area)areas=[f.area];else if(f.m)areas=qbAreasDaMat(f.m,f.prova);
   else if(f.t){const o=Object.entries(qbIndiceDe(f.prova).areas).find(([a,x])=>x.topicos.some(t=>t[1]===f.t));if(o)areas=[o[0]]}
   let provas=f.prova?[f.prova]:QB_PROVAS_ARQ;
   // tópico escolhido: só as provas que têm questões dele
@@ -3913,6 +3913,9 @@ function qbMd(s){
   return h.split(/\n{2,}/).map(p=>p.trim()?`<p>${p.replace(/ {2,}\n|\n/g,"<br>")}</p>`:"").join("")}
 function qbTopicosEdital(){if(!S.edital)return null;const set=new Set();S.edital.materias.forEach(m=>m.topicos.forEach(t=>set.add(qbNorm(t.t))));return set}
 /* ===== Minhas questões: importadas por foto (a IA digitaliza) — ficam no caderno, já como resolvidas ===== */
+// matérias de uma área (a área "concursos" não tem lista fixa: vem dos índices das provas) e áreas em que uma matéria aparece
+const qbMatsDaArea=a=>QB_AREA_MAT[a]||[...new Set(Object.values(QB_IDX).flatMap(ix=>((ix.areas[a]||{}).topicos||[]).map(t=>t[0])))];
+const qbAreasDaMat=(m,prova)=>{const r=Object.entries(qbIndiceDe(prova).areas).filter(([a,x])=>x.topicos.some(t=>t[0]===m)).map(x=>x[0]);return r.length?r:[qbAreaDaMat(m)]};
 const qbAreaDaMat=m=>Object.keys(QB_AREA_MAT).find(a=>QB_AREA_MAT[a].includes(m))||"linguagens";
 function qbMinhas(){const doc=qbEstado().doc;if(!doc||!doc.m)return [];
   return Object.entries(doc.m).map(([id,o])=>({id,p:"minhas",n:o.n,m:QB_MAT[o.m]?o.m:"por",t:o.t||"Questão importada",c:o.c||"",i:o.i||"",b:o.tb||"",ce:!!o.ce,foto:o.foto!==false,fotoTalvez:o.foto===undefined,ac:!!o.ac,ec:!!o.ec,
@@ -3989,10 +3992,13 @@ function qbTela(){
   const q=qbEstado(),f=q.f,doc=q.doc,lista=qbLista();
   const pvM=QB_NOME_CURTO[f.prova]&&f.prova!=="minhas"&&f.prova!=="comunidade"?f.prova:"",M=qbMetricas(pvM),feitas=M.resolvidas,salvas=Object.keys(doc.s).length;
   const matsProva=f.prova?new Set(Object.values(qbIndiceDe(f.prova).areas).flatMap(x=>x.topicos.map(t=>t[0]))):null;   // só as matérias que a prova escolhida tem
-  const mats=(f.area?QB_AREA_MAT[f.area]:Object.keys(QB_MAT)).filter(m=>!matsProva||!matsProva.size||matsProva.has(m));
+  const mats=(f.area?qbMatsDaArea(f.area):Object.keys(QB_MAT)).filter(m=>!matsProva||!matsProva.size||matsProva.has(m));
   const tops=[];Object.entries(qbIndiceDe(f.prova).areas).forEach(([a,x])=>{if(f.area&&a!==f.area)return;x.topicos.forEach(([m,t,n])=>{if((!f.m||m===f.m)&&!tops.some(o=>o[1]===t&&o[0]===m))tops.push([m,t,n])})});
   tops.sort((a,b)=>a[0]===b[0]?(a[1]==="Outros temas")-(b[1]==="Outros temas")||a[1].localeCompare(b[1]):QB_MAT[a[0]].localeCompare(QB_MAT[b[0]]));
-  const anos=[];for(let a=f.prova==="enem"?2025:2027;a>=(f.prova==="pism"?2009:f.prova==="pas"?2016:f.prova==="en"?2017:2009);a--)anos.push(a);
+  // anos que a prova escolhida realmente tem (lidos das questões já baixadas); sem prova escolhida, a faixa fixa
+  let anos=[];
+  if(f.prova&&!qbSoLocal(f.prova)){const st=new Set();(f.area?[f.area]:QB_AREAS.map(a=>a[0])).forEach(a=>(q.dados[a]||[]).forEach(x=>{if(qbProva(x)===f.prova&&x.ano)st.add(+x.ano)}));if(f.ano)st.add(+f.ano);anos=[...st].sort((a,b)=>b-a)}
+  if(!anos.length)for(let a=f.prova==="enem"?2025:2027;a>=(f.prova==="pism"?2009:f.prova==="pas"?2016:f.prova==="en"?2017:2009);a--)anos.push(a);
   if(q.sel&&!lista.some(x=>x.id===q.sel))q.sel=null;
   const filtrosAtivos=["prova","m","t","ano","sit","busca","nivel","mo"].filter(k=>f[k]).length+(f.edital?1:0)+(f.area?1:0);
   $("#main").innerHTML=`<div class="page qb-page ${q.sel?"qb-com-sel":""}">
@@ -4127,10 +4133,10 @@ function qbRegistrar(x,k){const q=qbEstado(),ok=k===x.r;if(q.refaz)delete q.refa
 function qbLigar(lista){
   const q=qbEstado(),f=q.f;
   let tb;const bi=$("#qb-busca");bi.oninput=()=>{clearTimeout(tb);tb=setTimeout(()=>{f.busca=bi.value;q.lim=QB_POR_PAGINA;const pos=bi.selectionStart;qbAtualizar().then(()=>{const n=$("#qb-busca");if(!n)return;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}})},350)};
-  $$("[data-qarea]").forEach(b=>b.onclick=()=>{f.area=b.dataset.qarea;if(f.m&&f.area&&!QB_AREA_MAT[f.area].includes(f.m)){f.m="";f.t=""}q.lim=QB_POR_PAGINA;q.sel=null;renderQuestoes()});
-  $("#qb-m").onchange=e=>{f.m=e.target.value;f.t="";q.lim=QB_POR_PAGINA;if(f.m&&!f.area){const a=Object.keys(QB_AREA_MAT).find(k=>QB_AREA_MAT[k].includes(f.m));f.area=a}renderQuestoes()};
+  $$("[data-qarea]").forEach(b=>b.onclick=()=>{f.area=b.dataset.qarea;if(f.m&&f.area&&!qbMatsDaArea(f.area).includes(f.m)){f.m="";f.t=""}q.lim=QB_POR_PAGINA;q.sel=null;renderQuestoes()});
+  $("#qb-m").onchange=e=>{f.m=e.target.value;f.t="";q.lim=QB_POR_PAGINA;if(f.m&&!f.area){const as=qbAreasDaMat(f.m,f.prova);if(as.length===1)f.area=as[0]}renderQuestoes()};
   $("#qb-t").onchange=e=>{f.t=e.target.value;if(f.t&&!f.m){const o=Object.entries(qbIndiceDe(f.prova).areas).flatMap(([a,x])=>x.topicos.map(t=>[a,...t])).find(t=>t[2]===f.t);if(o&&o[2]!=="Outros temas"){f.m=o[1];f.area=o[0]}}q.lim=QB_POR_PAGINA;renderQuestoes()};
-  $("#qb-prova").onchange=e=>{f.prova=e.target.value;if(f.prova&&!qbSoLocal(f.prova)){const ix=qbIndiceDe(f.prova).areas;if(f.area&&!ix[f.area]){f.area="";f.m="";f.t=""}else if(f.m&&!Object.values(ix).some(x=>x.topicos.some(t=>t[0]===f.m)))f.m=""}if(f.prova==="enem"&&+f.ano>2025)f.ano="";if(f.t&&!qbIndiceDe(f.prova).areas[f.area||"matematica"])f.t="";if(!QB_COM_NIVEL.has(f.prova))f.nivel=0;if(f.t&&f.prova&&!Object.values(qbIndiceDe(f.prova).areas).some(a=>a.topicos.some(t=>t[1]===f.t)))f.t="";q.lim=QB_POR_PAGINA;q.sel=null;qbAtualizar()};
+  $("#qb-prova").onchange=e=>{f.prova=e.target.value;f.ano="";f.mo="";f.et="";if(f.prova&&!qbSoLocal(f.prova)){const ix=qbIndiceDe(f.prova).areas;if(f.area&&!ix[f.area]){f.area="";f.m="";f.t=""}else if(f.m&&!Object.values(ix).some(x=>x.topicos.some(t=>t[0]===f.m)))f.m=""}if(f.prova==="enem"&&+f.ano>2025)f.ano="";if(f.t&&!qbIndiceDe(f.prova).areas[f.area||"matematica"])f.t="";if(!QB_COM_NIVEL.has(f.prova))f.nivel=0;if(f.t&&f.prova&&!Object.values(qbIndiceDe(f.prova).areas).some(a=>a.topicos.some(t=>t[1]===f.t)))f.t="";q.lim=QB_POR_PAGINA;q.sel=null;qbAtualizar()};
   $("#qb-ano").onchange=e=>{f.ano=e.target.value;q.lim=QB_POR_PAGINA;qbAtualizar()};
   const td=$("#qb-tudo");if(td)td.onclick=()=>{q.tudo=true;q.lim=QB_POR_PAGINA;renderQuestoes()};
   const bx=$("#qb-baixar");if(bx)bx.onclick=async()=>{bx.disabled=true;bx.textContent="Guardando…";await baixarBancoNoAparelho(true);bx.textContent="📥 Banco guardado";};
