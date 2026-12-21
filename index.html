@@ -1122,7 +1122,7 @@ h3 .on-dot{margin-right:4px}
 :root{--brand-soft:var(--sunken);--brand-dark:var(--inv-bg);--f-num:var(--f-body)}
 </style>
 
-<link rel="stylesheet" href="css/componentes.css?v=9.3">
+<link rel="stylesheet" href="css/componentes.css?v=9.5">
 <script src="js/firebaseServiceMock.js?v=2.9"></script>
 <script src="js/firebaseService.js?v=2.9"></script>
 <script src="js/idiomas/conteudoIngles.js?v=2.9"></script>
@@ -1550,6 +1550,7 @@ function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;
   const txt=DIFERENCIAIS.join("  —  ").toUpperCase()+"  —  ";
   const fita=rev=>`<div class="fch-fita${rev?" rev":""}"><span>${txt}</span><span>${txt}</span></div>`;
   const ICO_AND='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 17a7.500 7.500 0 0 1 15 0z"/><path d="M8 6.200 6.500 3.800M16 6.200l1.500-2.400"/><circle cx="9.200" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.800" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M4.500 20h15"/></svg>';
+  const ICO_LIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>';
   const ICO_WIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v6.700H3V5.500zm8.500-1.100L21 3v8.200h-9.500V4.400zM3 12.800h7.500v6.700L3 18.500v-5.700zm8.500 0H21V21l-9.500-1.300v-6.900z"/></svg>';
   $("#root").innerHTML=`<main class="fch">
     <header class="fch-topo"><span class="fch-marca"><img src="${NATAL?"img/papiro-logo-natal.png?v=2":"icones/icone-192.png?v=5"}" alt="" width="30" height="30">papiro</span>
@@ -1559,7 +1560,7 @@ function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;
     ${NATAL?natalFachadaHtml():""}
     <div class="fch-fitas" aria-hidden="true">${fita(false)}${fita(true)}</div>
     <div class="fch-acoes">${souAppInstalado()?`<button type="button" class="fch-pill" id="fch-entrar2"><span>Entrar</span></button><button type="button" class="fch-pill" id="fch-criar"><span>Criar conta</span></button>`:(PLAY_PUBLICADO?`<a class="fch-pill" href="${PLAY_URL}" rel="noopener">${ICO_AND}<span>Baixar na Google Play</span><em>Android</em></a>`:`<a class="fch-pill" href="${REL}LogicAcademy.apk" download>${ICO_AND}<span>Baixar para Android</span><em id="fch-v-and">APK</em></a>`)+`
-      <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a>`}
+      <a class="fch-pill" href="${REL}LogicAcademy-Instalador.exe" download>${ICO_WIN}<span>Baixar para Windows</span><em id="fch-v-win">EXE</em></a><a class="fch-pill" href="${REL}LogicAcademy.AppImage" download>${ICO_LIN}<span>Baixar para Linux</span><em id="fch-v-lin">AppImage</em></a>`}
     </div>
     <footer class="fch-rodape"><span>${BANCO_MKT} questões oficiais · raio-x das provas · plano semanal</span><nav><a href="amostra">10 questões grátis</a>${souAppInstalado()?"":`<a href="${REL}LogicAcademy-Portatil.exe" download>Windows portátil</a>`}<a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="contato.html">Contato</a></nav></footer>
   </main>`;
@@ -1567,7 +1568,7 @@ function renderFachada(){if($("#root .fch")&&!$("#root .fch-carregando"))return;
   const e2=$("#fch-entrar2");if(e2)e2.onclick=()=>{S.verLogin=true;renderLogin()};const cr=$("#fch-criar");if(cr)cr.onclick=()=>{S.verLogin=true;S.authTab="criar";renderLogin()};
   ["questoes/catalogo-provas.json","provas/indice.json"].forEach(u=>{try{fetch(u,{priority:"low"}).catch(()=>{})}catch(e){}});   // o app já vai se preparando por trás da abertura
   if(window.LAComp&&LAComp.Intro&&!S.introVista&&!LAComp.Intro.jaViu()){S.introVista=true;const fc=$("#root .fch");fc.classList.add("fch-espera");LAComp.Intro.tocar($("#root"),()=>{fc.classList.remove("fch-espera");fc.classList.add("fch-entrou")})}
-  fetch("versao.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(v=>{const a=$("#fch-v-and"),w=$("#fch-v-win");if(a&&v.android)a.textContent="APK · v"+v.android;if(w&&v.windows)w.textContent="EXE · v"+v.windows}).catch(()=>{});
+  fetch("versao.json?x="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(v=>{const a=$("#fch-v-and"),w=$("#fch-v-win"),l=$("#fch-v-lin");if(a&&v.android)a.textContent="APK · v"+v.android;if(w&&v.windows)w.textContent="EXE · v"+v.windows;if(l&&v.linux)l.textContent="AppImage · v"+v.linux}).catch(()=>{});
 }
 function natalFachadaHtml(){
   const cores=["#ff4d5a","#ffd166","#5ee1a8","#7cc4ff","#ff9bd2"];
@@ -4842,7 +4843,7 @@ const EH_APP=/LogicAcademyApp/.test(navigator.userAgent)||!!(window.logicApp||wi
 (function(){const medir=()=>{const t=document.querySelector(".topbar-m");const h=t&&getComputedStyle(t).display!=="none"?Math.round(t.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--topbar-h",h+"px")};
   addEventListener("resize",medir);addEventListener("orientationchange",medir);
   const raiz=document.getElementById("root");if(raiz&&window.MutationObserver)new MutationObserver(medir).observe(raiz,{childList:true});setTimeout(medir,0)})();
-const APP_PLAT=window.LogicAndroid?"android":window.logicApp?"windows":"";
+const APP_PLAT=window.LogicAndroid?"android":window.logicApp?(window.logicApp.plataforma==="linux"?"linux":"windows"):"";
 const appVersao=()=>{try{return window.LogicAndroid?String(window.LogicAndroid.versao()):window.logicApp&&window.logicApp.versao?String(window.logicApp.versao()):""}catch(e){return ""}};
 let appChamadaAtiva=false;
 function appAvisarChamada(){const ativa=!!V.canal;if(ativa===appChamadaAtiva&&!ativa)return;appChamadaAtiva=ativa;const titulo=V.titulo||"Chamada";
@@ -5733,7 +5734,7 @@ async function verificarVersao(){
   else if(EH_APP&&!APP_PLAT&&/Android/.test(navigator.userAgent)&&v.android&&versaoAvisada!=="app-antigo"){versaoAvisada="app-antigo";   // app 1.0 (antes da ponte nova)
     avisoAtualizar(`Nova versão do app (${v.android}) com widget, notificações e uso sem internet.`,"Baixar e instalar",()=>{location.href=APK_URL("apps")},true)}
   else if(APP_PLAT&&v[APP_PLAT]&&appVersao()&&verMaior(v[APP_PLAT],appVersao())&&versaoAvisada!=="app"+v[APP_PLAT]){versaoAvisada="app"+v[APP_PLAT];
-    const url=APP_PLAT==="android"?"https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.apk":"https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Instalador.exe";
+    const R="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/",url=R+(APP_PLAT==="android"?"LogicAcademy.apk":APP_PLAT==="linux"?"LogicAcademy.AppImage":"LogicAcademy-Instalador.exe");
     avisoAtualizar(`Nova versão do app (${v[APP_PLAT]}) disponível, com melhorias.`,"Baixar e instalar",()=>abrirFora(url),true)}}
 function avisoAtualizar(txt,botao,acao,janela){let el=$("#aviso-versao");if(el)el.remove();const fu=$("#aviso-versao-fundo");if(fu)fu.remove();
   el=document.createElement("div");el.id="aviso-versao";el.className="card aviso-versao"+(janela?" janela":EH_APP?" no-alto":"");el.setAttribute("role",janela?"dialog":"status");
@@ -7080,8 +7081,8 @@ function renderConfig(){
           ${mats.length?`<div class="bars-h">${mats.slice(0,10).map(([m,v])=>`<div class="r"><span>${esc(m)}</span><span class="mono small">${fmtH(v)}</span><div class="prog"><i style="width:${Math.round(v/mx*100)}%"></i></div></div>`).join("")}</div>`:""}
         </div>`})()}
       ${EH_APP?"":`<div class="card stack sm"><div><h3>Aplicativos do Papiro</h3><p class="small muted">Com o app, a chamada e o compartilhamento de tela continuam mesmo com o app fechado, e o banco de questões fica guardado no aparelho. Eles abrem o site oficial, então ficam sempre atualizados.</p></div>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.apk" rel="noopener">🤖 Android (.apk)</a><a class="btn" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Instalador.exe" rel="noopener">🪟 Windows (instalador)</a><a class="btn ghost" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Portatil.exe" rel="noopener">Windows (sem instalar)</a></div>
-        <details class="small muted"><summary>Como instalar</summary><p><b>Android:</b> baixe o arquivo, abra e toque em Instalar. Se pedir, permita “instalar apps desta fonte”. Para a chamada continuar com o app fora da tela, aceite o microfone e as notificações.</p><p><b>Windows:</b> rode o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em “Mais informações” › “Executar assim mesmo” (o programa ainda não tem assinatura paga da Microsoft). Fechar a janela deixa o Papiro perto do relógio; para sair, clique com o botão direito no ícone › Sair.</p><p><b>iPhone:</b> use o site e adicione à Tela de Início (Compartilhar › Adicionar à Tela de Início).</p></details></div>`}
+        <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.apk" rel="noopener">🤖 Android (.apk)</a><a class="btn" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Instalador.exe" rel="noopener">🪟 Windows (instalador)</a><a class="btn ghost" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy-Portatil.exe" rel="noopener">Windows (sem instalar)</a><a class="btn" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.AppImage" rel="noopener">🐧 Linux (AppImage)</a><a class="btn ghost" href="https://github.com/matoseb-stack/mapa-de-estudos/releases/download/apps/LogicAcademy.deb" rel="noopener">Linux (.deb)</a></div>
+        <details class="small muted"><summary>Como instalar</summary><p><b>Android:</b> baixe o arquivo, abra e toque em Instalar. Se pedir, permita “instalar apps desta fonte”. Para a chamada continuar com o app fora da tela, aceite o microfone e as notificações.</p><p><b>Windows:</b> rode o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em “Mais informações” › “Executar assim mesmo” (o programa ainda não tem assinatura paga da Microsoft). Fechar a janela deixa o Papiro perto do relógio; para sair, clique com o botão direito no ícone › Sair.</p><p><b>Linux:</b> baixe o <b>AppImage</b>, dê permissão (<code>chmod +x LogicAcademy.AppImage</code>) e abra com dois cliques; ou instale o <b>.deb</b> (<code>sudo apt install ./LogicAcademy.deb</code>). Por padrão, fechar a janela fecha o Papiro; para ele continuar no segundo plano (lembretes), ligue a opção no ícone da bandeja.</p><p><b>iPhone:</b> use o site e adicione à Tela de Início (Compartilhar › Adicionar à Tela de Início).</p></details></div>`}
       <div class="card stack sm"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>Usar sem internet</h3><p class="small muted">${APP_LOCAL?"O app já traz o site, o banco de questões e os simulados; seus dados ficam no aparelho e sincronizam com a nuvem quando há internet. Baixe abaixo as imagens das questões para vê-las sem internet.":"O site e seus dados ficam guardados neste aparelho e sincronizam com a nuvem quando há internet. Baixe abaixo o que você quer ter sem internet (funciona no Wi-Fi ou nos dados móveis)."}</p><p class="small" id="cf-off-prog">${(()=>{const o=offEstado();return o.total?`${o.feitas.toLocaleString("pt-BR")} de ${o.total.toLocaleString("pt-BR")} imagens no aparelho`:"Imagens das questões: ainda não baixadas."})()}</p></div>
           ${EH_APP?`<label class="small row" style="gap:6px;white-space:nowrap"><input type="checkbox" class="tg" id="cf-off-img" ${offEstado().imagens?"checked":""}> Baixar sozinho no Wi-Fi</label>`:""}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="cf-off-banco">📥 Banco de questões (≈ 2,5 MB)</button><button class="btn sm" type="button" id="cf-off-imgs">🖼️ Imagens das questões (≈ 200 MB)</button><button class="btn sm" type="button" id="cf-off-sim">📝 Simulados</button></div></div>

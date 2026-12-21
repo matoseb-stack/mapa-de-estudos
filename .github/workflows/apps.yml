@@ -2,8 +2,9 @@
 # https://github.com/matoseb-stack/mapa-de-estudos/releases/tag/apps
 #  - Android: LogicAcademy.apk (instalar fora da Play Store)
 #  - Windows: LogicAcademy-Instalador.exe e LogicAcademy-Portatil.exe
+#  - Linux: LogicAcademy.AppImage e LogicAcademy.deb
 # Os apps abrem o site oficial, então tudo o que muda no site aparece neles sem reinstalar.
-name: Aplicativos (Android e Windows)
+name: Aplicativos (Android, Windows e Linux)
 
 # O app de Android traz o site dentro dele, então é montado de novo a cada versão do site:
 #  - ramo main (site de testes)  → app de testes:  releases/download/apps-teste/LogicAcademy.apk
@@ -125,8 +126,29 @@ jobs:
             apps/windows/dist/LogicAcademy-Instalador.exe
             apps/windows/dist/LogicAcademy-Portatil.exe
 
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gerar o AppImage e o .deb
+        working-directory: apps/windows
+        run: |
+          cp ../../icones-oficial/icone-512.png icone.png
+          npm install --no-audit --no-fund
+          npx electron-builder --linux AppImage deb --publish never
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            apps/windows/dist/LogicAcademy.AppImage
+            apps/windows/dist/LogicAcademy.deb
+
   publicar:
-    needs: [android, windows]
+    needs: [android, windows, linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -145,5 +167,5 @@ jobs:
           T="$T · versão ${{ needs.android.outputs.versao }} · nº ${{ github.run_number }}"
           gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true
           gh release create "$TAG" --repo "$REPO" --target "${{ github.sha }}" --title "$T" $X \
-            --notes "Android: baixe LogicAcademy.apk e instale (permita instalar apps desta fonte); o app traz o site dentro, funciona sem internet e usa a mesma conta. Windows: LogicAcademy-Instalador.exe (instala) ou LogicAcademy-Portatil.exe (abre sem instalar)." \
+            --notes "Android: baixe LogicAcademy.apk e instale (permita instalar apps desta fonte); o app traz o site dentro, funciona sem internet e usa a mesma conta. Windows: LogicAcademy-Instalador.exe (instala) ou LogicAcademy-Portatil.exe (abre sem instalar). Linux: LogicAcademy.AppImage (dê permissão de execução e abra) ou LogicAcademy.deb (sudo apt install ./LogicAcademy.deb)." \
             saida/*

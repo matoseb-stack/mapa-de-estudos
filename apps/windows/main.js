@@ -1,4 +1,4 @@
-// Programa de Windows do Papiro: abre o site oficial numa janela própria.
+// Programa de Windows e Linux do Papiro: abre o site oficial numa janela própria.
 // - Fechar a janela só esconde o programa perto do relógio (chamada, tela compartilhada e cronômetro continuam).
 // - Liga junto com o Windows (escondido) para os lembretes chegarem o dia todo.
 // - Mini widget por cima das janelas: sequência, próximo bloco e meta do dia.
@@ -7,9 +7,24 @@
 const { app, BrowserWindow, Tray, Menu, session, desktopCapturer, shell, nativeImage, Notification, ipcMain, screen } = require("electron");
 const path = require("path"), fs = require("fs");
 
+const LINUX = process.platform === "linux";
+// AppImage no Ubuntu recente: o "sandbox" do Chromium precisa de permissão especial que o AppImage não tem; sem isto o programa nem abre
+if (LINUX && process.env.APPIMAGE) app.commandLine.appendSwitch("no-sandbox");
 const SITE = "https://logicacademy.web.app/";
 const ICONE = path.join(__dirname, "icone.png");
 const ESCONDIDO = process.argv.includes("--escondido");
+// início automático: no Windows o Electron cuida; no Linux é um arquivo .desktop em ~/.config/autostart
+const AUTO_ARQ = path.join(require("os").homedir(), ".config", "autostart", "papiro.desktop");
+const inicioLigado = () => LINUX ? fs.existsSync(AUTO_ARQ) : app.getLoginItemSettings().openAtLogin;
+function definirInicio(on) {
+  if (!LINUX) { app.setLoginItemSettings({ openAtLogin: on, args: ["--escondido"] }); return; }
+  try {
+    if (!on) { fs.rmSync(AUTO_ARQ, { force: true }); return; }
+    const exe = process.env.APPIMAGE || process.execPath;
+    fs.mkdirSync(path.dirname(AUTO_ARQ), { recursive: true });
+    fs.writeFileSync(AUTO_ARQ, `[Desktop Entry]\nType=Application\nName=Papiro\nExec="${exe}" --escondido\nIcon=papiro\nX-GNOME-Autostart-enabled=true\n`);
+  } catch (e) { }
+}
 let win = null, tray = null, mini = null, saindo = false, emChamada = false, avisouBandeja = false;
 let agenda = [], disparados = new Set(), dadosWidget = null;
 
@@ -19,7 +34,7 @@ else app.on("second-instance", () => mostrar());
 
 // preferências simples (widget ligado, início com o Windows já configurado)
 const PREF_ARQ = () => path.join(app.getPath("userData"), "preferencias.json");
-let PREF = { widget: true, iniciouComWindows: false };
+let PREF = { widget: true, iniciouComWindows: false, fundo: !LINUX };   // Linux: fechar a janela fecha o programa (sem bandeja, a janela escondida ficaria perdida)
 function lerPref() { try { PREF = Object.assign(PREF, JSON.parse(fs.readFileSync(PREF_ARQ(), "utf8"))); } catch (e) { } }
 function salvarPref() { try { fs.writeFileSync(PREF_ARQ(), JSON.stringify(PREF)); } catch (e) { } }
 
@@ -47,6 +62,7 @@ function criarJanela() {
   win.webContents.on("did-create-window", w => w.webContents.setUserAgent(ua()));
   win.on("close", e => {
     if (saindo) return;
+    if (LINUX && !PREF.fundo) { saindo = true; app.quit(); return; }   // Linux sem segundo plano: fechar a janela fecha o programa (o widget também)
     e.preventDefault(); win.hide();
     if (!avisouBandeja && Notification.isSupported()) {
       avisouBandeja = true;
@@ -109,7 +125,8 @@ function montarMenu() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: "Abrir o Papiro", click: mostrar },
     { label: "Mini widget por cima das janelas", type: "checkbox", checked: !!PREF.widget, click: i => alternarMini(i.checked) },
-    { label: "Ligar junto com o Windows", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: i => app.setLoginItemSettings({ openAtLogin: i.checked, args: ["--escondido"] }) },
+    { label: LINUX ? "Ligar junto com o computador" : "Ligar junto com o Windows", type: "checkbox", checked: inicioLigado(), click: i => definirInicio(i.checked) },
+    ...(LINUX ? [{ label: "Continuar no segundo plano ao fechar a janela", type: "checkbox", checked: !!PREF.fundo, click: i => { PREF.fundo = i.checked; salvarPref(); } }] : []),
     { type: "separator" },
     { label: "Sair", click: () => { saindo = true; app.quit(); } }
   ]));
@@ -118,12 +135,12 @@ function montarMenu() {
 app.whenReady().then(() => {
   lerPref();
   // na primeira vez, já liga junto com o Windows (escondido) para os lembretes chegarem o dia todo
-  if (app.isPackaged && !PREF.iniciouComWindows) { app.setLoginItemSettings({ openAtLogin: true, args: ["--escondido"] }); PREF.iniciouComWindows = true; salvarPref(); }
+  if (app.isPackaged && !LINUX && !PREF.iniciouComWindows) { definirInicio(true); PREF.iniciouComWindows = true; salvarPref(); }
   session.defaultSession.setPermissionRequestHandler((_wc, perm, ok) => ok(["media", "notifications", "display-capture", "fullscreen", "clipboard-sanitized-write"].includes(perm)));
   session.defaultSession.setPermissionCheckHandler((_wc, perm) => ["media", "notifications", "display-capture", "fullscreen"].includes(perm));
   session.defaultSession.setDisplayMediaRequestHandler((_req, responder) => {
     desktopCapturer.getSources({ types: ["screen", "window"] })
-      .then(fontes => responder(fontes.length ? { video: fontes[0], audio: "loopback" } : {}))
+      .then(fontes => responder(fontes.length ? (LINUX ? { video: fontes[0] } : { video: fontes[0], audio: "loopback" }) : {}))
       .catch(() => responder({}));
   }, { useSystemPicker: true });
 
